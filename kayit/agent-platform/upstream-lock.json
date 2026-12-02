@@ -1,0 +1,242 @@
+[
+  {
+    "repo": "leonxlnx/taste-skill",
+    "clone": 0,
+    "error": "",
+    "sha": "6010f91a9935f1c167dfc500fb1a475681892e6b",
+    "stargazers_count": 101494,
+    "subscribers_count": 290,
+    "pushed_at": "2026-10-20T22:04:30Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "clone": 0,
+    "error": "",
+    "sha": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+    "stargazers_count": 109857,
+    "subscribers_count": 545,
+    "pushed_at": "2026-10-13T20:24:07Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "juliusbrussee/caveman",
+    "clone": 0,
+    "error": "",
+    "sha": "b4531dfc05a3ef0ba93b57e8bfa5f48564a4b4d6",
+    "stargazers_count": 114577,
+    "subscribers_count": 256,
+    "pushed_at": "2026-10-23T07:21:57Z",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "Graphify-Labs/graphify",
+    "clone": 0,
+    "error": "",
+    "sha": "c588b72d936927790a87ad009955078ed40562a3",
+    "stargazers_count": 133693,
+    "subscribers_count": 410,
+    "pushed_at": "2026-10-22T16:19:38Z",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "archived": false,
+    "default_branch": "v8"
+  },
+  {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "clone": 0,
+    "error": "",
+    "sha": "d14efff8ed1faa4187f004f79926f428c8074ec7",
+    "stargazers_count": 139313,
+    "subscribers_count": 569,
+    "pushed_at": "2026-10-23T10:06:31Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "dietrichgebert/ponytail",
+    "clone": 0,
+    "error": "",
+    "sha": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+    "stargazers_count": 174559,
+    "subscribers_count": 412,
+    "pushed_at": "2026-10-18T01:55:14Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "anthropics/skills",
+    "clone": 0,
+    "error": "",
+    "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+    "stargazers_count": 183220,
+    "subscribers_count": 1120,
+    "pushed_at": "2026-10-09T18:45:52Z",
+    "license": null,
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "multica-ai/andrej-karpathy-skills",
+    "clone": 0,
+    "error": "",
+    "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "stargazers_count": 222815,
+    "subscribers_count": 1287,
+    "pushed_at": "2026-04-20T10:05:04Z",
+    "license": null,
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "mattpocock/skills",
+    "clone": 0,
+    "error": "",
+    "sha": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
+    "stargazers_count": 301585,
+    "subscribers_count": 1577,
+    "pushed_at": "2026-10-22T09:35:28Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "obra/superpowers",
+    "clone": 0,
+    "error": "",
+    "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+    "stargazers_count": 304095,
+    "subscribers_count": 1093,
+    "pushed_at": "2026-10-23T03:48:57Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "AgricIDaniel/claude-seo",
+    "clone": 0,
+    "error": "",
+    "sha": "6be93f45064ffbadced572b5d5c95f55fd263af0",
+    "stargazers_count": 19822,
+    "subscribers_count": 162,
+    "pushed_at": "2026-10-22T16:47:40Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "zubair-trabzada/geo-seo-claude",
+    "clone": 0,
+    "error": "",
+    "sha": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+    "stargazers_count": 11204,
+    "subscribers_count": 79,
+    "pushed_at": "2026-10-23T06:42:07Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "clone": 0,
+    "error": "",
+    "sha": "e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
+    "stargazers_count": 56191,
+    "subscribers_count": 393,
+    "pushed_at": "2026-10-22T16:57:46Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  },
+  {
+    "repo": "AgriciDaniel/claude-blog",
+    "clone": 0,
+    "error": "",
+    "sha": "354442348815a7f0327077ad89af2c43cf4b4ab4",
+    "stargazers_count": 2487,
+    "subscribers_count": 19,
+    "pushed_at": "2026-10-14T08:51:33Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "archived": false,
+    "default_branch": "main"
+  }
+]
