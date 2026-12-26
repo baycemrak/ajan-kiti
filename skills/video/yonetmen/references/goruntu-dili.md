@@ -1,8 +1,8 @@
 # Görüntü dili: kadraj, kamera, ışık, renk (Referans)
 
 > Yönetmen defterinin görsel bölümünü, plan listesindeki ölçek/açı/hareket sütunlarını ya da bir anahtar kareyi
-> yazarken/denetlerken oku. Kaynak: görüntü yönetmenliği ders kaynakları (Mascelli *Five C's*, Bruce Block
-> *The Visual Story*, Katz *Shot by Shot*, animasyon stüdyolarının renk senaryosu pratiği). Genel ders bilgisi; sayfa doğrulanmadı.
+> yazarken/denetlerken oku. Kaynak: görüntü yönetmenliği ders kaynakları (sinematografi, görsel yapı
+> ve plan plan sahneleme ders kitapları, animasyon stüdyolarının renk senaryosu pratiği). Genel ders bilgisi; sayfa doğrulanmadı.
 
 ## Plan ölçeği ve ne işe yaradığı
 | Ölçek | İşlev |

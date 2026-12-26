@@ -1,4 +1,4 @@
-# 2026-12-12 — ai.withphil "8 ways to animate a still" gönderisi
+# 2026-12-12 — Instagram gönderisi: "8 ways to animate a still"
 
 Kaynak: Instagram `p/DfroHrACLMz` (8 slaytlık carousel, 13.11.2026). Açıklama ve slayt başlıkları okundu; videolar izlenmedi.
 Stiller: Claymation, Sign Painting, Scratchboard, Tin Toy, Flat Western, Textile Collage, Ukiyo-e (+1). Araç: Picsart Flow + Seedance 2.5 (ücretli).

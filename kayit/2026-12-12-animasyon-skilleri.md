@@ -1,4 +1,4 @@
-# 2026-12-12 — alamin.8020ai "7 Claude animation skills" gönderisi
+# 2026-12-12 — Instagram gönderisi: "7 Claude animation skills"
 
 Kaynak: Instagram `p/Dg0NxX9kSWk` (8 slaytlık carousel, 11.12.2026). Depolar scratchpad'e klonlanıp okundu.
 

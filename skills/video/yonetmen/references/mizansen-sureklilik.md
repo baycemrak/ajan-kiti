@@ -1,7 +1,7 @@
 # Mizansen, dekupaj ve süreklilik (Referans)
 
 > Mekân krokisi, sahneleme, plan listesi ve süreklilik kitabı yazarken oku. Sahne sahne onay öncesi süreklilik
-> kapısı `denetim.md`'dedir. Kaynak: sahneleme ve dekupaj dersleri (Katz *Shot by Shot*, Mamet *On Directing Film*,
+> kapısı `denetim.md`'dedir. Kaynak: sahneleme ve dekupaj dersleri (plan plan sahneleme ve film yönetme ders kitapları,
 > süreklilik amirliği pratiği). Genel ders bilgisi; sayfa doğrulanmadı.
 
 ## Mizansen: bedenler mekânda anlam üretir
@@ -23,7 +23,7 @@ başlangıç ve bitiş yerleri (ok ile), **bakış ekseni** (180° çizgisi), ka
 - **30° kuralı:** aynı özneye kesmede açı en az ~30° ya da ölçek belirgin değişir.
 
 ## Dekupaj (planlara bölme)
-- **Mamet ilkesi:** her plan tek, yalın bir fikri taşır ("kapı kapalı", "anahtar yok"); anlam planların yan yana gelişinden doğar (Kuleshov etkisi).
+- **Tek plan, tek fikir:** her plan tek, yalın bir fikri taşır ("kapı kapalı", "anahtar yok"); anlam planların yan yana gelişinden doğar.
 - **Kapsama (coverage) kararı:** çizgi filmde her plan pahalıdır; gerçek çekimdeki gibi her açıdan çekip kurguda seçmek yok. Plan listesi kurgunun kendisidir. Yine de en önemli an için bir yedek (tepki ya da insert) planlanır: kurguda kusur gizlemenin en ucuz yolu.
 - Bir sahnenin tipik iskeleti: kuruluş (coğrafya) → ilişki (iki kişi) → yaklaşma (yakınlar) → dönüm (en yakın plan ya da insert) → sonuç (geri çekilme). Bilinçli olarak bozulabilir, ama önce bilinmeli.
 - **Önce coğrafya, sonra kargaşa.** Kalabalık ya da kovalamaca geniş planla başlar.

@@ -1,8 +1,8 @@
 # Oyunculuk ve oyuncu yönetimi (Referans)
 
 > Karakter sayfası, poz kütüphanesi, replik/seslendirme yönetimi ve oyunculuk notu yazarken oku.
-> Kaynak: oyuncu yönetimi (Stanislavski geleneği, Judith Weston), doğaçlama ve statü (Keith Johnstone),
-> animasyon oyunculuğu (Ed Hooks, Richard Williams, Thomas & Johnston). Genel ders bilgisi; sayfa doğrulanmadı.
+> Kaynak: oyuncu yönetimi (eylem temelli oyunculuk geleneği), doğaçlama ve statü çalışmaları,
+> animasyon oyunculuğu ders kitapları. Genel ders bilgisi; sayfa doğrulanmadı.
 
 ## Karaktere yön vermenin dili
 - **Sonuç değil eylem iste.** "Kızgın ol" yerine "onu odadan çıkarmaya çalış". Duygu, engellenen eylemin yan ürünüdür.

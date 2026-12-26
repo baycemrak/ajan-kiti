@@ -1,6 +1,6 @@
 # On iki animasyon ilkesi ve bu motor
 
-Disney animatörlerinin 1930'larda adını koyduğu on iki ilke. Tanımlar kendi cümlemizdir. Ölçülebilen dördünü `render.mjs hareket` sayar (eşikler `ESIK` tablosunda, sentetik sayfalarla sınandı); geri kalanı panoda ve oynatıcıda gözle bakılır, ona uydurma ölçü yoktur.
+1930'larda bir animasyon stüdyosunda adı konan on iki ilke. Tanımlar kendi cümlemizdir. Ölçülebilen dördünü `render.mjs hareket` sayar (eşikler `ESIK` tablosunda, sentetik sayfalarla sınandı); geri kalanı panoda ve oynatıcıda gözle bakılır, ona uydurma ölçü yoktur.
 
 Öğeyi bildir: `window.izle = ['#kart', {sec: '#kedi', tur: 'canli'}, {sec: '#piston', tur: 'mekanik'}]`. `canli` öğede düz yol uyarıdır; `mekanik` öğede yay ve katılık aranmaz; işaretsiz öğede ikisi de yalnız BİLGİ satırıdır.
 Çıktının üç düzeyi var: **KALDI** (çıkış kodu 1), **UYARI** (bak, bilerek yaptıysan geç), **BİLGİ** (not).

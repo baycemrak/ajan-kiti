@@ -1,11 +1,11 @@
 # Montaj, ritim ve ses tasarımı (Referans)
 
 > Plan listesinin kesme/geçiş/ses sütunlarını, animatiği, ses planını ve son kurguyu yazarken/denetlerken oku.
-> Kaynak: kurgu ve ses dersleri (Walter Murch *In the Blink of an Eye*, Michel Chion *Audio-Vision*, Eisenstein ve
-> Kuleshov montaj kuramı). Genel ders bilgisi; sayfa doğrulanmadı.
+> Kaynak: kurgu ve ses dersleri (kurgu ve film sesi ders kitapları, klasik
+> montaj kuramı). Genel ders bilgisi; sayfa doğrulanmadı.
 
 ## Kesme kararı
-- **Murch'ün altı ölçütü (önem sırasıyla):** duygu > öykü > ritim > bakış izi (gözün ekranda nereye gittiği) > iki boyutlu ekran düzlemi > üç boyutlu mekân sürekliliği. Duyguyu doğru taşıyan kesme küçük süreklilik kusurunu affettirir; tersi olmaz.
+- **Kesmenin altı ölçütü (önem sırasıyla):** duygu > öykü > ritim > bakış izi (gözün ekranda nereye gittiği) > iki boyutlu ekran düzlemi > üç boyutlu mekân sürekliliği. Duyguyu doğru taşıyan kesme küçük süreklilik kusurunu affettirir; tersi olmaz.
 - **Ne zaman kes:** yeni bilgi gerektiğinde, düşünce değiştiğinde, eylemin ortasında (görünmez kesme) ya da göz kırpar gibi bir duygu tamamlandığında. Plan, verdiği bilgi tükenince biter; bir nefes erken kesmek bir nefes geç kesmekten iyidir.
 - **Bakış izi:** kesmeden önce gözün olduğu yere, kesmeden sonra yeni ilgi merkezi gelmeli; göz zıplamamalı.
 - **Kesme türleri:** düz kesme (varsayılan) · eşleşme kesmesi (biçim/hareket/ses) · eylem üstünde kesme · ara plan (cutaway, tepki/insert) · zaman sıçraması (jump cut, bilinçli) · çapraz kurgu (paralel çizgiler) · J/L kesmesi (ses görüntüden önce ya da sonra geçer).
@@ -23,8 +23,8 @@
 - **Can sıkıntısı haritası:** öykü filminde her 5–8 sn'de (belgesel ve Shorts sınırı: `dopamin` §2) seyircinin dikkatini yenileyen bir değişim var mı? (ölçek, yön, yeni bilgi, ses olayı, ritim kırılması)
 
 ## Montaj kuramından iki araç
-- **Kuleshov:** aynı nötr yüz, ardından gelen plana göre aç, üzgün ya da arzulu okunur. Çizgi filmde az pozla çok oyunculuk buradan gelir.
-- **Çarpışma (Eisenstein):** iki zıt imgenin yan yana gelişi üçüncü bir anlam üretir; belgesel ve açıklayıcı videoda güçlü.
+- **Yan yana koyma etkisi:** aynı nötr yüz, ardından gelen plana göre aç, üzgün ya da arzulu okunur. Çizgi filmde az pozla çok oyunculuk buradan gelir.
+- **Çarpışma:** iki zıt imgenin yan yana gelişi üçüncü bir anlam üretir; belgesel ve açıklayıcı videoda güçlü.
 
 ## Ses tasarımı
 - **Katmanlar (plan başına):** oda tonu · ortam · foley (adım, kumaş, nesne) · nokta efekt · diyalog/anlatım · müzik. Sürekli bir ortam katmanı plan değişimlerini birbirine diker; görsel küçük kusurları gizler.

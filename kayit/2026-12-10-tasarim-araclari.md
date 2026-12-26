@@ -1,4 +1,4 @@
-# 2026-12-10 — valeridoesai reel'i: "AI yapımı görünmeyen site için 5 araç"
+# 2026-12-10 — Bir Instagram reel'i: "AI yapımı görünmeyen site için 5 araç"
 
 Kaynak: https://www.instagram.com/reels/Dgubd5TRab8/ (42 sn; açıklama + video kareleri okundu, ses dinlenmedi).
 

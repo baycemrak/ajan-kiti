@@ -1,12 +1,12 @@
 # 2D Çizgi Film Hareket, İskelet ve Yüz Oyunculuğu Mekaniği (Referans)
 
-Bu rehber Preston Blair (*Cartoon Animation*), *The Illusion of Life* (12 İlke), Spine 2D / Live2D katmanlı mesh deformasyonu ve Türkçe fonem–viseme kurallarını kodla çizgi film üretimi için tek sözleşmede birleştirir.
+Bu rehber klasik çizgi film animasyonu ders kitaplarının yürüyüş döngüsünü ve on iki ilkesini, Spine 2D / Live2D katmanlı mesh deformasyonu ve Türkçe fonem–viseme kurallarını kodla çizgi film üretimi için tek sözleşmede birleştirir.
 
 > **Hangi kural önce gelir:** bu belgedeki mesh yolları (§1'de uzuvları ağla bükme, §3'te çeneyi ağla esnetme) yalnız proje bu yöntemi
 > açıkça seçtiyse geçerlidir. Seçmediyse [`denetim.md`](denetim.md) ("kod uzuv, boyun, çene çizmez ya da bükmez") ve
 > [`malzeme-hareketi.md`](malzeme-hareketi.md) (dokulu boya mesh ile bükülmez) önce gelir: hareket ayrı çizimle, ağız ayrı çizim setiyle yapılır.
 
-## 1. Yürüyüş ve Koşu Mekaniği (Preston Blair 8 Fazlı Döngü)
+## 1. Yürüyüş ve Koşu Mekaniği (8 Fazlı Döngü)
 
 Durağan bir koşu ya da yürüyüş görselini ekranda yatay kaydırmak ("buz pateni") **kesinlikle yasaktır**. Ayak zemine bastığı anda dünya koordinatında sabit kalmalı (sıfır foot-sliding), gövde o ayağın üzerinden geçmelidir.
 
