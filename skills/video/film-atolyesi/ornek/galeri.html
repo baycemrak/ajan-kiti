@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Görünüm galerisi</title><link rel="stylesheet" href="/kit/film.css">
+<style>#sahne { display: grid; grid-template-columns: repeat(4, 1fr) } .g { padding: calc(var(--b)*3.4); display: flex; flex-direction: column; gap: calc(var(--b)*1.6); justify-content: center; font-size: calc(var(--b)*2.1); overflow: hidden }
+.g .baslik { font-size: calc(var(--b)*5.6) } .g .kart { padding: calc(var(--b)*1.6); border-radius: min(var(--kose), calc(var(--b)*3)) } .g .dugme { font-size: calc(var(--b)*2) }</style>
+<div id="film"><div id="sahne"></div></div>
+<script type="module">
+import {film} from '/kit/hareket.js'; import {GORUNUMLER, giydir} from '/kit/gorunumler.js';
+for (const [ad, g] of Object.entries(GORUNUMLER)) { const d = document.createElement('div'); d.className = 'g'; d.innerHTML = `<h2 class="baslik">Ağır ışık</h2><div class="kart"><b class="ana">${ad}</b><br>${g.aciklama}</div><span class="dugme">Şimdi dene</span>`; document.getElementById('sahne').append(d); giydir(d, ad); }
+const f = film({sure: 4, bicim: 'yatay', gorunum: 'gece-vapuru'}); f.giris('.g .baslik', .1, {tur: 'maske', gecikme: .06}).giris('.g .kart', .5, {gecikme: .06}).giris('.g .dugme', .9, {tur: 'buyu', gecikme: .06});
+</script>

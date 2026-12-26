@@ -1,0 +1,379 @@
+# Tetik çakışma sorguları — araclar/tetik.py okur.
+# Biçim: sorgu<TAB>beklenen-skill (- = hiçbiri)<TAB>isteğe bağlı etiket (komsu = komşu ayırt etme sorgusu)
+# Gerçek kullanıcı cümlesi yaz; açıklamayı kopyalama. Yeni skill → en az 2 satır + en yakın komşusuyla 1 komsu satırı.
+
+# --- cekirdek
+Bu kuralı CLAUDE.md'ye ekle, kısa olsun	ajan-yazimi
+yeni bir skill yazalım, talimatı da düzelt	ajan-yazimi
+tüm repoyu denetle, ne silebiliriz bak	denetim
+do a full audit of this module and tell me what we could delete	denetim
+oturumu kapatıyorum, devir notu bırak	devir
+current-state çok büyüdü, kısalt	devir
+GLOSSARY.md'ye sipariş ve sevkiyat terimlerini ekleyelim	domain-modeling
+record an ADR for choosing Postgres over Mongo	domain-modeling
+kargo firmasının webhook'u aynı olayı iki kez gönderirse ne olur	entegrasyon-guvencesi
+ERP senkronunda timeout olunca sipariş iki kez mi yazılıyor	entegrasyon-guvencesi
+testler dün geçiyordu, bugün test kırmızı; neden böyle	hata-ayiklama
+sayfa birden yavaşladı, bir şey bozuldu	hata-ayiklama
+şu PR'a bak, doğru mu yapılmış	inceleme
+review my uncommitted changes before I commit	inceleme
+bu haftanın iş durumunu çıkar, ciro hedefi nerede	is-paneli
+haftalık rapor hazırla, satış hunisinde darboğaz ne	is-paneli
+yeni iade modülünü nasıl yapalım, önce planla	is-plani
+bu entegrasyon için dilimlere bölünmüş bir spec yaz	is-plani
+bitti diyebilir miyiz, deploy edilebilir mi	kanitla-bitir
+sürüm çıkmadan önce her şey gerçekten hazır mı	kanitla-bitir
+pazaryeri API'si bu alanı böyle mi döndürüyor, resmî belgeden doğrula	kaynaga-dayan
+kütüphane yükseltmesinde ne kırılır, kurulu sürüme bak	kaynaga-dayan
+bu fatura hesabı için ikinci görüş al, emin misin	kuskucu
+stok düşme mantığını çürütmeye çalış, çapraz kontrol yap	kuskucu
+bu fikri sorgula, beni zorla	sorgula
+grill me on this plan before we build anything	sorgula
+bu özelliği test-first yazalım, red-green-refactor	tdd
+write integration tests first, then the feature	tdd
+projeyi ajanlarla incele, neyi kaçırıyoruz	uzman-inceleme
+panel incelemesi: ne kadar güvenli ve hızlı	uzman-inceleme
+bunu otomatikleştir, her gün kendi çalışsın	otomasyon
+cron kur, ajan gece çalışsın	otomasyon
+giriş akışı için Playwright ile e2e test yaz	e2e-test
+test bazen geçiyor bazen kalıyor, flaky galiba	e2e-test
+siparişler tablosuna kolon ekle, migration yaz	migration-guvenligi
+canlıda index eklerken tablo kilitlendi, backfill nasıl yapılmalı	migration-guvenligi
+değişikliklerimi commit at ve PR aç	pr-disiplini
+PR açıklaması yaz, sonra inceleme yorumlarına yanıt ver	pr-disiplini
+uygulamayı App Store'a göndermeden önce neye bakmalıyım	mobil
+Play'e yükle dedim, mağaza reddetti; hedef API düzeyi düşükmüş	mobil
+yapı numarası app.json ile build.gradle'da farklı, hangisi doğru	mobil
+eski uygulama sürümü hâlâ sahada, zorunlu güncelleme nasıl kurulur	mobil
+OTA güncelleme ile yerel kod değişikliği gönderebilir miyim	mobil
+bu servisi canlıya çıkalım, önce geri alma planı yaz	dagitim
+Dockerfile yaz, sonra CI/CD kur	dagitim
+alan adını yeni sunucuya taşı, TLS sertifikası kesilmesin	dagitim
+küçük ekibiz, Kubernetes lazım mı yoksa tek sunucu yeter mi	dagitim
+yedekten geri yükleme provası yapalım, sağlık ucu da ekle	dagitim
+loglar düz metin, okunmuyor; log ekle ve alanları düzenle	gozlemlenebilirlik
+gece site çöktü, sabah müşteriden öğrendik; bozulunca haberimiz olsun	gozlemlenebilirlik
+çok alarm geliyor, kimse bakmıyor artık; hangisini silelim	gozlemlenebilirlik
+ödeme akışı için SLO belirle, hata bütçesi ne kadar	gozlemlenebilirlik
+dünkü kesinti için olay sonrası rapor, postmortem yaz	gozlemlenebilirlik
+bu CSV'yi analiz et, hangi ürün daha iyi satıyor	veri-analizi
+dönüşüm %2,1'den %2,6'ya çıktı, fark anlamlı mı	veri-analizi
+Excel dökümüne bak, sipariş toplamı panelle tutmuyor; sayılar tutmuyor	veri-analizi
+geçen ayla karşılaştır, satış gerçekten arttı mı	veri-analizi
+sepet tutarında ortalama mı medyan mı yazmalıyım	veri-analizi
+
+# --- seo
+ChatGPT bizi önersin istiyorum, nerelere kaydolalım	isletme-gorunurlugu
+Google İşletme Profili'ndeki yorumlara cevap yazalım	isletme-gorunurlugu
+sitenin teknik SEO denetimini yap	kanitli-seo
+AI aramalarında sitemiz görünüyor mu, kanıtla	kanitli-seo
+kahve değirmeni için ürün rehberi blog yazısı yaz	kaynakli-icerik
+bu blog taslağını yayın öncesi doğrula	kaynakli-icerik
+81 il için şablonla şehir sayfaları üretelim	programmatic-seo
+plan comparison pages at scale from our product data for SEO	programmatic-seo
+ürün sayfasına JSON-LD ekle	schema
+breadcrumb yapısal verisi hata veriyor, Schema.org işaretlemesini düzelt	schema
+site yapısını planla, hangi sayfalar lazım	site-architecture
+URL yapısı ve menü nasıl olmalı	site-architecture
+
+# --- tasarim
+landing page çok jenerik duruyor, tasarlanmış gibi görünsün	design-taste-frontend
+build a premium portfolio site with an award-level hero	design-taste-frontend
+yeni arayüzde tipografi ve estetik yön için rehberlik et	frontend-design
+help me pick a distinctive visual direction so the UI doesn't read as templated defaults	frontend-design
+Hallmark ile yeni bir sayfa tasarla	hallmark
+/hallmark redesign src/pages/index.html	hallmark
+bu MP4'ü kaydırdıkça oynayan siteye çevir	kaydirmali-site
+Apple tarzı ürün sayfası istiyorum, scroll-driven video	kaydirmali-site
+sıfırdan design system kur, renk paleti ve font eşleşmesi öner	ui-ux-pro-max
+bu ekranı yeniden tasarla, UI denetimi yap	ui-ux-pro-max
+review my UI and check accessibility	web-design-guidelines
+arayüz kodunu Web Interface Guidelines'a göre kontrol et	web-design-guidelines
+hangi animasyon kütüphanesini kullanalım	web-ui-standard
+şu siteden aldım, bu bileşeni ekle	web-ui-standard
+
+# --- video
+bu metin yapay zekâ yazmış gibi, sadeleştir	anlatim-atolyesi
+Instagram için carousel metni ve kanca kalıbı lazım	anlatim-atolyesi
+Blender'da low-poly bir 3B sahne kur ve render et	blender-3d
+geometry nodes ile çim alanı yap	blender-3d
+tek cümleden boyalı kısa film için video istemi yaz	boyali-kisa-film
+karakter tutmuyor, istemi düzelt; tablo gibi animasyon olacak	boyali-kisa-film
+izleyici 20. saniyede sıkılıyor, anlatım sıkıcı	dopamin
+Bilgi Shorts'unun metnini dopamin sınavından geçir	dopamin
+bir düğme tıklaması için ses efekti üret	earshot
+bu iki miksin seviyesini ölçerek karşılaştır, ben duyamıyorum	earshot
+suluboya dokulu el çizimi animasyon, maskot el sallasın	el-cizimi-animasyon
+p5.brush ile karakter animasyonu yap	el-cizimi-animasyon
+Figma'daki logo ve marka renklerini videoda kullan	figma
+use this Figma frame as a storyboard in the video	figma
+uygulamamız için ekran kaydından tanıtım videosu yap	film-atolyesi
+İstanbul–Tokyo uçuş haritası animasyonu	film-atolyesi
+bu cümleye kâğıt kolaj b-roll yap	gbro-collage-broll
+halftone paper collage b-roll for this spoken line	gbro-collage-broll
+HyperFrames ile lansman filmi render et	hyperframes
+make a music video with HTML rendered to video	hyperframes
+hyperframes CLI ile yeni proje scaffold et ve preview aç	hyperframes-cli
+the render failed, read the JSON from the HyperFrames CLI and recover	hyperframes-cli
+videoya CRT scanlines ve glitch geçişi ekle, hazır blok var mı	hyperframes-registry
+hyperframes add ile kinetic type bileşeni kur, catalog'a bak	hyperframes-registry
+Ukiyo-e stilinde kısa film yap	lemo-opuscar
+which film styles are there in the Lemo-Opuscar library	lemo-opuscar
+HyperFrames videosuna voiceover ve müzik bul	media-use
+footage looks dark and flat, give it a colour grade	media-use
+hasret üzerine Türkçe şarkı sözü yaz, hece ölçüsü tutsun	muzik
+Suno istemi hazırla, stil istemi de olsun	muzik
+bir kupanın düşüp kırıldığı 10 saniyelik nesne filmi	nesne-filmi
+kodla kısa film: tek nesnelik film, 3D loop	nesne-filmi
+OpenMontage ile belgesel montaj yapalım	openmontage
+stok/arşiv klibinden kurgu için hazır video hattı	openmontage
+animasyona gerçek kayıtlardan ses tasarımı, miks ve master	real-sound
+build a realistic soundtrack from licensed recordings and mux it	real-sound
+Remotion projesinde TransitionSeries zamanlaması bozuk	remotion-rehberi
+React ile video: remotion render ayarları	remotion-rehberi
+Remotion kompozisyonumu HyperFrames'e taşı	remotion-to-hyperframes
+port this Lottie animation and verify it frame by frame against the original	remotion-to-hyperframes
+bu videoyu birebir yeniden yap, düzenlenebilir proje olsun	reverse-any-video
+recreate this mp4 as an editable project	reverse-any-video
+oyun için ses listesi çıkar, adım sesi altı varyasyon	sfxwright
+döngü neden tıklıyor; bu kaydı ticari kullanabilir miyim	sfxwright
+sunum yapacağım, konuşmacı notlu bir deck hazırla	slideshow
+build a presentation with fragment reveals and presenter mode	slideshow
+Finance Explainer stilinde bir bölüm yap, konu enflasyon	style-sampling
+make an episode in the style of 3D True Crime	style-sampling
+video slayt gibi duruyor, geçişler sert	tek-plan-hareket
+referans videoyu ölç, sonra jüri gibi puanla	tek-plan-hareket
+Ink Press şablonuyla ürün tanıtım filmi	video-shotcraft
+use video-shotcraft to add sound effects to this shot	video-shotcraft
+bu röportaj kaydını konuşarak kurgula, altyazı göm	video-use
+cut this talking head video, transcribe it and burn subtitles	video-use
+VoiceStudio ile yerel seslendirme üret	voicestudio
+dub this narration with a saved voice in VoiceStudio	voicestudio
+Vox tarzı 45 saniyelik açıklayıcı: uçaklar neden beyaz	vox-explainer
+make a Vox-style video about why coffee prices rise	vox-explainer
+çizgi film yap: adam patronu arayıp bahane uyduruyor	yonetmen
+bu sahne için plan listesi ve kamera açıları çıkar	yonetmen
+karakter konuşsun, dudak senkronu çıkar	dudak-senkronu
+ağız hareketi sese uymuyor, viseme çizelgesini denetle	dudak-senkronu
+Türkçe seslendirmeye lip sync lazım, Rhubarb kurulu değil	dudak-senkronu
+bu replik için kare kare ağız şekli listesi ver	dudak-senkronu
+
+# --- youtube / instagram
+Instagram istatistiklerimi yapıştırıyorum, ne tuttu ne tutmadı	ig-audit
+read my analytics and tell me why this reel flopped	ig-audit
+bu Reel için caption ve üç hashtag yaz	ig-caption
+write the caption for this carousel	ig-caption
+Instagram profilimi puanla, bio'yu düzelt	ig-profile
+optimize my profile, why don't people follow me	ig-profile
+bu video için kapak yap, dört aday olsun	kapak
+thumbnail tutmadı, kapakları sına	kapak
+TikTok videosu için senaryo iskeleti lazım, döngü de kuralım	kisa-video
+bu kısa videonun sonunda CTA ne olsun, kaydet mi gönder mi	kisa-video
+sabit yorum olarak ne yazayım	kisa-video
+yoruma yaz link göndereyim desem yem sayılır mı	kisa-video
+Reels mi Shorts mu, süre ve etiket sınırları neydi	kisa-video
+üç platforma aynı video gidecek, hangisinde açıklamaya bağlantı koyabilirim	kisa-video
+is "comment YES" engagement bait on TikTok	kisa-video
+bu videoya düet mi yapsam stitch mi	kisa-video
+bitmiş dikey videoyu Shorts, Reels ve TikTok'a yükle	short-video-distribution
+post this rendered vertical video as a TikTok and a Reel	short-video-distribution
+videoya bölümler ekle, zaman damgalarıyla	yt-chapters
+add chapters from this transcript	yt-chapters
+ham kayıtta ölü boşlukları kes, transkriptten kesim listesi çıkar	yt-edit
+I rambled, tighten this video	yt-edit
+bu videoya başlık öner	yt-package
+my CTR is bad, give me title ideas	yt-package
+tutma grafiğini yapıştırdım, nerede kapatıyorlar	yt-retention
+why do people stop watching, here is the retention CSV	yt-retention
+bir sonraki videom için senaryo yaz, ilk 15 saniyenin kancası yok	yt-script
+write a YouTube video script with hook options	yt-script
+bu uzun videodan Shorts çıkar	yt-shorts
+what should I clip from this podcast	yt-shorts
+nişimde şu an ne tutuyor, viral videoları bul	yt-viral
+competitor research: why did this video blow up	yt-viral
+
+# --- komşu ayırt etme
+tek bir commit'i incele, kurallara uyuyor mu	inceleme	komsu
+bütün modülü baştan sona denetle, mimariyi değerlendir	denetim	komsu
+güvenlik ve performans uzmanları projeyi gözden geçirsin	uzman-inceleme	komsu
+bu değişiklik para mantığına dokunuyor, çürütmeye odaklı ikinci göz istiyorum	kuskucu	komsu
+testler geçiyor demeden önce komutu çalıştırıp kanıtla	kanitla-bitir	komsu
+hata var; düzeltmeden önce kök nedeni bul	hata-ayiklama	komsu
+devir kaydı şişti, arşive taşı	devir	komsu
+tek bir pat sesi üret, nasıl duyulduğunu ölç	earshot	komsu
+filmin tamamına gerçek kayıtlardan ses kuşağı kur	real-sound	komsu
+ses efektlerinin kaynağını ve lisansını diskte tut; yayına çıkar mı	sfxwright	komsu
+başlığı değiştir, kapak yazısı ne olsun	yt-package	komsu
+kapağın görüntüsünü tasarla, rakip kapakların arasında kör turnuvayla sına	kapak	komsu
+ürün demosu videosu, hazır görünümlerden biriyle	film-atolyesi	komsu
+6 saniyelik tek nesnelik film, sesi de kodla yazılsın	nesne-filmi	komsu
+kısa tanıtım videosunda ritim yok; kesintisiz kamera ve akışkan geçiş istiyorum	tek-plan-hareket	komsu
+HTML'den videoya render sözleşmesi neydi	hyperframes	komsu
+projede remotion paketi var, animasyonlu harita ekle	remotion-rehberi	komsu
+XML sitemap ve teknik SEO denetimi	kanitli-seo	komsu
+makale sayfasına Schema.org yapısal veri ekle	schema	komsu
+sayfa hiyerarşisi ve iç bağlantı planı	site-architecture	komsu
+herkese açık pazarlama sitesini ödüllük görünecek şekilde yeniden tasarla	design-taste-frontend	komsu
+dışarıdan aldığım shadcn bileşen kodunu denetle, Motion ile geçiş ekle	web-ui-standard	komsu
+yeni marka için renk paleti ve font eşleşmesi seç	ui-ux-pro-max	komsu
+use Hallmark to design a new page	hallmark	komsu
+convert my Remotion code to HyperFrames	remotion-to-hyperframes	komsu
+copy this one video frame by frame	reverse-any-video	komsu
+kanıtlanmış bir stilde yeni bölüm: Collage Explainer	style-sampling	komsu
+Studio'dan tutma oranı dışa aktarımı elimde, izleyici neden gidiyor	yt-retention	komsu
+anlatım donuk duruyor, izletmiyor; yeniden kanca kur	dopamin	komsu
+Blender ile gerçek 3B sahne ve rig	blender-3d	komsu
+yağlı boya stilinde, tamamen kodla yapılmış kısa film	lemo-opuscar	komsu
+Reel açıklaması değil, profilimdeki bio zayıf	ig-profile	komsu
+bu Reel'in caption'ını yaz, hashtag kaç tane olsun	ig-caption	komsu
+kısa videonun açıklamasında iki istek var, CTA'yı teke indir, yem var mı bak	kisa-video	komsu
+dikey video bitti, TikTok ve Reels'e yükleme sayfası hazırla	short-video-distribution	komsu
+podcast kaydından hangi anı kesip kısa yapalım	yt-shorts	komsu
+arşiv görüntüsünden belgesel montaj hattı	openmontage	komsu
+SEO içerik taslağını kaynaklı iddialarla yaz	kaynakli-icerik	komsu
+hikâye yapısı ve satış metni için rehber lazım	anlatim-atolyesi	komsu
+storyboard ve animatik çıkar, oyunculuğu yönet	yonetmen	komsu
+bu videodan kısa kes, hangi anı keselim	yt-shorts	komsu
+işletmemiz haritalarda çıkmıyor, dizin ve listeleme kayıtları	isletme-gorunurlugu	komsu
+n8n mi kod mu, bu işi hangisiyle zamanlayalım	otomasyon	komsu
+tarayıcıda uçtan uca test, birim testi değil	e2e-test	komsu
+write integration tests first, not browser tests	tdd	komsu
+veritabanı şema değişikliği canlıya çıkmadan geri alma planı	migration-guvenligi	komsu
+kendi değişikliğimi PR'a hazırlıyorum, dal adı ve commit mesajı	pr-disiplini	komsu
+başkasının PR'ına bak, doğru mu yapılmış	inceleme	komsu
+mobil uygulamanın giriş akışını emülatörde uçtan uca doğrula, izin reddini de dene	mobil	komsu
+yeni kolonu ekleyen sürümü kesintisiz yayına al, önce kod mu şema mı	migration-guvenligi	komsu
+canlıda ödeme şu an hata veriyor, kök nedeni bul	hata-ayiklama	komsu
+bu haftanın iş durumunu çıkar, ciro hedefinin neresindeyiz	is-paneli	komsu
+ağız çizimlerini ve yüz oyunculuğunu yönet, sahneyi onayla	yonetmen	komsu
+repliği Türkçe seslendir, ses dosyası üret	voicestudio	komsu
+
+# --- hiçbiri (skill tetiklenmemeli)
+merhaba	-
+saat kaç	-
+şu değişkenin adını toplam yap	-
+README'deki yazım yanlışını gider	-
+bu regex ne yapıyor	-
+git log'un son 5 satırını göster	-
+2 ile 3'ü topla	-
+what does this function return	-
+rename foo to bar in utils.py	-
+bu JSON dosyasını güzel biçimlendir	-
+Python'da liste nasıl ters çevrilir	-
+thanks, that works	-
+
+# --- tutma kümesi (26.12.2026): puanlama ayarlanırken görülmedi, yalnız ölçüldü
+bu fonksiyonu iki parçaya böl	-
+şu import satırını sil	-
+değişken adını camelCase yap	-
+dosyanın sonuna boş satır ekle	-
+for döngüsünü list comprehension'a çevir	-
+JavaScript'te iki diziyi nasıl birleştiririm	-
+bu satırdaki girintiyi düzelt	-
+kodu prettier ile biçimlendir	-
+sort the dictionary by value in Python	-
+what's the difference between let and const	-
+add a docstring to this function	-
+convert this string to uppercase	-
+remove the unused variable on line 12	-
+yorum satırındaki yazım hatasını düzelt	-
+Türkiye'nin başkenti neresi	-
+bugün hava nasıl	-
+15'in yüzde 20'si kaç eder	-
+bu dosyada kaç satır var	-
+klasördeki dosyaları listele	-
+sabit değeri 10'dan 20'ye çıkar	-
+explain what a closure is	-
+fix the typo in the comment	-
+make this variable name shorter	-
+ls çıktısını açıkla	-
+tırnak işaretlerini tek tırnağa çevir	-
+how do I reverse a string in JavaScript	-
+testler geçiyor ama canlıda sipariş toplamı yanlış çıkıyor, neden	hata-ayiklama
+the build broke after the upgrade, find the root cause	hata-ayiklama
+her gece 03:00'te yedek alan bir cron kuralım	otomasyon
+Playwright testi bazen geçiyor bazen kalıyor	e2e-test
+users tablosuna NOT NULL kolon eklemem lazım, tablo büyük	migration-guvenligi
+değişiklikleri commit'le ve PR aç	pr-disiplini
+App Store'a göndermeden önce sürüm numarasını kontrol et	mobil
+deploy öncesi geri alma planı yazalım	dagitim
+alarm kuralım, hata oranı artınca haber versin	gozlemlenebilirlik
+bu CSV'den geçen ayla bu ayı karşılaştır	veri-analizi
+bitti diyebilir miyiz, yayına hazır mı	kanitla-bitir
+is this plan solid? grill me on it	sorgula
+yeni ödeme entegrasyonunu dilimlere böl, yol haritası çıkar	is-plani
+bu kütüphanenin yeni sürümünde bu fonksiyon kalktı mı, resmî belgeye bak	kaynaga-dayan
+ürün sayfalarına JSON-LD ekle	schema
+sitemizin teknik SEO denetimini yap	kanitli-seo
+landing page jenerik duruyor, yeniden tasarla	design-taste-frontend
+write a title and thumbnail text for my next video	yt-package
+şarkı sözü yaz, hece ölçüsü tutsun	muzik
+videoya kapak tasarla, dört aday olsun	kapak
+Blender'da low-poly bir sahne render et	blender-3d
+Google İşletme Profili'mizi düzenleyelim, yorumlara cevap yazalım	isletme-gorunurlugu
+review this pull request before merge	inceleme
+audit the whole repo for dead code	denetim
+haftalık satış raporu çıkar, darboğaz nerede	is-paneli
+kapı gıcırtısı için ses efekti üret	earshot
+sipariş senkronu aynı kaydı iki kez yazıyor, idempotency ekleyelim	entegrasyon-guvencesi
+bu karar riskli, ikinci görüş al	kuskucu
+# --- ikinci tutma kümesi (26.12.2026): kök tabanı seçildikten sonra yazıldı, yalnız ölçüldü
+bu if bloğunu switch'e çevir	-
+fonksiyonun dönüş tipini string yap	-
+iki sayının ortalamasını hesapla	-
+bu satırı yorum satırı yap	-
+git branch nasıl silinir	-
+array'in son elemanını al	-
+bu sınıfın adını UserService olarak değiştir	-
+null kontrolü ekle	-
+noktalı virgülleri kaldır	-
+bu kodu daha okunur yaz	-
+console.log satırlarını temizle	-
+what is the time complexity of binary search	-
+rename this file to config.yaml	-
+indent this block with 4 spaces	-
+how do I merge two dicts in Python	-
+change the default port to 8080	-
+capitalize the first letter of each word	-
+which is faster, a set or a list lookup	-
+delete the trailing whitespace	-
+teşekkürler, oldu	-
+kaç kilometre 5 mil eder	-
+tamam devam et	-
+swap these two arguments	-
+bu sabitin değerini 30 yap	-
+müşteri görüşmesinden çıkan terimleri sözlüğe yaz, ADR de açalım	domain-modeling
+yarın başka oturumda devam edeceğim, handoff notu yaz	devir
+AGENTS.md'ye yeni kural ekle	ajan-yazimi
+güvenlik ve hız açısından uzmanlar projeyi gözden geçirsin	uzman-inceleme
+önce kırmızı test yaz, sonra kodu	tdd
+the checkout test is flaky in CI	e2e-test
+Android yapı numarasını artır, imzalama ayarını kontrol et	mobil
+Dockerfile ve GitHub Actions dosyasını yayın öncesi gözden geçir	dagitim
+log'ları JSON yapalım, SLO tanımlayalım	gozlemlenebilirlik
+Excel dökümünde ortalama mı medyan mı kullanmalıyım	veri-analizi
+karakterin ağız hareketlerini sese göre çıkar, viseme çizelgesi lazım	dudak-senkronu
+blog yazısı yaz: kahve demleme rehberi, kaynaklı olsun	kaynakli-icerik
+binlerce şehir sayfasını veriden üretelim	programmatic-seo
+site URL yapısını ve menüyü planla	site-architecture
+bu videoyu kaydırdıkça oynayan bir siteye çevir	kaydirmali-site
+write chapters with timestamps for this video	yt-chapters
+izleyici tutma grafiğini oku, nerede düşüyor	yt-retention
+Instagram profilimi puanla	ig-profile
+write a caption for this reel	ig-caption
+Remotion projesinde animasyonlu harita yap	remotion-rehberi
+anlatım sıkıcı, kancayı güçlendir	dopamin
+çizgi film bölümü için plan listesi ve storyboard çıkar	yonetmen
+metin yapay zekâ yazmış gibi duruyor, sadeleştir	anlatim-atolyesi
+find a niche for a faceless channel	yt-viral
+her pazartesi raporu otomatik gönderen bir launchd işi kur	otomasyon
+kancanın ekran yazısı sözü tekrarlıyor, katmanları ayrı yaz	dopamin
+Short kancasını sessiz izleme sınamasından geçir, izletmiyor	dopamin
+kanca denetimi yap, ilk cümle tarihle başlıyor	dopamin
+fikir takip tablosunu denetle, bayatlayan fikirleri ayıkla	anlatim-atolyesi
+video fikri kalmadı, içerik sütunları ve biçim matrisi kur	anlatim-atolyesi
+bu hafta ne paylaşalım, fikirleri puanla	anlatim-atolyesi
+Short'tan uzun videoya köprü nasıl kurulur, ilgili video nereden eklenir	yt-shorts
+bu Short hangi uzun videoya bağlansın, sabit yoruma ne yazayım	yt-shorts
+son Reel'im neden tutmadı, kanca mı gövde mi	ig-audit	komsu
+Reel'imde filigran var, özgün sayılıyor mu	ig-audit

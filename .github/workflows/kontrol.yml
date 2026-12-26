@@ -1,0 +1,54 @@
+# Her push ve PR'da: skill dosyaları geçerli mi, açıklamalar bütçede mi, tetik çakışması tabanın üstünde mi,
+# birim testleri geçiyor mu. Hiçbir şey kurmaz, hiçbir yere yazmaz; ağ ve sır kullanmaz.
+name: kontrol
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kontrol-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Skill dosyaları (ad, frontmatter, açıklama)
+        run: bash kur.sh --kontrol
+
+      - name: Açıklama uzunluğu
+        run: python3 araclar/aciklama.py kontrol
+
+      - name: Tetik çakışması (ilk-üç tabanı)
+        run: python3 araclar/tetik.py kontrol
+
+      - name: Kit testleri (tetik puanlayıcısı, eklenti dosyaları)
+        run: python3 -m unittest discover -s testler -v
+
+      - name: Skill betiklerinin birim testleri
+        # Yeni test kendiliğinden çalışır. ffmpeg, Chrome ya da pip paketi isteyen test ATLA'ya eklenir.
+        # Node testleri (*.test.mjs) burada yok: dış depo kopyaları, kaynak deponun klasör düzenini bekliyor.
+        run: |
+          ATLA="
+          skills/video/film-atolyesi/betik/test_betikler.py
+          skills/video/tek-plan-hareket/betik/test_ritim_olc.py
+          skills/video/video-use/helpers/test_yerel.py
+          skills/video/yonetmen/references/test_stil_karti.py
+          skills/youtube/kapak/betik/test_akis.py
+          "
+          hata=0
+          while IFS= read -r t; do
+            case "$ATLA" in *"$t"*) echo "ATLANDI $t"; continue ;; esac
+            echo "== $t"
+            (cd "$(dirname "$t")" && python3 "$(basename "$t")") || hata=1
+          done < <(find skills \( -name 'test_*.py' -o -name '*_test.py' \) | sort)
+          exit "$hata"

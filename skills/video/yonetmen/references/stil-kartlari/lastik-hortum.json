@@ -1,0 +1,47 @@
+{
+ "ad": "lastik-hortum",
+ "baslik": "Lastik hortum dönemi",
+ "cizgi": {
+  "tip": "kalin",
+  "kalinlik": "sabit kalınlıkta, yuvarlak uçlu; kare yüksekliğinin %0,7–1'i",
+  "incelme": "yok; çizgi baştan sona aynı"
+ },
+ "bicim": "her şey daire ve armut; uzuvlar eklemsiz hortum, dirsek ve diz yok; eller dört parmaklı eldiven; eşyalar da canlı gibi esner",
+ "palet": {
+  "ozne": "#1C1A18",
+  "golge": "#8C8676",
+  "fon": "#D9D0BC",
+  "vurgu": "#F4EEDF",
+  "cizgi": "#1C1A18"
+ },
+ "en_cok_renk": 5,
+ "palet_notu": "siyah, beyaz, 2–3 gri; renkli sürümde en çok 2 soluk renk",
+ "golgeleme": "duz",
+ "golge_notu": "gölge yok; yalnız yere düşen oval temas gölgesi",
+ "doku": "film greni, hafif titreme, kenar kararması; mürekkep düz",
+ "fon_islemi": "gri yıkamalı, yumuşak; karakterden açık ton",
+ "goz_yuz": "dilim kesilmiş pasta biçiminde siyah göz ya da iri oval; ağız bütün yüzü açar; kaş yok ya da tek yay",
+ "hareket": {
+  "kare": "birler",
+  "kare_notu": "her kare yeni çizim",
+  "tutma": "neredeyse yok: karakter beklerken de ritme yaylanır (iki vuruşta bir çök-kalk)",
+  "smear": "yok; hız, uzuvların uzamasıyla gösterilir",
+  "ikincil": "her uzuv gövdeyi dalga gibi izler; kuyruk ve kulak sürekli salınır",
+  "malzeme": "lastik: kırılmaz, kıvrılır; uzarken incelir"
+ },
+ "en_iyi": "müzikli kısa film, sözsüz fiziksel komedi, absürt dönüşüm",
+ "en_kotu": "ince duygulu yakın plan, uzun diyalog, gerçekçi mekân",
+ "istem_eki": "1930s black and white rubber hose cartoon look, uniform round-tipped black outline, boneless noodle limbs without elbows or knees, pie-cut black eyes, white four-finger gloves, flat black and white fills, soft grey wash background, film grain",
+ "bozulma": [
+  "Uzuvda dirsek ya da diz açısı görünüyor",
+  "Karakter tam hareketsiz duruyor (yaylanma yok)",
+  "Çizgi sivriliyor ya da kalınlığı değişiyor",
+  "Gri tonlar yerine doygun renk ya da geçişli gölge var"
+ ],
+ "olcu": {
+  "ayrik_renk": [
+   2,
+   40
+  ]
+ }
+}

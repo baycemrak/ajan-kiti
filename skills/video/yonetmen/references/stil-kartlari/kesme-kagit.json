@@ -1,0 +1,47 @@
+{
+ "ad": "kesme-kagit",
+ "baslik": "Kesme kâğıt / kolaj",
+ "cizgi": {
+  "tip": "yok",
+  "kalinlik": "kontur yok; kenar, kâğıdın kesik kenarı ve altındaki ince düşen gölge",
+  "incelme": "yok"
+ },
+ "bicim": "makasla kesilmiş basit biçim, hafif düzensiz kenar; parçalar üst üste biner; her ayrıntı ayrı kâğıt parçası",
+ "palet": {
+  "ozne": "#F0C23A",
+  "golge": "#16293A",
+  "fon": "#23415A",
+  "vurgu": "#D9512C",
+  "cizgi": "#2A2320"
+ },
+ "en_cok_renk": 8,
+ "palet_notu": "her kâğıt tek renk; 5–7 kâğıt",
+ "golgeleme": "duz",
+ "golge_notu": "boyada gölge yok; yalnız parçanın altına düşen 2–4 px sert gölge, yönü sabit",
+ "doku": "kâğıt lifi, hafif renk dalgası; her parçanın dokusu kendi içinde sabit",
+ "fon_islemi": "büyük kâğıt tabakaları, katman katman; derinlik katman kaydırmayla",
+ "goz_yuz": "göz yapıştırılmış daire + nokta; ağız değişen 3–5 kâğıt parçası; yüz parçaları hafif yamuk",
+ "hareket": {
+  "kare": "ucler",
+  "kare_notu": "saniyede 8 çizim",
+  "tutma": "tam durgunluk; oynamayan parça kıpırdamaz",
+  "smear": "yok; yerine parça değiştirilir (yeni kesim)",
+  "ikincil": "yok; parça eklemden katı döner, katmanlar kayar",
+  "malzeme": "kâğıt: esnemez, döner ve kayar; kesme kukla ölçütleri `malzeme-hareketi.md`"
+ },
+ "en_iyi": "masal, belgesel ara planı, kesme kuklayla ucuz üretim",
+ "en_kotu": "akışkan oyunculuk, yüz yakın planında ince ifade",
+ "istem_eki": "cut paper collage animation still, shapes cut with scissors with slightly uneven edges, layered sheets with a thin hard drop shadow under each piece, visible paper fiber texture, no outlines, flat matte colors, soft even light from above",
+ "bozulma": [
+  "Parça bükülüyor ya da esniyor (kâğıt lastik olmuş)",
+  "Düşen gölge yok ya da yönü parçadan parçaya değişiyor",
+  "Kenarlar kusursuz pürüzsüz (vektör)",
+  "Parçanın içinde geçişli gölge ya da parlama var"
+ ],
+ "olcu": {
+  "ayrik_renk": [
+   2,
+   60
+  ]
+ }
+}

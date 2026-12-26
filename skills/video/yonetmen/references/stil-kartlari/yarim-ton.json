@@ -1,0 +1,51 @@
+{
+ "ad": "yarim-ton",
+ "baslik": "Çizgi roman yarım ton",
+ "cizgi": {
+  "tip": "kalin",
+  "kalinlik": "kalın siyah mürekkep, kare yüksekliğinin %0,6–1'i; gölge tarafında dolu siyah lekeye dönüşür",
+  "incelme": "belirgin: fırça ucu, kıvrımda şişer"
+ },
+ "bicim": "köşeli, dinamik anatomi; kısaltım abartılı; büyük siyah gölge kütleleri",
+ "palet": {
+  "ozne": "#E8452C",
+  "golge": "#8F2A1B",
+  "fon": "#F3E9C8",
+  "vurgu": "#2D6CB5",
+  "cizgi": "#15130F"
+ },
+ "en_cok_renk": 6,
+ "palet_notu": "4 baskı rengi + kâğıt + siyah",
+ "golgeleme": "tek-golge",
+ "golge_notu": "gölge ya dolu siyah ya da nokta tramı; ara ton tramın sıklığıyla, geçişle değil",
+ "doku": "nokta tramı, hafif baskı kayması, sararmış kâğıt",
+ "fon_islemi": "düz renk ya da tram; hız çizgileri ve patlama biçimleri; panel çerçevesi olabilir",
+ "goz_yuz": "göz, siyah gölge içinde beyaz biçim olabilir; kaş kalın; ağız ve diş çizgiyle; ifade abartılı",
+ "hareket": {
+  "kare": "karisik",
+  "kare_notu": "kilit poz uzun tutulur, vuruş anı birlerde",
+  "tutma": "8–20 kare; tutuşta kamera itişi ya da kayan hız çizgisi",
+  "smear": "çizilmiş hız çizgisi ve çoklu görüntü, 1–2 kare",
+  "ikincil": "pelerin ve saç keskin biçimlerle 2–3 kare gecikir",
+  "malzeme": "mürekkep ve baskı: poz keskin; çarpma anında 1–2 kare tek renk patlama karesi"
+ },
+ "en_iyi": "aksiyon, parodi, vurgulu açılış, ses efekti yazılı an",
+ "en_kotu": "sessiz, yumuşak, uzun planlı duygu sahnesi",
+ "istem_eki": "vintage comic book print look, bold black brush inking with heavy solid shadow shapes, halftone dot shading, four flat print colors on yellowed paper, slight color misregistration, dynamic foreshortened pose, speed lines",
+ "bozulma": [
+  "Gölgede yumuşak geçiş var (tram yok)",
+  "Tram noktaları kareler arasında yüzüyor ya da boyu değişiyor",
+  "Siyah lekeler yok, yalnız ince kontur",
+  "Renkler parlak ve temiz; kâğıt tonu yok"
+ ],
+ "olcu": {
+  "ayrik_renk": [
+   3,
+   40
+  ],
+  "cizgi_orani": [
+   0.015,
+   0.3
+  ]
+ }
+}

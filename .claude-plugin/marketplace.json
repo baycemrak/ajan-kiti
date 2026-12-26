@@ -1,0 +1,15 @@
+{
+  "name": "ajan-kiti",
+  "description": "ajan-kiti: skill'ler ve uzman alt ajanlar tek eklentide (Türkçe ağırlıklı).",
+  "owner": {
+    "name": "baycemrak",
+    "url": "https://github.com/baycemrak"
+  },
+  "plugins": [
+    {
+      "name": "ajan-kiti",
+      "source": "./",
+      "description": "Claude Code, Codex ve Antigravity için ortak skill kiti: kod disiplini (inceleme, denetim, hata ayıklama, plan, kanıt), SEO, web tasarımı, kodla video ve ses, YouTube/Instagram; uzman alt ajanlar."
+    }
+  ]
+}

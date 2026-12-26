@@ -1,0 +1,58 @@
+---
+name: kaydirmali-site
+description: Bir videoyu (MP4, MOV, WebM), kaydırdıkça kare kare oynayan tek sayfalık web sitesine çevirir; kareleri çıkaran betik ve çalışan sayfa şablonu içerir. "kaydırmalı site", "kaydırdıkça oynayan video", "videodan site yap", "Apple tarzı ürün sayfası", scrollytelling, scroll-driven video, animated website dendiğinde kullan. Genel sayfa tasarımı design-taste-frontend'indir.
+---
+
+# Kaydırmalı site
+
+Video sayfanın kahramanıdır: kaydırma çubuğu zaman çizgisi olur. Yazı, görüntüde o an olan şeyi söyler ve görüntünün boş yerinde durur.
+
+## 1. Filmi tanı
+`ffprobe` ile süre, ölçü ve kare hızına bak; 4×4 kare panosu çıkar. Yaz: olayın başladığı, döndüğü ve durduğu saniyeler · her durakta kadrajın boş yanı · telefonda (dikey, ortadan kırpılmış) özne kalıyor mu.
+Kesmesiz, tek yönlü hareket en iyi sonucu verir. Sert kesme varsa yalnız iki kesme arasını al ya da kullanıcıya söyle. Videonun kullanım hakkı belirsizse yayından önce sor.
+
+## 2. Kareleri çıkar
+```
+python3 betik/kare_cikar.py film.mp4 site/kareler --kare 120
+```
+`sablon/index.html`'i `site/` içine kopyala. Bütçe: geniş set ≤12 MB, dar set ≤5 MB (başlangıç değeri); betik aşımı söyler. Önce `--bas/--son` ile durgun baş ve sonu at, sonra kare sayısını, en son kaliteyi düşür.
+
+## 3. Bölümleri yerleştir
+Üç ile beş an yeter. Her an için `data-ac` / `data-kapa` değerini panodaki saniyeden hesapla: `(sn − bas) / (son − bas)`. İki yazı arasında yalnız görüntünün konuştuğu bir boşluk kalır.
+`--uzunluk`: hareketli film için 100 kareye yaklaşık 400–500vh. Kaydırma yorucuysa kısalt.
+
+| Kullanılan süre | `--kare` | `--uzunluk` | Not |
+| --- | --- | --- | --- |
+| 5 sn | 60 | 250–300vh | Tek olay, iki ya da üç bölüm |
+| 10 sn | 120 | 500–600vh | Varsayılan; üç ile beş bölüm |
+| 20 sn | 180 | 750–900vh | Kareler seyrekleşir (9/sn); hızlı hareket takılıyorsa süreyi kırp |
+| 40 sn | 240 | 1000–1200vh | Sınırda: ağırlık bütçesini büyük olasılıkla aşar; önce filmi kısalt ya da iki sayfaya böl |
+
+Başlangıç değerleridir; betiğin yazdığı ağırlık ve gerçek kaydırma hissi son sözü söyler. Betik, kaynakta olmayan kareyi çoğaltmaz.
+
+Şablonun isteğe bağlı ayarları:
+- **Okuma durağı** (`:root`'ta `--durak`, 0–.95, varsayılan .6): film bölüm merkezlerinde yavaşlar, aralarda hızlanır; ziyaretçi yazıyı okurken görüntü kaçmaz. Bölümün ortasında görünen kare değişmez (`data-ac`/`data-kapa` hesabı aynı kalır), yalnız oraya varış hızı değişir. .6'da merkezde hız 0,4 kat, iki bölümün ortasında 1,3 kat. `--durak: 0` doğrusal eşlemedir. Yazının açılıp kapanması ham kaydırma ilerlemesinden okunur.
+- **Odak** (bölümde `data-odak-x`, `data-odak-y`, 0–1): kare ekrana sığmayıp kırpılırken o bölüm açıkken kadrajda kalacak nokta. Verilmezse .5/.5 (ortadan kırpma). İki bölüm arasındaki boşlukta odak yumuşakça kayar; bölümler bitişikse sıçrar, araya boşluk bırak.
+- **İlerleme rayı** (`<div id="film" data-ray>`): altta ince çizgi ve "kare / toplam · bölüm adı". Ad, bölümün `data-ad`'ı, yoksa başlığıdır. Ekran okuyucudan gizlidir, düz akışta çizilmez.
+
+Renk, yazı ve yerleşim bu filme göre seçilir: önce [references/gorunus.md](references/gorunus.md) (tasarım tezi kartı, imza öge, dört yazı–film yerleşimi, teslim denetimi). Genel sayfa kararları `design-taste-frontend` ile verilir. Fiyat, iletişim ve asıl bilgi filmin altında, düz akıştadır.
+
+## 4. Sına
+Sayfa dosyadan açılınca çalışmaz; yerel sunucu gerekir (`python3 -m http.server`). Gerçek tarayıcıda:
+- Başta, ortada, sonda ve geri kaydırırken kare değişiyor, yazı doğru anda geliyor (`canvas` üstündeki `data-kare` o anki kareyi verir).
+- Eşleme ve odak işlevleri değiştiyse: `node sablon/test_esleme.mjs` (kit içinde; siteye kopyalanmaz).
+- 390 px genişlikte dar set iniyor, özne kadrajda, yazı öznenin yüzüne binmiyor.
+- Hareketi azalt ayarında (`prefers-reduced-motion`) durağan görsel ve bütün yazılar düz sırada.
+- `liste.json` silinince ve JavaScript kapalıyken de sayfa okunuyor.
+- Yazının, altındaki en parlak karede kontrastı yeterli.
+
+| Sorun | Çözüm |
+| --- | --- |
+| Sayfa düz akışta kalıyor, film oynamıyor | Dosyadan açılmıştır ya da `kareler/liste.json` yok: yerel sunucudan aç, klasör adını kontrol et |
+| Kaydırırken görüntü takılıyor, kare atlıyor | Kare sayısı süreye az: süreyi kırp ya da `--kare` artır; ağırsa `--kalite` düşür |
+| Yazı okunmadan görüntü geçiyor | `--durak` yükselt (en çok .95) ya da `--uzunluk` artır |
+| Film bölüm ortasında duruyor gibi | `--durak` düşür; .6 üstü yavaş filmde donuk görünür |
+| Telefonda özne kadraj dışında | O bölüme `data-odak-x` / `data-odak-y` ver; yetmezse yerleşim şemasını değiştir |
+| Yazı ile film aynı anı göstermiyor | `data-ac`/`data-kapa` saniyeden yeniden hesaplanır; `--bas/--son` değiştiyse hepsi değişir |
+
+Teslimde söyle: kare sayısı, iki setin ağırlığı, `--durak` değeri, hangi ekranlarda denendiği.

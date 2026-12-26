@@ -1,0 +1,17 @@
+// test_harita.mjs'in altın kopyası: stil ailesi eklenmeden önceki duzHarita, olduğu gibi (ülke adı denetimi dışında).
+// `stil` verilmeyen duzHarita bu işlevle pikseli pikseline aynı çizmelidir. Varsayılan görünüş bilerek değişirse bu dosya da güncellenir.
+import {anahtar, oran, egri, sik} from '/kit/kit.js';
+import {ulkeler} from '/kit/harita.js';
+const renkOku = (el, r) => r.startsWith('--') ? getComputedStyle(el).getPropertyValue(r).trim() : r;
+export function eskiDuzHarita(tuval, {kamera, renk = {}, yollar = [], yerler = [], renkler = {}}) {
+  let U, P; const D = Math.PI / 180, iz = ([b, e]) => [(b + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + sik(e, -84, 84) * D / 2)) / Math.PI) / 2], c = () => tuval.getContext('2d'); let r;
+  const hazir = ulkeler().then(u => { U = u; P = u.map(k => { const p = new Path2D(); for (const y of k.parcalar) for (const h of y) { h.forEach((n, i) => { const [a, b] = iz(n); i ? p.lineTo(a, b) : p.moveTo(a, b); }); p.closePath(); } return p; });
+    r = {deniz: '--zemin', kara: '--kart', sinir: '--yazi', iz: '--ana', yer: '--vurgu', ...renkler}; for (const k in r) r[k] = renkOku(tuval, r[k]); tuval.width = tuval.clientWidth * devicePixelRatio; tuval.height = tuval.clientHeight * devicePixelRatio; });
+  const ciz = t => { if (!P) return; const x = c(), {width: W, height: H} = tuval, al = i => anahtar(t, kamera.map(k => [k[0], i < 3 ? k[i] : Math.log(k[3])])), g = Math.exp(al(3)) / 360, [mx, my] = iz([al(2), al(1)]), o = W / g, nk = n => { const [a, b] = iz(n); return [(a - mx) * o + W / 2, (b - my) * o + H / 2]; }, b = Math.min(W, H) / 100;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = r.deniz; x.fillRect(0, 0, W, H); x.setTransform(o, 0, 0, o, W / 2 - mx * o, H / 2 - my * o); x.lineJoin = 'round';
+    P.forEach((p, i) => { x.fillStyle = r.kara; x.fill(p, 'evenodd'); for (const [z, k] of renk[U[i].ad] ?? []) { x.globalAlpha = oran(t, z, z + .6); x.fillStyle = renkOku(tuval, k); x.fill(p, 'evenodd'); x.globalAlpha = 1; } x.lineWidth = b * .16 / o; x.strokeStyle = r.sinir; x.globalAlpha = .45; x.stroke(p); x.globalAlpha = 1; });
+    x.setTransform(1, 0, 0, 1, 0, 0); x.lineCap = 'round';
+    for (const {rota, bas, sure = 1.5} of yollar) { const k = egri.yumusak(oran(t, bas, bas + sure)) * (rota.length - 1); if (!k) continue; x.beginPath(); let u; for (let i = 0; i < k; i++) { const [a, d] = [nk([rota[i][1], rota[i][0]]), nk([rota[i + 1][1], rota[i + 1][0]])], q = Math.min(1, k - i), kx = (a[0] + d[0]) / 2 + (d[1] - a[1]) * .18, ky = (a[1] + d[1]) / 2 - Math.abs(d[0] - a[0]) * .18; if (!i) x.moveTo(...a); for (let s = 1; s <= 30; s++) { const w = s / 30 * q; u = [(1 - w) ** 2 * a[0] + 2 * w * (1 - w) * kx + w * w * d[0], (1 - w) ** 2 * a[1] + 2 * w * (1 - w) * ky + w * w * d[1]]; x.lineTo(...u); } } x.lineWidth = b * .9; x.strokeStyle = r.iz; x.stroke(); x.beginPath(); x.arc(...u, b * 1.1, 0, 7); x.fillStyle = r.iz; x.fill(); }
+    for (const [e, l, ad, z = 0] of yerler) { const k = egri.yavasla(oran(t, z, z + .4)); if (!k) continue; const [a, d] = nk([l, e]); x.beginPath(); x.arc(a, d, b * 1.3 * k, 0, 7); x.fillStyle = r.yer; x.fill(); x.lineWidth = b * .3; x.strokeStyle = r.sinir; x.stroke(); x.globalAlpha = k; x.font = `700 ${b * 4.4}px Archivo`; x.textBaseline = 'middle'; x.lineWidth = b * 1.1; x.strokeStyle = r.kara; x.strokeText(ad, a + b * 2.4, d); x.fillStyle = r.sinir; x.fillText(ad, a + b * 2.4, d); x.globalAlpha = 1; } };
+  return {hazir, ciz};
+}

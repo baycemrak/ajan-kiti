@@ -1,0 +1,41 @@
+{
+ "ad": "gravur-tarama",
+ "baslik": "Gravür / tarama",
+ "cizgi": {
+  "tip": "tarama",
+  "kalinlik": "ince siyah çizgi, kare yüksekliğinin %0,1–0,25'i; ton, çizgi sıklığı ve çapraz taramayla",
+  "incelme": "her çizgi iğne gibi başlar, ortada kalınlaşır, incelerek biter"
+ },
+ "bicim": "gerçekçiye yakın oran; hacim taramanın yönüyle; biçim boyunca kıvrılan paralel çizgiler",
+ "palet": {
+  "ozne": "#F1E7D2",
+  "golge": "#5A5148",
+  "fon": "#E6D9BE",
+  "vurgu": "#8E2F23",
+  "cizgi": "#1F1A17"
+ },
+ "en_cok_renk": 5,
+ "palet_notu": "kâğıt, siyah, tek soluk vurgu; gölge rengi sık taramanın uzaktan okunan tonu",
+ "golgeleme": "kademeli",
+ "golge_notu": "ton çizgi sıklığıyla: tek yön → çapraz → dolu siyah; gri dolgu yok",
+ "doku": "eski kâğıt, mürekkep baskı izi, hafif leke",
+ "fon_islemi": "aynı tarama; gökyüzü yatay paralel çizgi; uzak plan daha seyrek ve ince",
+ "goz_yuz": "gerçekçi oran; göz kapağı ve gölge taramayla; ifade ölçülü, abartı az",
+ "hareket": {
+  "kare": "ucler",
+  "kare_notu": "üçler ya da dörtler; çoğu plan kesme kukla",
+  "tutma": "uzun tutuş; tarama kaynamaz (baskı sabittir), yalnız parça döner",
+  "smear": "yok",
+  "ikincil": "yok ya da tek parçanın (bayrak, duman) döngüsü",
+  "malzeme": "baskı kâğıdı: katı parçalar eklemden döner, kamera yavaşça kayar; kesme kukla ölçütleri `malzeme-hareketi.md`"
+ },
+ "en_iyi": "tarih, belgesel ara planı, hiciv kolajı, eski kitap havası",
+ "en_kotu": "hızlı komedi, sevimli karakter, akıcı oyunculuk",
+ "istem_eki": "antique engraving illustration, fine black hatching and cross-hatching that follows the form, tone built only from line density, no grey fills, aged cream paper, single muted spot color, etched ink texture",
+ "bozulma": [
+  "Ton gri dolgu ya da geçişle verilmiş, çizgiyle değil",
+  "Tarama biçimi izlemiyor; düz filtre gibi her yerde aynı açıda",
+  "Çizgiler kareler arasında titriyor (kaynama)",
+  "Kâğıt bembeyaz ve temiz"
+ ]
+}

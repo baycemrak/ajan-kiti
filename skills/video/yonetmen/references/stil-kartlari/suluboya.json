@@ -1,0 +1,41 @@
+{
+ "ad": "suluboya",
+ "baslik": "Suluboya",
+ "cizgi": {
+  "tip": "ince",
+  "kalinlik": "ince kurşun kalem ya da sepya mürekkep, kare yüksekliğinin %0,15–0,3'ü; boya çizgiden taşar",
+  "incelme": "kalem basıncıyla hafif; yer yer kopar"
+ },
+ "bicim": "kenarı eriyen yumuşak leke; ayrıntı az; beyaz kâğıt ışık olarak bırakılır",
+ "palet": {
+  "ozne": "#D98C6A",
+  "golge": "#8E6F8F",
+  "fon": "#F4EEDF",
+  "vurgu": "#3F7C85",
+  "cizgi": "#5A4A42"
+ },
+ "en_cok_renk": 20,
+ "palet_notu": "şeffaf 4–5 pigment ve karışımları; siyah boya yok",
+ "golgeleme": "kademeli",
+ "golge_notu": "ıslak üstüne ıslak geçiş; gölge ikinci şeffaf kat; en açık ton kâğıdın kendisi",
+ "doku": "kâğıt greni, pigment çökmesi, kuruyan kenarda koyu hale, sıçrama",
+ "fon_islemi": "çoğu boş kâğıt; mekân birkaç leke ve kenarı açık bırakılmış çerçeveyle",
+ "goz_yuz": "küçük nokta göz, yanakta ıslak pembe leke; ifade yalın, çizgiyle",
+ "hareket": {
+  "kare": "ikiler",
+  "kare_notu": "sakin sahnede üçler",
+  "tutma": "çizgi sabit; leke kenarı her 3–4 karede kıpırdar",
+  "smear": "yok; hızlı harekette leke arkada iz bırakır",
+  "ikincil": "boya çizgiyi 1–2 kare geriden izler (kayık dolgu)",
+  "malzeme": "su: akar, yayılır, yavaşça oturur; sert duruş yok"
+ },
+ "en_iyi": "çocuk öyküsü, şiir, anı, sakin belgesel ara planı",
+ "en_kotu": "gece ve karanlık sahne, sert aksiyon, küçük ekranda kalabalık kadraj",
+ "istem_eki": "watercolor illustration on cold-press paper, thin pencil line, transparent washes that bleed past the line, wet-on-wet blooms, darker dried edges, white paper left as the lightest tone, sparse background with open vignette",
+ "bozulma": [
+  "En açık ton beyaz boya, kâğıt değil (opak görünüm)",
+  "Leke kenarları keskin ve eşit, vektör gibi",
+  "Kare tümüyle boyanmış, boş kâğıt kalmamış",
+  "Doku her karede bütünüyle değişiyor (kaynama değil kar)"
+ ]
+}
