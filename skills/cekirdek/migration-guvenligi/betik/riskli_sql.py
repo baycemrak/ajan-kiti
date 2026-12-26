@@ -6,7 +6,9 @@
 
 `.sql` ve stdin SQL olarak okunur. Başka dosyada (Alembic, Knex, Rails…) yalnız dizgi içindeki SQL
 denetlenir; ORM çağrısının (`op.drop_column`, `remove_column`, `dropTable`…) kendisi denetlenemez, yalnız
-`orm-cagrisi` diye bildirilir — önce ORM'e SQL'i yazdır.
+`orm-cagrisi` diye bildirilir — önce ORM'e SQL'i yazdır. Yorum satırındaki (`#`, `//`, `--`) ve geri alma
+gövdesindeki (`def downgrade`, `def down`, `exports.down`, `down(`) ORM çağrısı bulgu değildir; satır sonu
+yorumu ayıklanmaz, geri alma gövdesindeki SQL dizgisi yine denetlenir.
 `DO $$ … $$` bloğunun gövdesi SQL olarak taranır; EXECUTE ile kurulan dinamik SQL, plpgsql dışı dil ve
 tek tırnaklı gövde okunamaz, `do-denetlenmedi` diye bildirilir. İşlev gövdesi (CREATE FUNCTION) taranmaz.
 Aynı dosyada `CREATE TABLE` ile kurulan tablo boş sayılır ve muaf tutulur. Bilerek alınan risk,
@@ -40,6 +42,9 @@ DIZGI = re.compile(r'"""(.*?)"""|\'\'\'(.*?)\'\'\'|`([^`]*)`|"((?:\\.|[^"\\\n])*
 SQL_FIILI = re.compile(r"\b(ALTER\s+TABLE|CREATE\s+(UNIQUE\s+)?(INDEX|TABLE)|DROP\s+(TABLE|INDEX|COLUMN|SCHEMA|DATABASE)|"
                        r"UPDATE\s+\S+\s+SET|DELETE\s+FROM|TRUNCATE|SET\s+(LOCAL\s+)?LOCK_TIMEOUT)\b", re.I)
 ORM_SILME = re.compile(r"\b(drop_column|remove_column|drop_table|dropColumn|dropTable)\b")
+# Bölüm başı: adı down/downgrade ise geri alma gövdesi başlar, başka her bölüm başı (iç içe def dahil) onu bitirir.
+BOLUM = re.compile(r"^\s*(?:(?:module\.)?exports\.(\w+)|(?:export\s+)?(?:async\s+)?(?:def|function)\s+(\w+)|"
+                   r"(?:export\s+)?(?:const|let|var)\s+(up|down)\b|(?:async\s+)?(up|down)\s*[(:])")
 DO_ONCESI = re.compile(r"\bDO\s*(LANGUAGE\s+PLPGSQL\s*)?$", re.I)
 CTE = r"(WITH (RECURSIVE )?([\w\"]+ +AS +((NOT )?MATERIALIZED +)?,? *)+)?"  # ust_duzey() çıktısında: parantezler atılmış
 KABUL = re.compile(r"risk-kabul:\s*\S")
@@ -146,8 +151,12 @@ def tara(metin, sql=True):
 
     bulgular, kurulan, islemde, ilk_alter = [], set(), False, None
     if not sql:
-        bulgular = [(no, "orm-cagrisi", ACIKLAMA["orm-cagrisi"]) for no, s in enumerate(satirlar, 1)
-                    if ORM_SILME.search(s) and not kabul(no, no)]
+        geri = False
+        for no, s in enumerate(satirlar, 1):
+            if m := BOLUM.match(s):
+                geri = next(g for g in m.groups() if g) in ("down", "downgrade")
+            if not geri and not s.lstrip().startswith(("#", "//", "--")) and ORM_SILME.search(s) and not kabul(no, no):
+                bulgular.append((no, "orm-cagrisi", ACIKLAMA["orm-cagrisi"]))
         if not parcalar:
             return bulgular or [(1, "sql-bulunamadi", ACIKLAMA["sql-bulunamadi"])]
     zaman_asimi = any("LOCK_TIMEOUT" in maskele(p).upper() for _, p in parcalar)

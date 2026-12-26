@@ -88,11 +88,21 @@ kontrol() {
   return "$hata"
 }
 
-# Bağlantı bizim mi: bu kitin içine gidiyor ya da hedefi yok (kırık). Kit taşındıysa ya da klasör adı
-# değiştiyse eski bağlantılar kırık kalır; adına bakılmaz. Başka bir kit kopyasına giden canlı bağlantı bizim değildir.
+# Bağlantı bizim mi: bu kitin içine gidiyor, ya da kırık ve hedef yolu kitin düzeninde
+# (mutlak …/skills/<kitteki paket>/<bağlantının adı> ya da …/agents/claude/<bağlantının adı>.md): kit taşındıysa
+# ya da klasör adı değiştiyse eski bağlantılar böyle kalır. Başka bir kit kopyasına giden canlı bağlantı ve
+# kullanıcının kendi kırık bağlantısı (takılı olmayan disk, göreli yol) bizim değildir.
 bizim_mi() {
-  [ -e "$1" ] || return 0
-  case "$(readlink "$1")" in "$KIT"/*) return 0 ;; esac
+  local h ad p
+  h="$(readlink "$1")"
+  case "$h" in "$KIT"/*) return 0 ;; esac
+  if [ -e "$1" ]; then return 1; fi
+  case "$h" in /*) ;; *) return 1 ;; esac
+  ad="$(basename "$1")"
+  case "$h" in */agents/claude/"$ad") case "$ad" in *.md) return 0 ;; esac ;; esac
+  for p in "$KIT"/skills/*/; do
+    case "$h" in */skills/"$(basename "$p")"/"$ad") return 0 ;; esac
+  done
   return 1
 }
 
@@ -100,7 +110,9 @@ bizim_mi() {
 bagla() {
   local kaynak="$1" hedef="$2"
   if [ -L "$hedef" ]; then
-    if bizim_mi "$hedef"; then rm "$hedef"; else echo "  atlandı (başka bağlantı var): $hedef"; return 1; fi
+    if bizim_mi "$hedef"; then rm "$hedef"
+    elif [ -e "$hedef" ]; then echo "  atlandı (başka bağlantı var): $hedef"; return 1
+    else echo "  atlandı (kullanıcıya ait kırık bağlantı): $hedef"; return 1; fi
   elif [ -e "$hedef" ]; then
     echo "  atlandı (kullanıcıya ait dosya var): $hedef"; return 1
   fi
@@ -117,13 +129,14 @@ skilleri_bagla() {
   done < <(skill_dizinleri)
 }
 
-# Kırık bağlantıları siler: kitten çıkarılmış skill/ajanların ve taşınmış kitin bıraktıkları.
+# Bizim kırık bağlantılarımızı siler: kitten çıkarılmış skill/ajanların ve taşınmış kitin bıraktıkları.
 kirik_baglantilari_temizle() {
   local dizin="$1" h
   [ -d "$dizin" ] || return 0
   for h in "$dizin"/*; do
     [ -L "$h" ] && [ ! -e "$h" ] || continue
-    rm "$h"; echo "  kırık bağlantı silindi: $h"
+    if bizim_mi "$h"; then rm "$h"; echo "  kırık bağlantı silindi: $h"
+    else echo "  atlandı (kullanıcıya ait kırık bağlantı): $h"; fi
   done
 }
 
@@ -132,22 +145,34 @@ baglantilari_kaldir() {
   [ -d "$dizin" ] || return 0
   for h in "$dizin"/*; do
     [ -L "$h" ] || continue
-    if bizim_mi "$h"; then rm "$h"; fi
+    if bizim_mi "$h"; then rm "$h"
+    elif [ ! -e "$h" ]; then echo "  atlandı (kullanıcıya ait kırık bağlantı): $h"; fi
   done
 }
 
 # Dosyadaki eski bloğu siler; içerik verilirse yeni bloğu sona ekler. Bloğun dışına dokunmaz.
-# İşaret satırları CRLF satır sonuyla da tanınır. Başlangıç işareti var, bitiş yoksa dosyaya dokunmaz, 1 döner.
+# İşaret satırları CRLF satır sonuyla da tanınır. Başlangıç işareti var, bitiş yoksa, blok kapanmadan ikinci
+# başlangıç geliyorsa ya da dosya okunamıyorsa dosyaya dokunmaz, 1 döner.
 blok_yaz() {
-  local dosya="$1" icerik="${2:-}" gecici
+  local dosya="$1" icerik="${2:-}" gecici kod=0
   # Çağıran "|| HATA=1" ile çağırır (set -e burada işlemez): yazma hataları elle yakalanır.
   mkdir -p "$(dirname "$dosya")" && touch "$dosya" && gecici="$(mktemp)" || return 1
   # Bloğu çıkar ve sondaki boş satırları kırp (tekrar kurulumda boşluk birikmesin).
-  if ! awk -v b="$BASLA" -v e="$BITIR" '{k=$0; sub(/\r$/,"",k)} k==b{s=1;next} k==e{s=0;next} s{next} {l[++n]=$0; bos[n]=(k=="")}
-    END{if(s) exit 3; while(n>0 && bos[n]) n--; for(i=1;i<=n;i++) print l[i]}' "$dosya" > "$gecici"; then
+  if [ -r "$dosya" ]; then
+    awk -v b="$BASLA" -v e="$BITIR" '{k=$0; sub(/\r$/,"",k)} k==b{if(s){ic=1; exit} s=1;next} k==e{s=0;next} s{next} {l[++n]=$0; bos[n]=(k=="")}
+      END{if(ic) exit 4; if(s) exit 3; while(n>0 && bos[n]) n--; for(i=1;i<=n;i++) print l[i]}' "$dosya" > "$gecici" || kod=$?
+  else
+    kod=5
+  fi
+  if [ "$kod" -ne 0 ]; then
     rm "$gecici"
-    echo "HATA: $dosya içinde \"$BASLA\" var ama \"$BITIR\" satırı yok; bloğun bittiği yer bilinmiyor." >&2
-    echo "  Dosyaya dokunulmadı. Bloğun son satırından sonra \"$BITIR\" satırını ekle (ya da eski bloğu elle sil), sonra yeniden çalıştır." >&2
+    case "$kod" in
+      3) echo "HATA: $dosya içinde \"$BASLA\" var ama \"$BITIR\" satırı yok; bloğun bittiği yer bilinmiyor." >&2
+         echo "  Dosyaya dokunulmadı. Bloğun son satırından sonra \"$BITIR\" satırını ekle (ya da eski bloğu elle sil), sonra yeniden çalıştır." >&2 ;;
+      4) echo "HATA: $dosya içinde iki \"$BASLA\" satırı iç içe: ilk blok kapanmadan ikincisi başlıyor; aradaki satırların kime ait olduğu bilinmiyor." >&2
+         echo "  Dosyaya dokunulmadı. Kendi satırlarını bloğun dışına taşı, fazladan başlangıç satırını sil, sonra yeniden çalıştır." >&2 ;;
+      *) echo "HATA: $dosya okunamadı (izinlerini denetle). Dosyaya dokunulmadı." >&2 ;;
+    esac
     return 1
   fi
   if [ -n "$icerik" ]; then

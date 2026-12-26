@@ -1,7 +1,7 @@
 # Üslup sözlüğü, hareket dilleri ve hazır karakterler (Referans)
 
 > Görünüş ararken, referans görsel çözerken ya da "sıradan duruyor" notunda oku. Kilitli stil varsa yalnız ilham içindir.
-> Kaynak: AI Animation Studio Pack (20.12.2026); seçim ve tarifler bizim.
+> Kaynak: AI Animation Studio Pack (20.12.2026); seçim ve tarifler kitindir.
 
 ## Kullanmadan önce
 - **Üsluplar yapılış biçimiyle adlandırılır; sanatçı, stüdyo ve yapım adı yazılmaz.** İsteme, başlığa, açıklamaya da girmez; isteme sağdaki tarif girer.
@@ -31,7 +31,7 @@
 propaganda afişi (`diagonal composition, low-angle heroic figure, red and black on cream`) · 1-bit (`pure black and white, ordered dithering for grey`) ·
 eski konsol (`visible polygon edges, texture warping, fixed game camera, vertex jitter`) · 90'lar cumartesi çizgi filmi (`bold outlines, off-register color, VHS chroma bleed`).
 
-**Bizim kökümüzden** (pakette yok; ilham, denenmedi): Karagöz tasviri (`translucent dyed leather puppet silhouettes against a lit white screen`) ·
+**Yerel gelenekten** (pakette yok; ilham, denenmedi): Karagöz tasviri (`translucent dyed leather puppet silhouettes against a lit white screen`) ·
 minyatür (`stacked flat perspective, no cast shadows, jewel colors, fine contour`) · taş baskı halk hikâyesi (`naive lithograph, sparse hand tinting`).
 
 **İyi eşler:** uzamış anatomi + afiş sahnelemesi · yalın siluet + siyah kütle · ince çizgi + deco geometri. **Kötü eşler:** üç ayrı anatomi dili · yalın siluet + gerçekçi 3B.
@@ -61,12 +61,12 @@ Dizi içinde sabit: boya dili, palet, oran, üslup cümlesi. Değişen: plan öl
 ## Araca göre biçim
 - **Nano Banana / Gemini:** cümlelerle sahne; özne → eylem → yer → kadraj → üslup ve ışık. Kritik sayı büyük harfle (`EXACTLY two arms`).
 - **GPT Image:** bloklu iş emri: değişmeyecekler (oran, zemin, yazı, yerleşim, palet) → bu kez değişen tek şey → mutlaka tutulacaklar (yazılar tırnakta, yasaklar) → hangi görsel ne için. Yazılı kapak, tablo, belge için güçlü.
-- **Midjourney:** kesintisiz tek cümle, **ilk sözcükler kamera**; özne ve eller; ön/orta/arka katman; ışık; kadraj geometrisi; üslup; üç renk; bitiş. Aracımız değil, kullanıcı isterse. Dizide aynı üslup referansı (`--sref`), yalnız başrol kadrajdaysa kişi referansı (`--oref`).
+- **Midjourney:** kesintisiz tek cümle, **ilk sözcükler kamera**; özne ve eller; ön/orta/arka katman; ışık; kadraj geometrisi; üslup; üç renk; bitiş. Yalnız kullanıcı isterse. Dizide aynı üslup referansı (`--sref`), yalnız başrol kadrajdaysa kişi referansı (`--oref`).
 
 ## Hazır karakterler (paketin yazarına ait)
-İçindeki fikir için durur: siluet + tek çarpıcı ayrıntı nasıl kurulur. **Olduğu gibi yayına girmez** (başkasının karakteri; CLAUDE.md "Para kazanma" 2). Kullanılacaksa en az siluet, ayrıntı ve ad değiştirilip kendi karakterimiz yapılır.
+İçindeki fikir için durur: siluet + tek çarpıcı ayrıntı nasıl kurulur. **Olduğu gibi yayına girmez** (başkasının karakteri yayına girmez). Kullanılacaksa en az siluet, ayrıntı ve ad değiştirilip projenin kendi karakteri yapılır.
 
-| Karakter | Kancası | Bizde neye tohum olabilir |
+| Karakter | Kancası | Neye tohum olabilir |
 |---|---|---|
 | Krom insansı robot | alnında yazı, biri kırmızı biri mavi göz | iki kararı aynı anda veren memur robot |
 | Haberci | boş, parlak maske; ağır yürüyüş | hiç konuşmayan apartman yöneticisi |

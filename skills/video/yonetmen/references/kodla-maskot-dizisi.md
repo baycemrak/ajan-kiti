@@ -1,7 +1,7 @@
 # Kodla çizilen maskotla dizi üretmek (Referans)
 
 > Aynı kodla çizilmiş maskot birçok bölümde oynayacaksa oku. Kanıt: kodla çizilmiş bir kedi maskotun pilot bölümü (18.12.2026).
-> Projenin kendi çizim motoru varsa kullanım kılavuzu onun README'sidir; burada yalnız yöntem var. Kit bir çizim motoru içermez.
+> Projenin kendi çizim motoru varsa kullanım kılavuzu onun README'sidir; burada yalnız yöntem var. Kitin motoru `cizgi-film-motoru` skill'idir; proje kendi motorunu kullanıyorsa o geçerlidir.
 
 ## Sıra (her adım ölçütüyle biter)
 1. **Kütüphane önce:** hareket, dekor ve eşya ortak klasörde durur; film yalnız zamanlar ve çağırır. Yeni hareket önce

@@ -26,6 +26,9 @@ Tek nesnenin filmi `nesne-filmi`'dir. Bu motorda `f.ciz` içinde three.js çalı
 - **Kalabalık:** aynı şeyin yüzlercesi için `InstancedMesh`; her örneğin yeri ve gecikmesi `zar(i)` ve sıra numarasından çıkar.
 - **Zincirleme olay (domino, düşen taşlar):** fizik motoru çalıştırma. `i`. parça `t_i = t_0 + i·gecikme` anında başlar, açısı `f(t − t_i)`'dir; gerekirse hareketi baştan küçük adımlarla hesaplayıp tabloya yaz, kareyi tablodan oku.
 - **Blender modeli:** GLB verip `GLTFLoader` ile yükle, `f.bekle` ile beklet; canlandırmayı `mixer.setTime(t)` ile zamana bağla.
+  Yükleyici kendi içinde çıplak `three` adını ister; sayfanın başına, modül betiğinden önce eşleme koy, yoksa `Failed to resolve module specifier "three"` alırsın:
+  `<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>`
+  Sonra `import * as THREE from 'three'` ve `import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'`. Eşlemeli sayfada three'yi hep `'three'` adıyla al; `/three/build/three.module.js` yoluyla ikinci kez alma.
 
 ## Denetim kalırsa
 | Söylenen | Bak |

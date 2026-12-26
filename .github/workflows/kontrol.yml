@@ -59,6 +59,9 @@ jobs:
           done < <(find skills \( -name 'test_*.py' -o -name '*_test.py' \) | sort)
           exit "$hata"
 
+      - name: Kendi Node testimiz (tarayıcı istemez)
+        run: node skills/tasarim/kaydirmali-site/betik/test_scrollshot.mjs
+
   # Çizim motoru C++ derleyicisi, Cairo ve üç pip paketi ister; yukarıdaki işte atlanır, burada gerçekten derlenip sınanır.
   cizim-motoru:
     runs-on: ubuntu-24.04

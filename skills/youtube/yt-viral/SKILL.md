@@ -17,7 +17,10 @@ python3 swipe.py collected.json --min 2.0
 Kanal başına **en az dört video** gerekir, yoksa medyanın anlamı kalmaz; betik o kanalı atlar ve
 atladığını söyler. Videoları kullanıcı nasıl isterse öyle topla: kanal adresine
 `yt-dlp --flat-playlist -J` en hızlısıdır, herkese açık sayfa da olur, elle liste de olur. Betik `yt-dlp -J`
-çıktısını olduğu gibi okur (`entries` içinde `title`, `view_count`, `uploader` ya da `channel`); elle listenin biçimi:
+çıktısını olduğu gibi okur (`entries` içinde `title`, `view_count`, `uploader` ya da `channel`). Kanal kökünde
+`entries` sekmelerdir (Videos, Shorts), videolar onların `entries`'indedir; betik iç içe açar. İzlenmesi `null` olan
+kayıt 0 sayılmaz, atlanır ve kaç kayıt atlandığı yazılır. Metin izlenmede `12.345` binliktir, `1.5` ondalık kalır
+(`1.500` de 1500 okunur; önemliyse sayıyı düz yaz). Elle listenin biçimi:
 
 ```json
 [{"channel":"...","title":"...","views":412000,"url":"...","duration":613}]

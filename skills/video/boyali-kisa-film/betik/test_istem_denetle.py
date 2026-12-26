@@ -39,6 +39,15 @@ class Denetim(unittest.TestCase):
             k = denetle(TEMEL.replace("Close shot, static.", h), 10)
             self.assertTrue(any("birden çok kamera" in x for x in k), (h, k))
 
+    def test_crane_her_baglamda_harekettir_kus_degilse(self):
+        for h in ("Slow crane, then tilt down.", "Crane-up with a zoom.", "Crane rise and orbit.", "Crane in, zoom in.",
+                  "The crane lifts as we pan."):
+            k = denetle(TEMEL.replace("Close shot, static.", h), 10)
+            self.assertTrue(any("birden çok kamera" in x for x in k), (h, k))
+        for kus in ("A paper crane drifts past", "An origami crane turns", "Two cranes fly overhead", "A crane wades in the reeds"):
+            m = TEMEL.replace("slow dolly in. The fox from image 1 leaps", "slow dolly in. %s as the fox from image 1 leaps" % kus)
+            self.assertEqual(denetle(m, 10), [], kus)
+
     def test_bozuk_zaman_kodu_bulgudur(self):
         k = denetle(TEMEL.replace("5.0–10.0s  Close", "5.0.1–10.0s  Close"), 10)
         self.assertTrue(any("zaman kodu okunamadı" in x for x in k), k)

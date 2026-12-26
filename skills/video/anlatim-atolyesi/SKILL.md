@@ -10,12 +10,15 @@ her oturumun skill listesini şişirirdi.
 
 ## Kim kazanır
 1. Projenin `CLAUDE.md`'si ve kural kitabı (varsa kural defteri ve kanal kuralları).
-2. Kitin Türkçe skill'leri: `dopamin` (anlatım), `senarist` (metin), `yt-*` (paket, tutma, Shorts), `ig-profile` · `ig-audit` · `ig-caption`.
-3. Buradaki rehberler: fikir, ikinci bakış ve bizde karşılığı olmayan işler.
+2. Kitin Türkçe skill'leri ve alt ajanı: `dopamin` (anlatım), `senarist` alt ajanı (metin), `yt-*` (paket, tutma, Shorts), `ig-profile` · `ig-audit` · `ig-caption`.
+3. Buradaki rehberler: fikir, ikinci bakış ve kitte karşılığı olmayan işler.
 
 Rehberdeki şunlar **uygulanmaz**: "yoruma X yaz" tuzağı (yorum tetikli çağrı ve otomatik DM kuralı `kisa-video` skill'inde) · "kimse bunu konuşmuyor", "çoğu kişi bilmiyor" kalıpları · yaşanmamış kişisel deneyim
 ("bunu işimde denedim") · kaynaksız sayı · her videoya aynı iskelet · İngilizce klişeyi kelimesi kelimesine çevirme.
 Rehber `.agents/youtube-context.md`, `voice.md` ya da `product-marketing.md` isterse projenin `CLAUDE.md`'si ve kanal kural kitabı onun yerine geçer; yeni dosya açılmaz.
+**Ev dizinine ve `.agents/` altına yazılmaz:** rehber `~/.claude/...` (ör. `~/.claude/instagram/{voice,swipe,log,plan}.md`, `~/.claude/skills/voice-dna/SKILL.md`) ya da `.agents/...` altına dosya ya da skill yazdırırsa oraya yazılmaz; kayıt projede, kullanıcının gösterdiği yere yazılır. Betiğin `--out` yolu da projeden verilir.
+Rehberlerdeki `/ig-reel`, `/ig-human`, `/ig-viral`, `/ig-plan` gibi çağrılar skill değildir: `rehberler/instagram/` altında aynı addaki klasörün `REHBER.md` dosyası okunur. `ig-comment` ve `ig-dm` kitte yoktur; onlara gönderme yok sayılır.
+`ig-viral` rehberindeki `python3 -m yt_dlp` adımı yalnız yt-dlp kuruluysa çalışır; kurulu değilse kurulmaz, kullanıcıya söylenir.
 Betikler (`hookscore.py`, `beats.py`, `detect.py`, `humanize.py`) İngilizceye göre yazılmıştır; Türkçe metinde puanı kanıt sayılmaz.
 
 ## Hangi rehber

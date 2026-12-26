@@ -4,7 +4,7 @@
 > (varsa komedi kural dosyası önce gelir ve bağlayıcıdır); bu dosya yazarın elindeki aletlerdir.
 > Örnek espriler özgündür ve yalnız aleti gösterir; metne taşınmaz.
 > Yazım sırası [`senaryo-oda.md`](senaryo-oda.md)'dedir; bu çanta taslaktan sonra açılır.
-> **Konuşan sahnede önce [`senaryo-muhabbet.md`](senaryo-muhabbet.md):** kullanıcının güldüğü komedi lafın içindedir. Buradaki alet çantası ve görsel gag ikinci sıradadır; tek başlarına kullanıldıklarında üç deneme güldürmedi (19.12.2026).
+> **Konuşan sahnede önce [`senaryo-muhabbet.md`](senaryo-muhabbet.md):** konuşan sahnede komedi çoğu kez lafın içindedir. Buradaki alet çantası ve görsel gag ikinci sıradadır; tek başlarına kullanıldıkları üç denemede güldürmediler (tek deney, kanıt değil ipucu).
 
 ## 1. Zemin: espri yazma, dert yaz
 
@@ -88,19 +88,20 @@ Ek üretim listesi (tek satır): ironi · karakter · şok (ölçülü) · abart
 
 ## 7. Zevk pusulası
 
-Kullanıcının sevdiği ton: **gündelik küçük dert + demir mantıkla tırmanan saçma + arasından sızan hüzün; zeki ama ukala değil; herkes çok ciddi.**
-Aşağıdaki yapımlardan yalnız yöntem alınır. Ad, karakter, replik, imza söz ve sahne hiçbir metne, isteme, başlığa ya da açıklamaya girmez; adlar yalnız bu dosyada durur.
-Tablo yapı düzeyidir; ilk dört yapımın satır düzeyi (iki kişi birbirine ne der) `senaryo-muhabbet.md`'dedir.
+Pusula projeye aittir: hangi tonun sevildiği projenin komedi kural dosyasından ya da gülme kayıtlarından okunur; yoksa kullanıcıya sorulur
+("hangi komediye gülersin, neresine?") ve cevabı projeye yazılır. Bu dosyaya yapım adı ve kişisel zevk yazılmaz.
+Bir yapımdan yalnız yöntem alınır. Ad, karakter, replik, imza söz ve sahne hiçbir metne, isteme, başlığa ya da açıklamaya girmez.
+Tablo yapı düzeyidir; satır düzeyi (iki kişi birbirine ne der) `senaryo-muhabbet.md`'dedir.
 
-| Yapım | Alınan yöntem |
+| Komedi türü | Alınabilecek yöntem |
 |---|---|
-| **Leyla ile Mecnun** | Yüce cümle + gündelik düşüş (bölümde bir kez düşürmeden bırak: o an hüzün olur) · masalsı figür mahallede yaşar, rüya ile gerçek arası geçirgen ama kuralı sabit · derdi doğrudan anlatma, araya sakla · küçültücü benzetme (karakter kendini bir eşyaya benzetir) · büyük duygu en yakışıksız mekânda · yan karaktere her bölüm yeniden dolan tek bir palavra kalıbı · bencil karakterin her hamlesi kendince haklı ve umutlu |
-| **Gibi** | Değersiz mesele + gurur + küçük yalan · örtme zinciri · tek mekânda konuşarak tırmanma (aksiyon değil iddia büyür) · kışkırtan / akıl yürüten / bastıran üçlüsü · rahatsız edici uzunlukta inat bilinçli araçtır · her bölüm aynı kalıpla kapanan bir son (kendi kalıbını yaz) |
-| **Var Bunlar** | İki kafadar + haftanın takıntısı: sıradan bir alışkanlık hastalık ciddiyetiyle ele alınır · konuk = haftanın engeli ya da aynası · küçük hedef, büyük çaba · iki üç mekân, konuşma, tepki · replik seslendirecek ağza göre yazılır · espriye hizmet etmeyen satır atılır, her ayrıntı aynı bölümde geri döner |
-| **G.O.R.A.** | Tür ciddi kurulur, tek yerli ayrıntı deler · kahraman öncülü reddeder, olağanüstüyü mal gibi değerlendirir · hitapla rütbe söker, mahkûmken şart koşar · bilgisi seyrettiği filmlerdendir · kötü karakterin planı işler, komikliği lojistik atışmadandır |
-| **Ayak İşleri** | Görev kalıbı: iş basit, insanlar karmaşık · yapan / yapamayan ikilisi tek kişinin iki yarısıdır · engel kötü adamda değil yan koltuktaki ortakta · tehlikeli zeminde gündelik sohbet · mesaj yok, tip var |
-| **Rick and Morty** | Yüksek kavram ev içi derdin büyütecidir: önce kavga, sonra alet · sıra: kavram → komik açı → bilim en sonda · ortada öncülü bir kat daha katla ("aynı fikir, bir seviye içeride") · orta noktadan sonra beklenen eğriyi boz · ölçüt: en az beklenen bölüm *ve hâlâ duygusal çekirdeği var mı* · kısa bağımsız skeçleri bol üret (10 yaz, 3 seç), çerçeveyi sıkı yaz |
-| **Doctor Who** | Olağanüstüyü sıradan birinin gözünden aç; asıl hikâye o kişinin değişimi · kahraman silahsız, bulmaca çözer; hızlı zekâ hayatta kalma aracıdır · yüzeyde şapşal, altında büyük ve bilge · tehdidin teneffüste oynanabilir tek cümlelik kuralı · iki ayrı yerde çalışan cümle (ilkinde tuhaf, ikincisinde yerine oturur) · seyirciye kendini zeki hissettir: hedef sadelik değil açıklık |
+| **Masalsı mahalle komedisi** | Yüce cümle + gündelik düşüş (bölümde bir kez düşürmeden bırak: o an hüzün olur) · masalsı figür mahallede yaşar, rüya ile gerçek arası geçirgen ama kuralı sabit · derdi doğrudan anlatma, araya sakla · küçültücü benzetme (karakter kendini bir eşyaya benzetir) · büyük duygu en yakışıksız mekânda · yan karaktere her bölüm yeniden dolan tek bir palavra kalıbı · bencil karakterin her hamlesi kendince haklı ve umutlu |
+| **Tek mekânda inat komedisi** | Değersiz mesele + gurur + küçük yalan · örtme zinciri · tek mekânda konuşarak tırmanma (aksiyon değil iddia büyür) · kışkırtan / akıl yürüten / bastıran üçlüsü · rahatsız edici uzunlukta inat bilinçli araçtır · her bölüm aynı kalıpla kapanan bir son (kendi kalıbını yaz) |
+| **İki kafadar ve haftanın takıntısı** | Sıradan bir alışkanlık hastalık ciddiyetiyle ele alınır · konuk = haftanın engeli ya da aynası · küçük hedef, büyük çaba · iki üç mekân, konuşma, tepki · replik seslendirecek ağza göre yazılır · espriye hizmet etmeyen satır atılır, her ayrıntı aynı bölümde geri döner |
+| **Ciddi kurulmuş tür parodisi** | Tür ciddi kurulur, tek yerli ayrıntı deler · kahraman öncülü reddeder, olağanüstüyü mal gibi değerlendirir · hitapla rütbe söker, mahkûmken şart koşar · bilgisi seyrettiği filmlerdendir · kötü karakterin planı işler, komikliği lojistik atışmadandır |
+| **Görev komedisi** | Görev kalıbı: iş basit, insanlar karmaşık · yapan / yapamayan ikilisi tek kişinin iki yarısıdır · engel kötü adamda değil yan koltuktaki ortakta · tehlikeli zeminde gündelik sohbet · mesaj yok, tip var |
+| **Yüksek kavramlı bilim-kurgu komedisi** | Yüksek kavram ev içi derdin büyütecidir: önce kavga, sonra alet · sıra: kavram → komik açı → bilim en sonda · ortada öncülü bir kat daha katla ("aynı fikir, bir seviye içeride") · orta noktadan sonra beklenen eğriyi boz · ölçüt: en az beklenen bölüm *ve hâlâ duygusal çekirdeği var mı* · kısa bağımsız skeçleri bol üret (10 yaz, 3 seç), çerçeveyi sıkı yaz |
+| **Sıradan gözle olağanüstü macera** | Olağanüstüyü sıradan birinin gözünden aç; asıl hikâye o kişinin değişimi · kahraman silahsız, bulmaca çözer; hızlı zekâ hayatta kalma aracıdır · yüzeyde şapşal, altında büyük ve bilge · tehdidin teneffüste oynanabilir tek cümlelik kuralı · iki ayrı yerde çalışan cümle (ilkinde tuhaf, ikincisinde yerine oturur) · seyirciye kendini zeki hissettir: hedef sadelik değil açıklık |
 
 ## 8. Espri geçişi (taslak bittikten sonra)
 

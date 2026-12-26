@@ -42,7 +42,13 @@ PROGRAMLAR = [
     ("blender", "blender-3d, yonetmen",
      {"mac": "brew install --cask blender", "linux": "sudo snap install blender --classic",
       "win": "winget install BlenderFoundation.Blender"}),
+    ("c++", "cizgi-film-motoru",
+     {"mac": "xcode-select --install", "linux": "sudo apt install g++",
+      "win": "motor Windows'ta derlenmez; WSL içinde: sudo apt install g++"}),
+    ("pkg-config", "cizgi-film-motoru", {"mac": "brew install cairo pkg-config", "linux": "sudo apt install libcairo2-dev pkg-config",
+                                         "win": "motor Windows'ta derlenmez; WSL içinde: sudo apt install libcairo2-dev pkg-config"}),
 ]
+CAIRO_KUR = PROGRAMLAR[-1][2]  # Cairo kitaplığı pkg-config ile aynı komutla gelir (motorun kendi hata iletisindeki komut)
 MAC_BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
 NODE_EN_AZ = (22, 19)  # HyperFrames'in istediği en küçük sürüm (skills/video/hyperframes/SKILL.md)
 
@@ -115,6 +121,14 @@ def node_surumu(yol):
         return "", None
     m = re.match(r"v?(\d+)\.(\d+)", cikti)
     return cikti, (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def cairo_var(pkg_config):
+    """pkg-config Cairo'yu buluyor mu. Motor derlerken ayrıca bilinen köklere de bakar; burada yalnız pkg-config sorulur."""
+    try:
+        return subprocess.run([pkg_config, "--exists", "cairo"], capture_output=True, timeout=20).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def sonraki(arac):
@@ -227,6 +241,14 @@ def kontrol(araclar):
         else:
             eksik += 1
             print("  EKSİK  %s (isteyen: %s) → %s" % (ad, isteyen, komut[SISTEM]))
+    pkg_config = shutil.which("pkg-config")
+    if not pkg_config:
+        print("  ATLANDI cairo (pkg-config yok, bakılamadı)")
+    elif cairo_var(pkg_config):
+        print("  TAMAM  cairo (pkg-config)")
+    else:
+        eksik += 1
+        print("  EKSİK  cairo (isteyen: cizgi-film-motoru) → %s" % CAIRO_KUR[SISTEM])
     print("Kontrol: %s" % ("tam." if not eksik else "%d eksik, eski ya da farklı. Bu betik sistem programı kurmaz; komutu kendin çalıştır." % eksik))
     return 1 if eksik else 0
 

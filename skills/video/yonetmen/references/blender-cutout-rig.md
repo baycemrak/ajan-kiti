@@ -42,10 +42,10 @@
 - `.blend`'de anahtar sayısı ölçülür: ana kemiklerde anahtar sayısı kare sayısının çok altında olmalı (örnek: 50 karede 15).
 
 ## Tuzaklar
-- Fonksiyon içindeki döngü değişkeni (ör. `y`) parametreyi ezerse rig yanlış derinliğe düşer: rig'in battaniyenin
-  arkasında kalması ilk belirtidir.
+- Fonksiyon içindeki döngü değişkeni (ör. `y`) parametreyi ezerse rig yanlış derinliğe düşer: rig'in önünde durması gereken
+  bir eşyanın arkasında kalması ilk belirtidir.
 - Stretch To'nun `rest_length`'i 0 bırakılırsa ilk karedeki uzaklık dinlenme boyu sayılır: kol esnemez.
-- Kalem'in `bas(kare)`'i bütün katmanlara boş kare yazar; çizim değişimi için yalnız tek katmana yazılmalı.
+- Çizim kütüphanesinin "kareye bas" işlevi bütün katmanlara boş kare yazıyorsa çizimler silinir; çizim değişimi için yalnız tek katmana yazılmalı.
 - Blender 5'te `action.fcurves` yok: katman → şerit → channelbag üzerinden okunur.
 - macOS `seq -s,` sona virgül koyar; kare listesi için `seq a b | paste -sd, -`.
 

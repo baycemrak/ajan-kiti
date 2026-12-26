@@ -162,6 +162,30 @@ COMMIT;
                          [(1, "sql-bulunamadi")])
         self.assertEqual(kurallar("op.drop_column('a', 'b')\n"), [])  # .sql dosyasında ORM aranmaz
 
+    def test_orm_cagrisi_yorumda_ve_geri_alma_govdesinde_bulgu_degil(self):
+        guvenli = 'op.execute("UPDATE siparis SET kanal = \'web\' WHERE kanal IS NULL")\n'
+        for yorum in ("# eski: op.drop_column('siparis', 'eski_not')", "    // knex.schema.dropTable('eski')",
+                      "-- remove_column :siparis, :eski_not"):
+            self.assertEqual(kurallar(guvenli + yorum + "\n", sql=False), [], yorum)
+        alembic = ("def upgrade():\n    op.add_column('siparis', sa.Column('kanal', sa.Text()))\n    " + guvenli +
+                   "\ndef downgrade():\n    op.drop_column('siparis', 'kanal')\n")
+        self.assertEqual(kurallar(alembic, sql=False), [])
+        # downgrade'den sonraki işlev yine denetlenir; upgrade'deki silme bulgudur.
+        self.assertEqual(kurallar(alembic + "\ndef yardimci():\n    op.drop_table('eski')\n", sql=False), [(9, "orm-cagrisi")])
+        self.assertEqual(kurallar(alembic.replace("op.add_column('siparis', sa.Column('kanal', sa.Text()))", "op.drop_column('siparis', 'eski')"),
+                                  sql=False), [(2, "orm-cagrisi")])
+        rails = ("class Kanal < ActiveRecord::Migration[7.1]\n  def up\n    add_column :siparis, :kanal, :text\n"
+                 "    execute \"UPDATE siparis SET kanal = 'web' WHERE kanal IS NULL\"\n  end\n\n"
+                 "  def down\n    remove_column :siparis, :kanal\n  end\nend\n")
+        self.assertEqual(kurallar(rails, sql=False), [])
+        knex = ("exports.up = (knex) => knex.raw(\"UPDATE siparis SET kanal = 'web' WHERE kanal IS NULL\")\n"
+                "exports.down = (knex) =>\n  knex.schema.table('siparis', (t) => { t.dropColumn('kanal') })\n")
+        self.assertEqual(kurallar(knex, sql=False), [])
+        ters = ("export async function down(knex) {\n  await knex.schema.dropTable('yeni')\n}\n"
+                "export async function up(knex) {\n  await knex.schema.dropTable('eski')\n"
+                "  await knex.raw(\"UPDATE siparis SET kanal = 'web' WHERE kanal IS NULL\")\n}\n")
+        self.assertEqual(kurallar(ters, sql=False), [(5, "orm-cagrisi")])
+
     def test_drop_index_ve_cte_ile_silme(self):
         self.assertEqual(kurallar("DROP INDEX idx_a;\nDROP INDEX CONCURRENTLY IF EXISTS idx_b;\n"), [(1, "drop-index-kilit")])
         self.assertEqual(kurallar("WITH x AS (SELECT id FROM eski WHERE t < now()) DELETE FROM siparis;\n"

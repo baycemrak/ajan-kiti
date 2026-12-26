@@ -2,8 +2,8 @@
 
 > Yazım sırası [`senaryo-oda.md`](senaryo-oda.md)'dedir: bu dosya ilk kaba taslaktan sonra, eleme ve güçlendirme için açılır. Dizi ve kalabalık kadro: [`senaryo-topluluk.md`](senaryo-topluluk.md).
 > `senarist` konuşan her komedi sahnesinde taslaktan sonraki rehberlerin **ilki** olarak bunu okur; [`senaryo-komedi.md`](senaryo-komedi.md)'deki alet çantası ve görsel gag ikinci sıradadır.
-> Neden var: yapı doğru kurulduğu hâlde üç deneme sahnesi güldürmedi (19.12.2026). Eksik olan satırdı: iki kişinin birbirine ne dediği.
-> Dayanak: sevilen dört yapımın sahne ve replik düzeyinde çalışılması (kaynaklar `KAYNAKLAR.md`). Hiçbiri izlenmedi; dökümlerden ve eleştiriden çıkarımdır.
+> Neden var: yapı doğru kurulduğu hâlde üç deneme sahnesi güldürmedi. Eksik olan satırdı: iki kişinin birbirine ne dediği.
+> Dayanak: dört komedi yapımının sahne ve replik düzeyinde çalışılması (kaynaklar `KAYNAKLAR.md`). Hiçbiri izlenmedi; dökümlerden ve eleştiriden çıkarımdır.
 > Örnek diyaloglar özgündür, yalnız hamleyi gösterir; metne taşınmaz.
 
 ## 1. Yedi ilke

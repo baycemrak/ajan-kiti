@@ -13,7 +13,7 @@ Sürüm: v1 · Tarih: <GG.AA.YYYY> · Durum: taslak | §1 onaylı | §2 onaylı 
 - Görsel tez:
 - Duygu yayı: <açılış> → <baskı> → <dönüş> → <kapanış>
 - İlk görüntü / son görüntü:
-- Eksenlerin payı (Nolan/Kubrick/Anderson/Tarkovski):
+- Eksenlerin payı (yapı ve netlik / titizlik / kadraj ve tasarım / anlam ve zaman):
 
 ## §2 Görsel ve ses dünyası (stil kilidi: <stil_referans dosyası>)
 - Ton ve tür:

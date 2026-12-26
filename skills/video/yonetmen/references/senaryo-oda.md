@@ -1,7 +1,7 @@
 # Senaryo: yazar odası (Referans)
 
 > `senarist` komedi işinde **ilk** bunu okur: neyin hangi sırayla yazılacağını söyler. Öbür komedi dosyaları ilk taslaktan **sonra** açılır.
-> Neden var (25.12.2026): kullanıcının seçtiği son espri, kuralları görmeyen üç ajandan çıktı; kural okuyup yazılanlar "sönük" bulundu. Tek olaydır, kanıt değil güçlü ipucudur.
+> Neden var: bir denemede seçilen son espri, kuralları görmeyen üç ajandan çıktı; kural okuyup yazılanlar "sönük" bulundu. Tek olaydır, kanıt değil güçlü ipucudur.
 > Dayanaklar `KAYNAKLAR.md`'de.
 
 ## 1. Bilinen zaafımız
@@ -11,7 +11,7 @@ Karşılığı üç alışkanlıktır: **çağrışımdan başla, çok yaz, seç
 
 ## 1b. Durum motoru: kimse şaşırmaz
 
-Laf yetiştirme gülümsetir, durum güldürür (25.12.2026: 24 kısa sözlü espriden hiçbiri kahkaha getirmedi; kullanıcının kendi anlattıkları hep bu yapıdaydı). Absürt durum komedisinde espri cümlesi aranmaz, **yanlış yere uygulanmış doğru bir kural** aranır:
+Laf yetiştirme gülümsetir, durum güldürür (bir denemede 24 kısa sözlü espriden hiçbiri kahkaha getirmedi; insanların kendi anlattığı komik anılar çoğu kez bu yapıdadır). Absürt durum komedisinde espri cümlesi aranmaz, **yanlış yere uygulanmış doğru bir kural** aranır:
 
 1. **Âdet.** Herkesin bildiği, düşünmeden uyduğu bir söz, kural ya da esnaf/misafir/apartman töreni. ("Akşama getiririm", "açık olsun", "paket mi, burada mı?")
 2. **Kaydır.** Âdeti harfiyen al ya da ait olmadığı yere taşı. Tek kaydırma; geri kalan her şey gerçek.

@@ -42,7 +42,7 @@ Soyut anlatımda ekran sözü yazıyla tekrarlarsa slayt olur. Her cümlenin **f
 - Bir **ana nesne** baştan sona kalır; her düzenek ona bağlanır ve onun hâlini değiştirir. Her cümleye yeni dünya açılmaz.
 - Sayı ancak ölçeği gözle görülünce şaşırtır; ibre ve çubuk gerçek orana göre çizilir, süs için abartılmaz.
 - Zemin (koyu/açık) süs diye değil, bölüm değişince değişir: sorun koyu, çözüm açık gibi.
-- Gözlem: 50 sn'lik tek bir reel'den (itsflxkzy, 15.12.2026) çıkarıldı: 13 sert kesme, yarım saniyeden uzun donuk an yok. Aynı ölçümde yazı kartlı 60 sn'lik
+- Gözlem: 50 sn'lik tek bir reel'den (15.12.2026) çıkarıldı: 13 sert kesme, yarım saniyeden uzun donuk an yok. Aynı ölçümde yazı kartlı 60 sn'lik
   başka bir reel'in ~32 sn'si donuktu. İzletmeyi artırdığı kanıtlanmadı. Belgeselde gerçek görüntü kuralını kaldırmaz.
 
 ## 3. En zor 2–4 saniye önce

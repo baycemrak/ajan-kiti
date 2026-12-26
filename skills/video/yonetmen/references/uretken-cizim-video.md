@@ -2,8 +2,8 @@
 
 > Bir görsel modele (Flow/Nano Banana, Gemini, GPT Image…) karakter, poz, mekân çizdirmeden ya da bir video modeline
 > (Omni, Veo, Seedance…) plan yazmadan önce oku. Projenin stil kilidi, lisans, kredi ve onay kuralları önce gelir.
-> Kaynak: "AI Animation Studio Pack" (20.12.2026'da okundu; yalnız yöntem) + kendi kayıtlarımız. **[kayıt]** = bizde
-> yaşandı. İşaretsiz maddeler paketin iddiasıdır, bizde henüz denenmedi.
+> Kaynak: "AI Animation Studio Pack" (20.12.2026'da okundu; yalnız yöntem) + kitin kendi kayıtları. **[kayıt]** = kit hazırlanırken
+> yaşandı. İşaretsiz maddeler paketin iddiasıdır, henüz denenmedi.
 
 ## 1. Varlık listesi: çizdirmeden önce (bitiş: plan listesindeki her karakter, hâl, eşya ve mekânın satırı var)
 

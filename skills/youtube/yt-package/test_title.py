@@ -18,6 +18,10 @@ assert "thumb-length" in kinds("Almanya Bebeği Neden Yasakladı?", "BU BEBEK S�
 assert "vague" in kinds("İnanılmaz Sır: 3 Mektup")
 assert "vague" not in kinds("Sir Isaac Newton'ın 1687 Hatası")       # "Sir" unvandır, "sır" değil
 assert "vague" in kinds("Kasanın Sırrı: 3 Mektup")
+for baslik in ("En Büyük Sır", "en büyük sır", "EN BÜYÜK SIR", "SIR: 3 MEKTUP"):       # Türkçe "sır" belirsiz sözdür
+    assert "vague" in kinds(baslik), baslik
+for baslik in ("Sir Isaac Newton'ın 1687 Hatası", "SIR Isaac Newton'ın 1687 Hatası", "Sir Alex 1999'da Ne Dedi?"):
+    assert "vague" not in kinds(baslik), baslik
 
 with tempfile.TemporaryDirectory() as d:
     def dosya(ad, metin, enc="utf-8"):
@@ -25,6 +29,12 @@ with tempfile.TemporaryDirectory() as d:
         return os.path.join(d, ad)
     bom = cli(dosya("bom.txt", "Üç Mektup, 1 Kasa\n", "utf-8-sig"), "--json")
     assert bom.returncode == 0 and '"chars": 17' in bom.stdout, bom.stdout + bom.stderr
+    for enc in ("utf-16", "cp1254"):                      # UTF-8 olmayan dosya: iz dökümü değil HATA: + 2
+        r = cli(dosya("kod.txt", "Üç Şüpheli Çöpten Çıktı\n", enc))
+        assert r.returncode == 2 and "HATA:" in r.stderr and "Traceback" not in r.stderr, (enc, r.returncode, r.stderr)
+    for a in (["-h"], ["--help"]):
+        r = cli(*a)
+        assert r.returncode == 0 and "title.py" in r.stdout and not r.stderr, (a, r.returncode, r.stdout, r.stderr)
     for a in (["--title"], ["--title", ""], ["--title", "   "], [dosya("bos.txt", "\n\n")],
               [os.path.join(d, "yok.txt")], ["--title", "x", "--thumb"], []):
         r = cli(*a)

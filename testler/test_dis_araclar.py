@@ -13,7 +13,7 @@ import unittest
 
 KIT = pathlib.Path(__file__).resolve().parent.parent
 BETIK = KIT / "araclar" / "dis_araclar.py"
-PROGRAMLAR = ["node", "ffmpeg", "whisper-cli", "magick", "blender"]
+PROGRAMLAR = ["node", "ffmpeg", "whisper-cli", "magick", "blender", "c++", "pkg-config"]
 
 
 def git(*a, cwd):
@@ -167,6 +167,41 @@ class DisAraclar(unittest.TestCase):
         satir = [s for s in cikti.splitlines() if "ffmpeg" in s and "EKSİK" in s]
         self.assertTrue(satir, cikti)
         self.assertRegex(satir[0], r"brew|apt|winget")
+
+    def test_kontrol_cizim_motorunun_gereklerine_bakar(self):
+        """cizgi-film-motoru: C++ derleyicisi, pkg-config ve Cairo. Sahte pkg-config sıfır dönerse Cairo var sayılır."""
+        self.assertEqual(self.calistir("--kur", "hepsi")[0], 0)
+        kod, cikti = self.calistir("--kontrol", path=self.sahte_programlar())
+        self.assertEqual(kod, 0, cikti)
+        for ad in ("c++", "pkg-config", "cairo"):
+            self.assertTrue([s for s in cikti.splitlines() if s.startswith("  TAMAM  %s" % ad)], cikti)
+        # pkg-config var ama Cairo'yu bulamıyor.
+        if os.name != "nt":
+            (self.tmp / "kutu" / "pkg-config").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+            kod, cikti = self.calistir("--kontrol", path=str(self.tmp / "kutu") + os.pathsep + os.environ["PATH"])
+            self.assertEqual(kod, 1, cikti)
+            satir = [s for s in cikti.splitlines() if "cairo" in s and "EKSİK" in s]
+            self.assertTrue(satir, cikti)
+            self.assertIn("cizgi-film-motoru", satir[0])
+            self.assertRegex(satir[0], r"brew install cairo|libcairo2-dev")
+
+    def test_kontrol_derleyici_ve_pkg_config_yoksa_komutunu_yazar(self):
+        """PATH yalnız sahte klasör (git de yok: klon kurulu olmadığı için git çağrılmaz)."""
+        self.sahte_programlar()
+        for ad in ("c++", "pkg-config"):
+            (self.tmp / "kutu" / (ad + (".cmd" if os.name == "nt" else ""))).unlink()
+        kod, cikti = self.calistir("--kontrol", path=str(self.tmp / "kutu"))
+        self.assertEqual(kod, 1, cikti)
+        self.assertNotIn("Traceback", cikti)
+        for ad, komut in (("c++", r"xcode-select --install|g\+\+"), ("pkg-config", r"brew install cairo pkg-config|libcairo2-dev pkg-config")):
+            satir = [s for s in cikti.splitlines() if s.startswith("  EKSİK  %s " % ad)]
+            self.assertTrue(satir, cikti)
+            self.assertIn("cizgi-film-motoru", satir[0])
+            self.assertRegex(satir[0], komut)
+        # pkg-config olmadan Cairo'ya bakılamaz: TAMAM da EKSİK de denmez, ayrıca sayılmaz.
+        satir = [s for s in cikti.splitlines() if "cairo" in s.split("→")[0] and "pkg-config" not in s.split("(")[0]]
+        self.assertEqual(len(satir), 1, cikti)
+        self.assertIn("bakılamadı", satir[0])
 
     def test_girdi_hatalari_iki_doner(self):
         self.assertEqual(self.calistir("--kur", "boyle-arac-yok")[0], 2)

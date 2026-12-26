@@ -1,4 +1,4 @@
-# 2026-12-20 — "director" skill'i (kullanıcının indirdiği klasör, `~/Downloads/director`)
+# 2026-12-20 — "director" skill'i (indirilmiş bir klasörden okundu)
 
 Tek fikirden 6–15 sn'lik, sesli, kodla kısa film yapan araç (three.js + canvas + kendi ses üreteci). 12 dosya; kaynağı ve lisansı yazmıyor
 (yalnız içindeki three.js r170 MIT). Betik okundu: yerel Chrome ve ffmpeg çalıştırır, internete çıkmaz, film klasörü dışına yazmaz.
@@ -14,7 +14,7 @@ Tek fikirden 6–15 sn'lik, sesli, kodla kısa film yapan araç (three.js + canv
 | "En ucuz üç şey", yazıyı kapat sınaması | alındı | `denetim.md`, `kurgucu` |
 | Çizelge denetimi ve tek karelik parlama | uyarlandı | `hareket.denetle`, motorun `denetle` komutunda `NOT ÇAKMA` |
 | "Odak en parlak yer olmalı" otomatik denetimi | alınmadı | Düz renkli çizgi filmde yanlış alarm verir; kural olarak yazıldı. |
-| Bulanıklık, parlama, gren | alınmadı | Çizgi film kanalında kullanıcı reddetti (18.12). |
-| Soru sormadan bitirip teslim etme | alınmadı | Bizde pilot ve kullanıcı onayı var. |
+| Bulanıklık, parlama, gren | alınmadı | Düz renkli çizgi filmde filtre gibi durdu, reddedildi (18.12). |
+| Soru sormadan bitirip teslim etme | alınmadı | Kitte pilot ve kullanıcı onayı var. |
 
 Etkisi ekranda denenmedi: `hareket.py` henüz bir filmde kullanılmadı.

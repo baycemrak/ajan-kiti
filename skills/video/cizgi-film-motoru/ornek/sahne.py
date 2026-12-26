@@ -5,9 +5,12 @@
     python3 sahne.py [klasör] serit 60 120 2     # <klasör>/serit.jpg: 60–120 arası ikişer kare
 
 Kendi filminde değişecek yerler: sayfalar (kukla.py yerine çizdirdiğin sayfalar), çapalar, poz çizelgesi, replik, yerleşim.
+Bu dosyayı başka klasöre kopyaladıysan motorun yerini ver: CIZGIFILM_BETIK=<…/cizgi-film-motoru/betik> python3 sahne.py
+Klasörde hucre/*.json ve agiz.json hazırsa onlar kullanılır; yoksa deneme kuklası çizilir.
 """
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,8 +19,11 @@ import numpy as np
 from PIL import Image
 
 BURASI = Path(__file__).resolve().parent
-sys.path.insert(0, str(BURASI.parent / 'betik'))
-sys.path.insert(0, str(BURASI))
+BETIK = Path(os.environ.get('CIZGIFILM_BETIK') or BURASI.parent / 'betik').expanduser().resolve()
+if not (BETIK / 'cizgifilm.py').is_file():
+    print(f'motor klasörü bulunamadı: {BETIK} içinde cizgifilm.py yok. CIZGIFILM_BETIK=<…/cizgi-film-motoru/betik> ver', file=sys.stderr)
+    sys.exit(2)
+sys.path[:0] = [str(BURASI), str(BETIK), str(BETIK.parent / 'ornek')]      # kopyada kukla.py yoksa skill'in ornek/ klasöründeki kullanılır
 import iz  # noqa: E402
 import kukla  # noqa: E402
 from cizgifilm import Cizelge, Film, Hucre, Kamera, Yuruyus, agiz_cizelgesi, ara, denetle, oran, uygula, yumusa  # noqa: E402
@@ -47,7 +53,10 @@ def hazirla(klasor):
             capa = {k: [p[0] - x0, p[1] - y0] for k, p in C[ad].items() if p}
             v |= {'birim': v['boy'][1] if sayfa == 'kova' else kukla.BOY, 'capa': capa} | ({'ayak': capa['ayak']} if 'ayak' in capa else {})
             (klasor / 'hucre' / f'{ad}.json').write_text(json.dumps(v, separators=(',', ':')))
-    dudak = BURASI.parents[1] / 'dudak-senkronu' / 'betik' / 'dudak.py'
+    dudak = BETIK.parents[1] / 'dudak-senkronu' / 'betik' / 'dudak.py'             # komşu skill; kendi ağız çizelgen varsa bu adım çalışmaz
+    if not dudak.is_file():
+        print(f'dudak-senkronu skill\'i bulunamadı: {dudak}. Kur ya da çizelgeyi kendin üret: dudak.py cevir … -o {klasor / "agiz.json"}', file=sys.stderr)
+        sys.exit(2)
     subprocess.run([sys.executable, str(dudak), 'cevir', '--metin', REPLIK, '--sure', '2.2', '--fps', str(FPS), '-o', str(klasor / 'agiz.json')],
                    check=True, stdout=subprocess.DEVNULL)
 

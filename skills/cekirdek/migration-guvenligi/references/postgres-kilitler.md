@@ -39,6 +39,17 @@ Kaynak kökü: `https://www.postgresql.org/docs/current/<ad>.html` ve
 
 ## `riskli_sql.py` sınırları
 
-Düzenli ifadeyle çalışır, SQL çözümleyici değildir. Görmez: ORM çağrıları, dinamik kurulan SQL,
-`DO $$ … $$` ve işlev gövdeleri, CTE içindeki `UPDATE`/`DELETE`, `DROP INDEX` (eşzamanlı olmayan),
-başka dosyada kurulmuş boş tablo. Temiz çıktı "güvenli" demek değildir; §1'deki ölçümün yerini tutmaz.
+Düzenli ifadeyle çalışır, SQL çözümleyici değildir. Güncel sınırlar (betiğin başlığıyla aynı):
+
+- **ORM çağrısı** (`op.drop_column`, `remove_column`, `dropTable`…) denetlenmez, yalnız `orm-cagrisi` diye bildirilir.
+  Yorum satırındaki ve geri alma gövdesindeki (`downgrade`, `down`) çağrı bildirilmez. Silme dışındaki ORM
+  çağrıları (`add_column`, `alter_column`, `add_index`…) hiç görülmez: ORM'e SQL'i yazdır.
+- **`DO $$ … $$`** gövdesi taranır. `EXECUTE` ile kurulan dinamik SQL, plpgsql dışı dil ve tek tırnaklı gövde
+  okunamaz, `do-denetlenmedi` diye bildirilir.
+- **İşlev gövdesi** (`CREATE FUNCTION`) taranmaz.
+- **CTE:** `WITH … UPDATE/DELETE` deyiminin kendi `WHERE`'i denetlenir; CTE'nin parantezi içindeki veri değiştiren
+  deyim (`WITH s AS (DELETE FROM t RETURNING …) …`) görülmez.
+- **`DROP INDEX`** eşzamanlı değilse `drop-index-kilit` diye bildirilir.
+- **Boş tablo** yalnız aynı dosyadaki `CREATE TABLE`'dan bilinir; başka dosyada kurulmuş boş tablo dolu sayılır.
+
+Temiz çıktı "güvenli" demek değildir; §1'deki ölçümün yerini tutmaz.

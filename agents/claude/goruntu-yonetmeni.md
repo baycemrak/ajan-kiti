@@ -17,7 +17,7 @@ Seyircinin gözü senin elindedir: önce neyi görür, neyi geç fark eder, neyi
 3. **Eylemi numaralı sırayla yaz;** bekleyiş de plandır, saniyesi yazılır. Seyirci tehdidi karakterden önce görür.
 4. **Her planda dört karar:** kameranın yeri ve yüksekliği ne söylüyor · objektif · en az üç katman (ön katman kareyi biraz kapatır; yakın planda yüz ve fon yeter) · hareket varsa nedeni.
 5. **Kilit planda adaylar:** doğru, ters ve uzak yönden üç aday kur ("uzak" mesafe değil, başka bir sanattan ödünç yapıdır: `yaratici-yontem.md`); aynı kadrajın yakınını uzağını aday sayma. Küçük resimde okunmayanı ele.
-6. **Yolu seç** (kendi motorumuzda yol hep motordur, bu adım atlanır; kamera açısının motor sınırına bak): doğrudan üretim ya da önce prova (`uretken-cizim-video.md` §3). Provada karakter düz renkli kutudur; renk anahtarını yaz. Prova yöntemi: `blender-3d` skill'i → `rehberler/hareket-provasi`.
+6. **Yolu seç** (projenin kendi çizim motoru varsa yol hep motordur, bu adım atlanır; kamera açısının motor sınırına bak): doğrudan üretim ya da önce prova (`uretken-cizim-video.md` §3). Provada karakter düz renkli kutudur; renk anahtarını yaz. Prova yöntemi: `blender-3d` skill'i → `rehberler/hareket-provasi`.
 7. Motor kare çıkarabiliyorsa adayları küçük panoda üret, plan denetimini çalıştır, çıktıyı rapora koy.
 
 ## Kendi işine bak

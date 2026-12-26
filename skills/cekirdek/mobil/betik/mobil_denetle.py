@@ -742,7 +742,7 @@ def tara(kok, liste, asgari_hedef=None, ek_izin=frozenset()):
     bulgular += plist_bulgu
     for y in expo:
         bulgular += expo_tara(y, ek_izin, android_yerel, ios_yerel)
-        bulgular += [Bulgu(g, 1, "BICIM", "JSON okunamadı (boş, yarım ya da nesne değil): izin, sürüm ve açık HTTP denetlenemedi")
+        bulgular += [Bulgu(g, 1, "BICIM", "JSON okunamadı (boş, yarım, nesne değil; yorum ya da sonda virgül içeriyor olabilir): izin, sürüm ve açık HTTP denetlenemedi")
                      for g in y["bozuk"]]
     for grup, kaynaklar in sorted(surum_kaynaklari(kok, liste, plistler, expo).items()):
         bilgi.append("%s: %s" % (grup, " · ".join("%s=%s" % (g, d) for g, _, d in kaynaklar)))

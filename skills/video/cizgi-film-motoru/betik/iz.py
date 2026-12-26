@@ -13,7 +13,7 @@ Yöntem. Zemin = kenar piksellerinin ortanca rengi; zemine bağlı olmayan her a
 Çizim sırası: mürekkep rengiyle bütün siluet → renk adaları büyükten küçüğe. Çizgiler alttaki siluetten görünür; kapalı kontur gerekmez,
 bu yüzden kesik fırça çizgisi de izlenir. Çıktı: çizim başına <ad>.json (hücre pikseli, y aşağı; 'ayak' = taban ortası).
 """
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -253,6 +253,11 @@ if __name__ == '__main__':
     adlar = g.ad.split(',') if g.ad else [f'{Path(g.sayfa).stem}-{i + 1}' for i in range(len(K))]
     if len(adlar) != len(K):
         raise SystemExit(f'{len(K)} çizim bulundu, {len(adlar)} ad verildi')
+    kotu = [ad for ad in adlar if not ad or ad in ('.', '..') or '/' in ad or '\\' in ad]      # ad dosya adı olur: çıktı klasöründen çıkamaz
+    if kotu:
+        print(f"--ad: geçersiz ad {', '.join(map(repr, kotu))}. Ad boş olamaz, yol ayracı (/ \\) ve '..' içeremez; "
+              'hücre <çıktı>/<ad>.json olarak yazılır.', file=sys.stderr)
+        raise SystemExit(2)
     C = json.loads(Path(g.capa).read_text()) if g.capa else {}
     if set(C) - set(adlar):
         raise SystemExit(f"çapa dosyasındaki ad çizimlerde yok: {', '.join(sorted(set(C) - set(adlar)))} (adlar: {', '.join(adlar)})")

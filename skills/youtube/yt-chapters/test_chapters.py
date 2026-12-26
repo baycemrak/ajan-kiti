@@ -44,6 +44,21 @@ class Chapters(unittest.TestCase):
     def test_english_text_is_not_lowered_the_turkish_way(self):
         self.assertEqual(chapters.keywords("I think Thumbnails Insist"), ["think", "thumbnails", "insist"])
 
+    def test_one_turkish_name_does_not_make_an_english_transcript_turkish(self):
+        self.assertEqual(chapters.keywords("Inside the stadium Beşiktaş fans Insist on singing while the Lights Flicker in"),
+                         ["inside", "stadium", "beşiktaş", "fans", "insist", "singing", "while", "lights", "flicker"])
+        konu = [("inside", "Inside the stadium the Beşiktaş fans kept singing, inside every stand, inside every corridor."),
+                ("ticket", "The ticket office closed early, every ticket was gone, a ticket cost double outside."),
+                ("police", "Then the police arrived, the police closed the gate, the police stayed until midnight.")]
+        cues, t = [], 0.0
+        for _, cumle in konu:
+            for _ in range(8):
+                cues.append((t, t + 4.5, cumle)); t += 5
+            t += 6
+        r = self.run_cli(cues, "--target", "3", "--json")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual([c["draft_title"].split()[0] for c in json.loads(r.stdout)["chapters"]], ["Inside", "Ticket", "Police"])
+
     def test_turkish_stop_words_are_not_titles(self):
         self.assertEqual(chapters.keywords("çünkü şimdi böyle değil ama kapağı için"), ["kapağı"])
 

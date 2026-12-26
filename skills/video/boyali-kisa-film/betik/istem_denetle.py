@@ -2,8 +2,11 @@
 """Video istemini kredi harcamadan önce denetler. python3 istem_denetle.py istem.txt [--sure 10]
 Çıkış: 0 geçti · 1 bulgu var · 2 dosya okunamadı ya da kullanım hatası"""
 import argparse, re, sys
-# crane yalnız kamera bağlamında hareket ("crane shot", "cranes up"); "paper crane" kuştur. handheld tutuş biçimi, hareket değil.
-KAMERA = r'\b(pan|tilt|dolly|push(?:es)?[ -]in|pull(?:s)?[ -](?:back|out)|track(?:s|ing)?|cranes?(?= (?:shot|up|down|over|move))|orbit(?:s)?|zoom(?:s)?|whip)\b'
+# crane her bağlamda kamera hareketidir ("slow crane", "crane-up", "the crane lifts"); kuş olan turna KUS ile önce ayıklanır.
+# handheld tutuş biçimi, hareket değil. Sınır: KUS listesinde olmayan kuş cümlesi ("a crane sleeps") hareket sayılır.
+KAMERA = r'\b(pan|tilt|dolly|push(?:es)?[ -]in|pull(?:s)?[ -](?:back|out)|track(?:s|ing)?|cranes?|orbit(?:s)?|zoom(?:s)?|whip)\b'
+KUS = (r'\b(?:paper|origami|folded|flying|white|gr[ae]y|red-crowned|sandhill|whooping|flock of)\s+cranes?\b'
+       r"|\bcranes?(?:'s?)?\s+(?:fl(?:y|ies|ew|ying|aps?)|wades?|soars?|perche?s?|nests?|calls?|birds?|wings?|feathers?|takes? flight)\b")
 BOS = r'\b(epic|dynamic|stunning|breathtaking|masterpiece|amazing|beautiful|cinematic|ultra[- ]?realistic|8k|award[- ]winning)\b'
 def denetle(m, sure=None):
     k = []; bol = {b: re.search(rf'^{b}:\s*(.+)$', m, re.M) for b in ('REFERENCES', 'LOOK', 'STORY', 'SOUND', 'KEEP')}
@@ -22,7 +25,7 @@ def denetle(m, sure=None):
         elif b - a < 1: k.append(f'{ad}: bir saniyeden kısa plan modelde kaybolur')
         if o and abs(o[1] - a) > .01: k.append(f'{ad}: önceki plan {o[1]}s\'de bitiyor, arada boşluk ya da çakışma var')
         if 'ends on' not in s.lower(): k.append(f'{ad}: "Ends on" duruşu yok')
-        if len(set(x.lower() for x in re.findall(KAMERA, s, re.I))) > 1: k.append(f'{ad}: birden çok kamera hareketi')
+        if len(set(x.lower() for x in re.findall(KAMERA, re.sub(KUS, '', s, flags=re.I), re.I))) > 1: k.append(f'{ad}: birden çok kamera hareketi')
         if len(re.findall(r'\b(?:and )?then\b|, before\b|\bwhile also\b', s, re.I)): k.append(f'{ad}: art arda iki eylem; satırı böl')
     if sure and abs(p[-1][1] - sure) > .01: k.append(f'planlar {p[-1][1]} sn sürüyor, istenen {sure} sn')
     if bol['REFERENCES']:

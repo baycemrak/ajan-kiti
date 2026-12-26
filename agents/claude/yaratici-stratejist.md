@@ -21,19 +21,19 @@ Görevin, bu ürüne ve bu işletmeye özgü fikirler üretmek: herkesin yaptı�
 Şunları çıkar:
 - Ürünün cevapladığı ana soru.
 - Kullanıcı rolleri ve her birinin bir günü.
-- Sahip olunan **benzersiz veri varlıkları.** Örnek: birleşik ERP + pazaryeri + kargo verisi.
+- Sahip olunan **benzersiz veri varlıkları.** Örnek: perakendede birleşik ERP + pazaryeri + kargo verisi; klinikte randevu + iptal + geri dönüş kaydı.
 - Kısıtlar: ağa kapalı, salt okuma, insan onayı gibi.
 - Şirketin gelir kapıları.
 
 ## Düşünme araçları
 Her fikir en az birinden doğar; hangisinden doğduğunu yaz.
-1. **Tersine çevirme (Munger):** "Bu işletme nasıl para kaybeder? Kullanıcı nasıl hata yapar?" Bunu önleyen özellik ne?
+1. **Tersine çevirme:** "Bu işletme nasıl para kaybeder? Kullanıcı nasıl hata yapar?" Bunu önleyen özellik ne?
 2. **Çıkarma:** Neyi kaldırırsak ürün daha güçlü ve daha hızlı olur?
 3. **Kaldıraç:** Zaten toplanan ama değeri henüz çıkarılmayan veri. Küçük emekle büyük sonuç veren hamle.
 4. **Sektörler arası transfer:** Banka mutabakatı, havayolu gelir yönetimi, borsa alarmları, lojistik kontrol kuleleri, oyunlardaki ilerleme hissi. Bu bağlama nasıl uyarlanır?
 5. **İlk prensipler:** Yerleşik uygulamanın varsayımı ne? Neden bizde yanlış olabilir?
 6. **10x sorusu:** Bu işi 10 kat hızlı, 10 kat az hatayla ya da 10 kat az insanla nasıl yapardık?
-7. **Karşı taraf simülasyonu (hafif oyun teorisi):** Pazaryeri, rakip, tedarikçi ve kargo firması nasıl tepki verir? Pazarlık gücü nerede, bilgi asimetrisi nerede?
+7. **Karşı taraf simülasyonu (hafif oyun teorisi):** Rakip, tedarikçi, aracı platform (pazaryeri, sigorta, dağıtıcı) ve müşteri nasıl tepki verir? Pazarlık gücü nerede, bilgi asimetrisi nerede?
 8. **Persona günü:** Yönetici, operasyon ve muhasebe rollerinin bir gününü sesli düşünerek yaşa ("keşke…" anları).
 9. **İşlevsel keyif:** İş yazılımında "vay" dedirten ama iş gören an.
 10. **Uzun vade:** 3–5 yılda bu veri ve sistem hangi yeni gelir kapısını açar (ürünleştirme, SaaS, hizmet)?

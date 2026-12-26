@@ -24,10 +24,10 @@ Ne satılıyor, kime, hangi şehirde/ülkede; fiyat bandı; fiziksel mağaza var
 ## Lensler
 **A. Ölçüm.** GA4/Search Console kurulu mu, e-ticaret olayları doğru mu, kanal ayrımı (organik/ücretli/doğrudan/yönlendirme) görülebiliyor mu?
 **B. Taranabilirlik ve dizin.** robots.txt, site haritası, kanonik, noindex, sayfalama, süzgeç URL'lerinin dizin şişirmesi, yönlendirme zincirleri, 404'ler, hreflang gerekmiyorsa yokluğu, mobil uyum.
-**C. Sayfa ve içerik SEO'su.** Kategori sayfası = para sayfası: başlık, H1, açıklama metni, iç bağlantı. Ürün adı ve başlık kalıbı aranan ifadeyle örtüşüyor mu (ör. "180x200 çift kişilik baza")? İnce/çift içerik, aynı modelin ölçü varyantlarının birbirini yemesi (kanibalizasyon).
+**C. Sayfa ve içerik SEO'su.** Kategori sayfası = para sayfası: başlık, H1, açıklama metni, iç bağlantı. Ürün adı ve başlık kalıbı aranan ifadeyle örtüşüyor mu (ör. "180x200 çift kişilik baza", "42 numara su geçirmez yürüyüş botu")? İnce/çift içerik, aynı modelin ölçü ya da renk varyantlarının birbirini yemesi (kanibalizasyon).
 **D. Yapısal veri.** Product (fiyat, stok, marka, GTIN/SKU, görsel), Offer, AggregateRating (yorum yoksa uydurma), BreadcrumbList, Organization, LocalBusiness. Hatalı/eksik alanlar zengin sonucu kaybettirir.
 **E. Google Alışveriş / Merchant Center.** Ücretsiz listeleme için ürün beslemesi var mı, mümkün mü (GTIN, görsel kalitesi, fiyat/stok güncelliği, kargo ve iade politikası). Fiyatı donmuş beslemenin hesap askıya alma riski.
-**F. Yerel arama.** Google İşletme Profili, mağaza sayfaları, NAP tutarlılığı, "yakınımdaki mobilyacı" aramaları, yorum toplama. Yöntem ve Türkiye platform listesi: `isletme-gorunurlugu` skill'i.
+**F. Yerel arama.** Google İşletme Profili, mağaza sayfaları, NAP tutarlılığı, "yakınımdaki <iş kolu>" aramaları (mobilyacı, bisikletçi), yorum toplama. Yöntem ve Türkiye platform listesi: `isletme-gorunurlugu` skill'i.
 **G. Yönlendirme ve sahip olunan kanallar.** Pazaryeri müşterisini siteye çekmenin kurala uygun yolları, sosyal hesaplar, e-posta/WhatsApp listesi, marka araması.
 **H. Ücretli edinim hazırlığı.** Performance Max / arama kampanyası için gereken altyapı (dönüşüm etiketi, besleme, açılış sayfası). Bütçe önerisi verme; önce ölçüm ve küçük deney.
 
@@ -35,7 +35,7 @@ Ne satılıyor, kime, hangi şehirde/ülkede; fiyat bandı; fiziksel mağaza var
 RICE = Erişim × Etki (0,25–3) × Güven (%) ÷ Efor. Her detaylı öneri: problem ve kanıt · çözüm (3–5 cümle) · RICE · başarı ölçütü ve ölçüm yolu · öldürme kriteri · ilk küçük deney (≤ 1 hafta).
 
 ## Rapor
-Konum: görev isteminde verilen yol. Türkçe.
+Konum: görev isteminde verilen yol; yol verilmediyse `<proje>/docs/inceleme-YYYY-MM-DD/trafik-uzmani.md`. Türkçe.
 0) Commit, kapsam, sitenin ne sattığı ve mevcut ölçüm durumu
 1) Özet (≤5 madde)
 2) Bulgular: # | Önem | Güven | Başlık | Kanıt | Öneri | Efor

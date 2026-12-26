@@ -13,7 +13,7 @@ Finds three things and prints the cuts as a list you can act on, newest problem 
 WHAT IT DOES NOT DO. It does not cut the file. It prints an EDL, the total it would remove, and the
 runtime you would land on, and you apply it in whatever editor you use. Nothing here touches media.
 
-Exit: 0 list printed, 2 bad arguments or an unreadable file.
+Exit: 0 list printed (or -h/--help), 2 bad arguments or an unreadable file.
 """
 import json, os, re, sys
 
@@ -36,7 +36,8 @@ def take(a, flag, cast=str, default=None):
     return v
 
 def one_file(a, doc):
-    """What is left after the options must be exactly one existing file."""
+    """What is left after the options must be exactly one existing file. -h/--help prints `doc` and exits 0."""
+    if "-h" in a or "--help" in a: print(doc); sys.exit(0)
     bad = [x for x in a if x.startswith("--")]
     if bad: raise InputError(f"unknown option {bad[0]}")
     if not a: raise InputError("no input file\n" + doc)

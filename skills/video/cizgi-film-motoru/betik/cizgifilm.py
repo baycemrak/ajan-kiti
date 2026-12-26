@@ -206,6 +206,13 @@ class Resim:
         self.h, self.w = self.px.shape[:2]
 
 
+class CapaYok(KeyError):
+    """Hücrede istenen çapa yok. İletisi düz okunur (KeyError iletiyi tırnak içinde, kaçışlı yazar)."""
+
+    def __str__(self):
+        return str(self.args[0])
+
+
 class Hucre:
     """Tek çizim: mürekkep renkli siluet + üstüne boya adaları. Çapalar hücre pikselindedir."""
 
@@ -227,17 +234,25 @@ class Hucre:
         yol = Path(yol)
         return cls(json.loads(yol.read_text()), yol.stem)
 
+    def capa_al(self, ad):
+        """Çapanın hücre pikselindeki yeri; yoksa hangi hücrede hangisinin eksik olduğunu ve nasıl verileceğini söyler."""
+        if ad not in self.capa:
+            kim = self.ad or '<hücre adı>'
+            raise CapaYok(f"'{kim}' hücresinde '{ad}' çapası yok (olanlar: {', '.join(self.capa)}). Yerini sayfa pikseliyle çapa dosyasına yaz, "
+                          f"iz.py'ye --capa ile ver: {{\"{kim}\": {{\"{ad}\": [x, y]}}}}")
+        return self.capa[ad]
+
     def matris(self, x, y, boy=1., capa='ayak', ayna=False, ez=1., aci=0.):
         """Hücre pikseli → dünya. (x, y): çapanın dünyadaki yeri; boy: bir "boy"un dünyadaki uzunluğu.
         ez > 1 uzatır, < 1 ezer; en 1/√ez olur (hacim korunur: derinlik de aynı oranda değişmiş sayılır). ayna: yatay çevirir. aci: çapa etrafında derece."""
         k = boy / self.birim
         sx = k / math.sqrt(ez)
-        c = self.capa[capa] if isinstance(capa, str) else capa
+        c = self.capa_al(capa) if isinstance(capa, str) else capa
         return tasi(x, y) @ dondur(aci) @ olcekle(-sx if ayna else sx, k * ez) @ tasi(-c[0], -c[1])
 
     def nokta(self, ad, **yer):
         """Bir çapanın dünyadaki yeri."""
-        return uygula(self.matris(**yer), self.capa[ad])
+        return uygula(self.matris(**yer), self.capa_al(ad))
 
     def ciz(self, tuval, K=np.eye(3), alfa=1., **yer):
         tuval.dolgu(self.pts, self.say, self.rgba, K @ self.matris(**yer), alfa)
@@ -246,8 +261,8 @@ class Hucre:
         """Bu hücreyi (ağız, göz, eşya) `ev` hücresinin bir çapasına oturtur; ev nasıl dönüşüyorsa onunla dönüşür.
         ev_yer: ev'in ciz() için aldığı yer sözlüğü. kat: bu hücrenin pikseli başına ev pikseli. cevir: yatay çevirir.
         egim: derece. kendi: bu hücrenin ev çapasına gelecek çapası."""
-        c = ev.capa[ev_capa] if isinstance(ev_capa, str) else ev_capa
-        m = self.capa[kendi]
+        c = ev.capa_al(ev_capa) if isinstance(ev_capa, str) else ev_capa
+        m = self.capa_al(kendi)
         M = ev.matris(**ev_yer) @ tasi(c[0], c[1]) @ dondur(egim) @ olcekle(-kat if cevir else kat, kat) @ tasi(-m[0], -m[1])
         tuval.dolgu(self.pts, self.say, self.rgba, K @ M)
 
@@ -277,7 +292,7 @@ class Yuruyus:
         self.h = list(hucreler)
 
     def _ileri(self, c, boy):
-        return (c.capa['cikis'][0] - c.capa['giris'][0]) * boy / c.birim
+        return (c.capa_al('cikis')[0] - c.capa_al('giris')[0]) * boy / c.birim
 
     def yer(self, n, x0, boy, ayna=False):
         """n. çizim için (hücre, 'giris' çapasının dünya x'i). x0: ilk çizimde giris'in x'i. Çizim capa='giris' ile yere konur."""

@@ -242,6 +242,50 @@ class Kurulum(unittest.TestCase):
             self.assertIn("ajan-kiti:bitir", cikti)
             self.assertNotIn("Bitti", cikti)
 
+    def test_kullanicinin_kirik_baglantisina_dokunulmaz(self):
+        """Kullanıcının kendi kırık bağlantısı (takılı olmayan disk, silinmiş klasör) kurulumda ve kaldırmada kalır."""
+        skills = self.claude / "skills"
+        skills.mkdir(parents=True)
+        hedef = self.ev / "TakiliDegil" / "skills" / "benim-skill"  # kit düzeni değil: skills/<paket>/<ad> yok
+        hedef.mkdir(parents=True)
+        baglanti_kur(hedef, skills / "benim-skill")
+        hedef.rmdir()
+        kirik = ["benim-skill"]
+        if not WINDOWS:  # junction göreli olamaz
+            os.symlink("../yok/skills/cekirdek/goreli-skill", str(skills / "goreli-skill"))
+            kirik.append("goreli-skill")
+        for ek in ((), (KALDIR,)):
+            cikti = self.kur("-Paket" if WINDOWS else "--paket", "cekirdek", *ek, codex=False)
+            for ad in kirik:
+                self.assertTrue(baglanti_mi(skills / ad), (ad, ek, cikti))
+            self.assertRegex(cikti, r"atland[ıi] \(kullan[ıi]c[ıi]ya ait k[ıi]r[ıi]k ba[ğg]lant[ıi]\)", ek)
+
+    def test_ic_ice_baslangic_isaretinde_dosyaya_dokunulmaz(self):
+        """Blok kapanmadan ikinci 'basla' gelirse aradaki kullanıcı satırı silinmez: dosya aynen kalır, çıkış 0 değil."""
+        md = self.claude / "CLAUDE.md"
+        self.claude.mkdir()
+        ozgun = "\n".join([BENIM, BASLA, "eski blok", "# KULLANICI SATIRI", BASLA, "yeni blok", BITIR, ""]).encode("utf-8")
+        for ek in ((), (KALDIR,)):
+            md.write_bytes(ozgun)
+            cikti = self.kur(*ek, kod=1, codex=False)
+            self.assertEqual(md.read_bytes(), ozgun, ek)
+            self.assertRegex(cikti, r"HATA: .*i[çc] i[çc]e", ek)
+            self.assertNotIn("Bitti", cikti)
+
+    @unittest.skipIf(WINDOWS or (hasattr(os, "geteuid") and os.geteuid() == 0), "chmod 000 yalnız POSIX'te ve root olmayan kullanıcıda okumayı engeller")
+    def test_okunamayan_dosyada_dogru_ileti(self):
+        md = self.claude / "CLAUDE.md"
+        self.claude.mkdir()
+        md.write_text(BENIM + "\n", encoding="utf-8")
+        md.chmod(0)
+        self.addCleanup(md.chmod, 0o644)
+        for ek in ((), (KALDIR,)):
+            cikti = self.kur(*ek, kod=1, codex=False)
+            self.assertIn("okunamadı", cikti, ek)
+            self.assertNotIn("ajan-kiti:bitir", cikti, ek)
+        md.chmod(0o644)
+        self.assertEqual(md.read_text(encoding="utf-8"), BENIM + "\n")
+
     @unittest.skipIf(WINDOWS, "kur.ps1 seçenekleri PowerShell'in kendi param() denetiminden geçer")
     def test_degersiz_secenek_anlasilir_hata(self):
         for secenek in ("--paket", "--claude", "--codex-dizin"):

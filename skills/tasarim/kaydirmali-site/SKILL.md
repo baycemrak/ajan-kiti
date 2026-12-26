@@ -45,14 +45,15 @@ Kare dizisi için önce yukarıdaki kendi şablonumuz; `film.md` yalnız hız ra
 [references/ev-stili.md](references/ev-stili.md) bir kütüphanenin 317 işinden ölçülmüş sayılarıdır (zemin, yazı boyu, eğri): varsayılan değil, başlangıç
 değeri. Proje markası ve `design-taste-frontend` kararı kazanır; her sayfa aynı koyu zemin ve tek italik sözcükle çıkarsa o da kalıptır.
 Desenlerde adı geçen SELENE, NAÏADE gibi "library" örnekleri kitte yoktur (lisansı yeniden dağıtıma izin vermiyor).
+`engine.md`'deki Lenis satırı kitaplığı unpkg'den bütünlük denetimi olmadan yükler: yayına giden sayfada `lenis.min.js` ve `lenis.css`'i projeye indirip kendi sunucundan ver ya da iki etikete `integrity="sha384-…" crossorigin="anonymous"` ekle.
 
 ## 4. Sına
 Kaydırma duraklarında, masaüstü ve telefonda fotoğraf + hata raporu: `node betik/scrollshot.mjs <adres | index.html | klasör> <çıktı> --reduced`
-(projede Playwright ister; engelleyici hata varsa çıkış 1). Fotoğraflara tek tek bak; ölçütler [references/durak-denetimi.md](references/durak-denetimi.md).
+(projede Playwright ister; engelleyici hata varsa çıkış 1, geçersiz `--only` ya da `--stops` çıkış 2). Fotoğraflara tek tek bak; ölçütler [references/durak-denetimi.md](references/durak-denetimi.md).
 
 Sayfa dosyadan açılınca çalışmaz; yerel sunucu gerekir (`python3 -m http.server`). Gerçek tarayıcıda:
 - Başta, ortada, sonda ve geri kaydırırken kare değişiyor, yazı doğru anda geliyor (`canvas` üstündeki `data-kare` o anki kareyi verir).
-- Eşleme ve odak işlevleri değiştiyse: `node sablon/test_esleme.mjs` (kit içinde; siteye kopyalanmaz).
+- Eşleme ve odak işlevleri değiştiyse: `node sablon/test_esleme.mjs` (kit içinde; siteye kopyalanmaz). `scrollshot.mjs` argüman denetimi: `node betik/test_scrollshot.mjs`.
 - 390 px genişlikte dar set iniyor, özne kadrajda, yazı öznenin yüzüne binmiyor.
 - Hareketi azalt ayarında (`prefers-reduced-motion`) durağan görsel ve bütün yazılar düz sırada.
 - `liste.json` silinince ve JavaScript kapalıyken de sayfa okunuyor.

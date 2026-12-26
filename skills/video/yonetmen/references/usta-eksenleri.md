@@ -1,11 +1,11 @@
 # Usta eksenleri (Referans)
 
 > Yönetmen fikrini ve defteri yazarken, bir planı savunurken ya da "neden sıradan duruyor" sorusunda oku.
-> Her usta bir **eksendir**: o eksende sorulacak soru, denetlenebilir kural ve sık yapılan yanlış.
-> Ustaların yöntemleri genel sinema bilgisidir (röportajlar, kitaplar, filmlerin kendisi); buradaki sayılar
+> Dört **eksen** var; her birinde sorulacak soru, denetlenebilir kural ve sık yapılan yanlış yazılı. Eksenler yönetmen adıyla değil
+> yaptığı işle anılır. Yöntemler genel sinema bilgisidir (röportajlar, kitaplar, filmlerin kendisi); buradaki sayılar
 > başlangıç değeridir, ölçülmüş kural değil. Gerçek filmden plan, replik, karakter kopyalanmaz.
 
-## Nolan — yapı, gerilim, netlik (baskın ölçü)
+## Yapı ve netlik ekseni: yapı, gerilim, netlik (baskın ölçü)
 
 **Soru:** Seyirci şu an nerede olduğunu, neyin tehlikede olduğunu ve ne kadar zaman kaldığını biliyor mu?
 
@@ -21,7 +21,7 @@
 
 **Yanlış:** her şeyi yüksek tempoda kesmek. Hız ancak durgunluğun yanında hissedilir.
 
-## Kubrick — süreç ve titizlik
+## Titizlik ekseni: süreç ve titizlik
 
 **Soru:** Bu karedeki her öğe neden orada; bunu ölçtük mü, yoksa öyle mi geldi?
 
@@ -29,12 +29,12 @@
 - **Tek değişken.** Bir turda yalnız bir şey değişir; ne düzelttiğini ve neyi bozduğunu bilirsin.
 - **Ölçü göze üstündür.** Hizalama, kare sayısı, ses seviyesi, renk değeri sayıyla denetlenir; "bence oldu" kanıt değildir.
 - **Prova ucuz, render pahalı.** Kâğıtta (kroki, animatik, gri kutu) çözülmeyen sorun render'da çözülmez.
-- **Tekrar ve sabırla en iyi seçim** — ama projenin tur sınırı içinde: Kubrick titizliği sınırsız deneme değil, her denemenin öncekinden bilinçli farkı demektir.
+- **Tekrar ve sabırla en iyi seçim** — ama projenin tur sınırı içinde: titizlik sınırsız deneme değil, her denemenin öncekinden bilinçli farkı demektir.
 - **Görsel mercek olarak seçilirse:** tek nokta perspektif, merkezde kaybolma noktası, geniş açı, sabit ya da eksen boyunca sabit hızda ilerleyen kamera, yüksek ve eşit aydınlatma (korku karanlıktan değil saklanacak yer olmamasından), uzun tutuşlar.
 
 **Yanlış:** titizliği kusursuzluk sanmak ve teslim etmemek. Titizlik, kusurları kullanıcıdan önce bulmaktır.
 
-## Wes Anderson — kadraj, renk, tasarım
+## Kadraj ve tasarım ekseni: kadraj, renk, tasarım
 
 **Soru:** Bu kare duvara asılsa tasarlanmış bir tablo gibi mi duruyor, yoksa kamera rastgele mi konmuş?
 
@@ -48,7 +48,7 @@
 
 **Yanlış:** simetriyi her plana yapıştırmak. Düzen, bozulduğu an anlam kazanır.
 
-## Tarkovski — anlam ve zaman
+## Anlam ve zaman ekseni
 
 **Soru:** Bu film bir şey söylüyor mu, ve bu plan o şeyi zamanın içinde hissettiriyor mu?
 
@@ -61,23 +61,23 @@
 
 **Yanlış:** yavaşlığı derinlik sanmak. Uzun tutuş ancak içinde bir şey olgunlaşıyorsa derindir; kısa formatta (Shorts) bu eksen en çok tek bir nefes alan tutuş ve sessizlik olarak kullanılır.
 
-## Öbür ustalardan tek kural (araç kutusu)
+## Araç kutusu: tek tek alınan kurallar
 
-| Usta | Alınan kural | Ne zaman |
+| Kuralın adı | Alınan kural | Ne zaman |
 |---|---|---|
-| Hitchcock | Bomba masanın altında: seyirci bilir, karakter bilmez → gerilim; ikisi de bilmez → yalnız sürpriz | Bilgi dağıtımı kararı |
-| Spielberg | Derinlikte sahneleme: tek hareketli plan beş kesmenin yerini tutar; hayranlık için yüze yaklaşma | Diyalog ve keşif sahneleri |
-| Kurosawa | Hava hareketi (rüzgâr, yağmur, toz) sahneyi canlı tutar; grup kompozisyonu | Kalabalık, doruk |
-| Fincher | Kamera yalnız özne hareket ettiğinde ve tam o kadar hareket eder | Kamera hareketi kararı |
-| Roger Deakins | Tek güçlü ışık kaynağı, belirgin siluet; sadelik güzelliktir | Işık kararı |
-| Miyazaki | "Ma": eylemler arasında boşluk, karakterin nefes aldığı sessiz an | Duygusal tempo, çizgi film |
-| Chuck Jones | Poz → tutuş → fırlama; mizah zamanlamadadır, en az çizimle en çok oyunculuk | Çizgi film komedisi |
-| Pixar (öykü kuralları) | Karakteri değerlerinin zıddıyla sına; sonu önce bil; tesadüf karakteri beladan kurtarmaz | Senaryo ve yapı |
-| Bresson | Model oyunculuk: az ifade, çok kesin eylem; ses görüntünün yerini alabilir | Minimal sahneler |
+| Masanın altındaki bomba | Bomba masanın altında: seyirci bilir, karakter bilmez → gerilim; ikisi de bilmez → yalnız sürpriz | Bilgi dağıtımı kararı |
+| Derinlikte sahneleme | Derinlikte sahneleme: tek hareketli plan beş kesmenin yerini tutar; hayranlık için yüze yaklaşma | Diyalog ve keşif sahneleri |
+| Hava hareketi | Hava hareketi (rüzgâr, yağmur, toz) sahneyi canlı tutar; grup kompozisyonu | Kalabalık, doruk |
+| Gerekçeli kamera | Kamera yalnız özne hareket ettiğinde ve tam o kadar hareket eder | Kamera hareketi kararı |
+| Tek ışık kaynağı | Tek güçlü ışık kaynağı, belirgin siluet; sadelik güzelliktir | Işık kararı |
+| Nefes boşluğu | "Ma": eylemler arasında boşluk, karakterin nefes aldığı sessiz an | Duygusal tempo, çizgi film |
+| Poz, tutuş, fırlama | Poz → tutuş → fırlama; mizah zamanlamadadır, en az çizimle en çok oyunculuk | Çizgi film komedisi |
+| Öykü kuralları | Karakteri değerlerinin zıddıyla sına; sonu önce bil; tesadüf karakteri beladan kurtarmaz | Senaryo ve yapı |
+| Az ifade, kesin eylem | Model oyunculuk: az ifade, çok kesin eylem; ses görüntünün yerini alabilir | Minimal sahneler |
 
 ## Eksenlerin çatıştığı yerde öncelik
 
-1. Öykünün netliği (Nolan) her zaman kazanır: anlaşılmayan güzel plan kesilir.
-2. Anlam (Tarkovski) tempoyla çatışırsa: uzun format anlamı, kısa format tempoyu seçer; kısa formatta da en az bir nefes payı kalır.
-3. Kadraj güzelliği (Anderson) eylemin okunurluğunu bozuyorsa okunurluk kazanır.
-4. Titizlik (Kubrick) teslimi engelliyorsa tur sınırı kazanır; kalan kusur yazılı olarak kullanıcıya gider.
+1. Öykünün netliği (yapı ve netlik ekseni) her zaman kazanır: anlaşılmayan güzel plan kesilir.
+2. Anlam (anlam ve zaman ekseni) tempoyla çatışırsa: uzun format anlamı, kısa format tempoyu seçer; kısa formatta da en az bir nefes payı kalır.
+3. Kadraj güzelliği (kadraj ve tasarım ekseni) eylemin okunurluğunu bozuyorsa okunurluk kazanır.
+4. Titizlik (titizlik ekseni) teslimi engelliyorsa tur sınırı kazanır; kalan kusur yazılı olarak kullanıcıya gider.

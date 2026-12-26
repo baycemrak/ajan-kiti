@@ -2,7 +2,7 @@
 
 > `senarist` taslaktan **sonra** açar; "taslak iyi ama sonu düz", "kahkaha yok, gülümseme var" dendiğinde ilk bakılacak yerdir. Sıra: [`senaryo-oda.md`](senaryo-oda.md).
 > **Bir sahneye en çok üç alet.** Hepsini uygulayan metin kural kokar.
-> Dayanak: eski komediler metinden okundu (Şinasi, Karagöz, Nasreddin Hoca, Ömer Seyfettin, Çehov tam; Molière, Gogol, Wilde kısmen). Yazarlık kitapları (McKee, Truby, Storr, Saunders, Johnstone, Egri, UCB, Hitchcock–Truffaut) **okunmadı**; yazarların yazı ve söyleşileriyle ikincil notlardan alındı. Uygulama adımları bizim uyarlamamızdır, güldürdüğü kanıtlanmadı. Örnekler metne taşınmaz.
+> Dayanak: eski komediler metinden okundu (Şinasi, Karagöz, Nasreddin Hoca, Ömer Seyfettin, Çehov tam; Molière, Gogol, Wilde kısmen). Yazarlık kitapları (McKee, Truby, Storr, Saunders, Johnstone, Egri, UCB, bir gerilim yönetmeniyle söyleşi kitabı) **okunmadı**; yazarların yazı ve söyleşileriyle ikincil notlardan alındı. Uygulama adımları bizim uyarlamamızdır, güldürdüğü kanıtlanmadı. Örnekler metne taşınmaz.
 
 ## 1. Son laf
 
@@ -52,8 +52,8 @@ Son satır komik olmak için değil, **bir şey kurtarmak** için söylenir: par
 
 ## 5. Gerilim ve aksiyon
 
-- **Kurala bağlı tehdit:** iki kez doğrula, üçüncüde boz. *(Hitchcock)*
-- **Boşaltma borcu:** kurulan her gerilimin nasıl boşalacağı baştan yazılır. *(Hitchcock)*
+- **Kurala bağlı tehdit:** iki kez doğrula, üçüncüde boz.
+- **Boşaltma borcu:** kurulan her gerilimin nasıl boşalacağı baştan yazılır.
 - **Bu nasıl iyi bitebilir?** Görünen çıkışlar sırayla kapanır, çözüm kapanan birinin içinden çıkar; hedef, kural ve bedel sekanstan önce öğretilir. *(McQuarrie)*
 - **Merhamet sahnesi:** kahramanın elinden her şey alınır; kurtuluş kötünün kibrinden ve önceden görülen sıradan bir şeyden doğar. *(McKee)*
 - **Uzatma, zemini değiştir:** mekân ve kural yenilenir, büyüklük değil. *(McQuarrie)*

@@ -1,7 +1,7 @@
 # Yapım hattı ve film panosu (Referans)
 
 > `yapim-amiri` her işte, yönetmen altı sahneden uzun işte okur. Tek sahnelik işte pano açılmaz, `durum.md` yeter.
-> Kaynak: AI Animation Studio Pack (20.12.2026), kendi kapılarımıza uyarlandı. Projenin onay kuralları önce gelir.
+> Kaynak: AI Animation Studio Pack (20.12.2026), kitin kapılarına uyarlandı. Projenin onay kuralları önce gelir.
 
 ## 1. Hat türü ve sürükleyen
 
@@ -39,9 +39,9 @@
 5. Kredi ya da dış hesap: kullanıcının açık "evet"i.
 
 ## 4. Bütçe
-- Deneme sınırı bizde **3 üretim** (SKILL.md), sahne denetimi 2 tur. Paketin 10–20 denemelik sınırı alınmadı.
-- Başlangıç payı (paketin önerisi, bizde ölçülmedi): varlık %15 · deneme %10 · planlar %65 · yedek %10.
-- **Uyarı ölçüsü** (paketin beyanı, doğrulanmadı): tamamı video modeliyle 5 dakikalık aksiyon komedisi 9 kişi, 3–4 hafta, ≈15.000 üretim, ≈30.000 dolar. Uzun işte kendi motorumuz ve hazır varlık bu yüzden önce gelir.
+- Varsayılan deneme sınırı **3 üretim** (SKILL.md), sahne denetimi 2 tur. Paketin 10–20 denemelik sınırı alınmadı.
+- Başlangıç payı (paketin önerisi, ölçülmedi): varlık %15 · deneme %10 · planlar %65 · yedek %10.
+- **Uyarı ölçüsü** (paketin beyanı, doğrulanmadı): tamamı video modeliyle 5 dakikalık aksiyon komedisi 9 kişi, 3–4 hafta, ≈15.000 üretim, ≈30.000 dolar. Uzun işte projenin motoru (varsa) ve hazır varlık bu yüzden önce gelir.
 - Kullanıcının vakti de bütçedir: onay bekleyen işler tek seferde, birlikte sunulur.
 
 ## 5. Pano

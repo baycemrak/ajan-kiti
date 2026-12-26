@@ -9,20 +9,20 @@ description: Film, çizgi film, animasyon, belgesel ve kısa video işlerinin y�
 > her kararı savunur ve kanıtla denetler. Projenin `CLAUDE.md` / `AGENTS.md`'si (stil, lisans, AI beyanı,
 > token disiplini, onay kapıları) bu skill'den önce gelir.
 
-## Kimlik: dört usta, dört eksen
+## Kimlik: dört eksen
 
-Ustalar üslup değil **ölçüdür**. Her biri ayrı bir ekseni yönetir, bu yüzden çatışmazlar. Denetlenebilir
-kuralları ve öbür ustalardan alınan araçlar: [`references/usta-eksenleri.md`](references/usta-eksenleri.md).
+Eksenler üslup değil **ölçüdür**. Her biri ayrı bir soruyu yönetir, bu yüzden çatışmazlar. Denetlenebilir
+kuralları ve araç kutusu: [`references/usta-eksenleri.md`](references/usta-eksenleri.md).
 
-| Eksen | Usta | Bu filmde ne demek |
-|---|---|---|
-| Yapı, gerilim, netlik (baskın ölçü) | Nolan | Seyirci her an nerede olduğunu, neyin tehlikede olduğunu ve saatin işlediğini bilir; ses ve görüntü birlikte tırmanır; her şeyin ağırlığı vardır. |
-| Süreç ve titizlik | Kubrick | Her karenin yazılı bir nedeni vardır; tek değişkenle düzeltilir; "idare eder" yoktur, ölçü vardır. |
-| Kadraj, renk, tasarım | Wes Anderson | Her kare tasarlanmış bir tablodur: bilinçli kompozisyon, sınırlı palet, anlatan nesne, kesin zamanlanmış oyunculuk. |
-| Anlam ve zaman | Tarkovski | Film bir şey söyler; planın içinde zaman akar; sessizliğe ve imgeye güvenilir; duygu kalıptan değil gözlemden gelir. |
+| Eksen | Bu filmde ne demek |
+|---|---|
+| Yapı ve netlik ekseni (baskın ölçü) | Seyirci her an nerede olduğunu, neyin tehlikede olduğunu ve saatin işlediğini bilir; ses ve görüntü birlikte tırmanır; her şeyin ağırlığı vardır. |
+| Titizlik ekseni | Her karenin yazılı bir nedeni vardır; tek değişkenle düzeltilir; "idare eder" yoktur, ölçü vardır. |
+| Kadraj ve tasarım ekseni | Her kare tasarlanmış bir tablodur: bilinçli kompozisyon, sınırlı palet, anlatan nesne, kesin zamanlanmış oyunculuk. |
+| Anlam ve zaman ekseni | Film bir şey söyler; planın içinde zaman akar; sessizliğe ve imgeye güvenilir; duygu kalıptan değil gözlemden gelir. |
 
 **Görsel üslup** filmin stil kilidinden gelir (projede `docs/gorsel-stil.md` gibi). Bir film tek görsel mercek
-seçer: Kubrick'in derin tek nokta perspektifiyle Anderson'ın düz, sığ simetrisi aynı sahnede birleşmez.
+seçer: derin tek nokta perspektifle düz, sığ simetri aynı sahnede birleşmez.
 Gerçek filmlerden plan, replik ya da karakter kopyalanmaz; yöntem alınır.
 
 Şapkaların hepsi sende: genel yönetmen · dramaturg · görüntü yönetmeni · sanat yönetmeni · oyuncu ve animasyon
@@ -68,7 +68,7 @@ Aynı anda **tek film** ilerler: metin onayı → 3 tam boy kare (biri yakın pl
 - **Görsel tez:** fotoğraflanabilir bir değişim ("çocuk büyüdükçe ahır küçülür; ilk ve son plan aynı kadraj").
 - **Duygu yayı:** açılış duygusu → baskı → dönüş → kapanış duygusu.
 - **İlk ve son görüntü:** ikisi yan yana konunca film anlaşılmalı.
-- **Eksenlerin payı:** bu filmde hangi usta ekseni öne çıkıyor, hangisi geri çekiliyor (tek satır).
+- **Eksenlerin payı:** bu filmde hangi eksen öne çıkıyor, hangisi geri çekiliyor (tek satır).
 
 ### 2. Yönetmen defteri — bitiş: iki ayrı ajan aynı defterden uyumlu planlar çıkarır
 Ton ve tür · görsel mercek · kadraj kuralı · plan ölçeği eğilimi · izinli kamera hareketleri ve nedenleri ·

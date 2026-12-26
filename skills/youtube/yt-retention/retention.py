@@ -32,7 +32,9 @@ from deadair import InputError, load as load_cues, one_file, take  # noqa: E402
 
 def number(c, comma_is_decimal):
     c = c.strip().replace("%", "").replace("\u00a0", "")
-    if comma_is_decimal or re.fullmatch(r"-?\d+,\d{1,2}", c):   # 45,3 is 45.3; 1,234 stays a thousand
+    # 45,3 is 45.3; 1,234 stays a thousand. A point is a thousands mark only in a cell that also has a
+    # comma after it (1.234,5): in a ; or tab file 99.25 keeps its decimal point.
+    if "," in c and (comma_is_decimal or re.fullmatch(r"-?\d+,\d{1,2}", c) or c.rfind(",") > c.rfind(".") >= 0):
         c = c.replace(".", "").replace(",", ".")
     try: return float(c.replace(",", ""))
     except ValueError: return None

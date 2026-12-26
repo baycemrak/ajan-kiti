@@ -62,19 +62,13 @@ arşive kalkar. Karşılaştırma (iki salt-okur ajan) eksikleri çıkardı; lis
 4. Dağıtım: `.claude-plugin/marketplace.json`; Codex'in `~/.codex/skills`'i hâlâ okuduğu yeni oturumda doğrulanacak (güncel belge yalnız `~/.agents/skills` diyor; ikisine birden kurmak çift gösterir).
 5. Araç kurulumu kullanıcı onayıyla: Blender PATH bağlantısı, whisper.cpp, ImageMagick, sox, Rhubarb, Manim, Inkscape.
 
-## 5. Proje belgelerine not
-
-- YPP sayfası (25.12.2026'da açıldı) özetinde 01.02.2027 sonrası için "8.000 saat / 20 M Shorts" rakamları görünmedi; projenin ilgili araştırma notu sayfayla yeniden karşılaştırılmalı. Özetleyici kaçırmış olabilir: **doğrulanmadı**.
-- YouTube Data API: `videos.insert` ve `search.list` günde 100'er çağrılık ayrı kovada; doğrulanmamış projeden yüklenen video artık özel moda kilitlenmiyor ([kota](https://developers.google.com/youtube/v3/determine_quota_cost), [denetim](https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits)).
-- Test ve karşılaştır: en çok 3 seçenek, kazananı izlenme süresi payı belirler, Shorts uygun değil.
-
-## 6. Günün sonu (26.12.2026)
+## 5. Günün sonu (26.12.2026)
 
 - `film-atolyesi`: `pano --an`, kadraj ve hız denetimi, `isik`, `--surdur`, `sesle`, `--gpu`; sonra `hareket` (hareket satırı denetimi, bölüm sınırında taşıma ölçeri) ve `--ornek oto` (kesmeye saygılı uyarlamalı bulanıklık). Kanıt: `node betik/test_render.mjs` 12 adım "hepsi geçti".
 - `onetake` ve `director` yerel arşive kalktı (kit dışı); kitte yabancı kopya kalmadı, `kur.sh --kontrol` 70 skill.
 - Açık: `hareket` ve `isik` eşikleri gerçek filmde ayarlanmadı; `--ornek oto` 4K'da denenmedi; sabit `--ornek N` ızgara dışı kesmede iki sahneyi hâlâ karıştırır (`kesmeOku` oraya bağlanabilir).
 
-## 7. Yol haritası turu (26.12.2026, ikinci yarı)
+## 6. Yol haritası turu (26.12.2026, ikinci yarı)
 
 - **Yeni skill'ler (kendi yazımımız):** `otomasyon` (zamanlayıcı, başsız ajan, denetleyici, iskelet; 19 test), `e2e-test`, `migration-guvenligi`, `pr-disiplini` (5 + 7 + 6 test). Dış davranışlar resmî belgeden; doğrulanamayanlar dosyalarda işaretli. Hiçbiri gerçek bir görevde denenmedi.
 - **Tetik denetimi:** `araclar/tetik.py` + `testler/tetik.tsv` (204 sorgu). Sözcük puanıdır, modelin seçimini kanıtlamaz. 21 açıklama düzeltildi: ilk sırada %80,7 → %92,7, ilk üçte %90,6 → %97,4; "hiçbiri" sorgularında sessiz kalma 9/12 → 8/12. Sınır: eklenen tetik sözlerinin bir kısmı sorgu setindeki cümlelere yakın; kazancın bir bölümü ölçünün kendisine uydurmadır. Gerçek ölçüm `tetik.py --model` ile (API anahtarı ister, çalıştırılmadı).
@@ -82,7 +76,7 @@ arşive kalkar. Karşılaştırma (iki salt-okur ajan) eksikleri çıkardı; lis
 - **Senarist:** `yonetmen/references/aday.py` (aday çeşitliliği, kör ikili turnuva), `anlatim-atolyesi/betik/yapay_iz.py` (Türkçe yapay iz sayacı).
 - **Açık:** LICENSE kararı; eklenti kurulumunda çıplak ajan adları (`inceleyici`) `ajan-kiti:` önekiyle gelir, gövdelerdeki çağrılar sınanmadı; `tdd` gövdesi İngilizce; README skill listesi video/tasarım paketlerinde eksik.
 
-## 8. Kapanış turu (26.12.2026, üçüncü yarı)
+## 7. Kapanış turu (26.12.2026, üçüncü yarı)
 
 - **Yeni skill'ler (kendi yazımımız):** `mobil` (29 test), `dagitim` (25), `gozlemlenebilirlik` (37), `veri-analizi` (49), `dudak-senkronu` (Türkçe, kurulumsuz; iki gerçek konuşma kaydında 12 ve 24 fps'te kendi denetiminden 0 bulgu). Kit 79 skill.
 - **yonetmen:** 14 çizim stil kartı + `stil_karti.py` (dogrula / olc / karsilastir; 16 test; gerçek karede bir kez denendi).

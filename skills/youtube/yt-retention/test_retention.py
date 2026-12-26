@@ -56,6 +56,17 @@ class Retention(unittest.TestCase):
         d = self.json_out(p)
         self.assertEqual((d["points"], d["start"], d["cliffs"][0]["lost"]), (21, 99.5, 12.0))
 
+    def test_tab_file_keeps_the_decimal_point(self):
+        p = self.csv("Video position (%)\tAbsolute audience retention (%)", egri(range(0, 101, 5), 50), "\t", ".")
+        d = self.json_out(p)
+        self.assertEqual((d["points"], d["start"], d["cliffs"][0]["lost"]), (21, 99.5, 12.0))
+
+    def test_point_is_a_thousands_mark_only_next_to_a_comma(self):
+        sys.path.insert(0, HERE)
+        from retention import number
+        self.assertEqual([number("99.25", True), number("45,3", True), number("1.234,5", True), number("1.234,5", False),
+                          number("1,234", False), number("45,3", False)], [99.25, 45.3, 1234.5, 1234.5, 1234.0, 45.3])
+
     def test_quoted_decimal_comma_in_a_comma_csv(self):
         p = self.write("q.csv", "Video position (%),Absolute audience retention (%)\n"
                        + "".join(f'{x},"{str(y).replace(".", ",")}"\n' for x, y in egri(range(0, 101, 5), 50)))

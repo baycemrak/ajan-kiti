@@ -16,7 +16,7 @@ Aynı konuyu herkes anlatır; fark, nereden bakıldığıdır. Akla gelen ilk ik
 | Bakan kişiyi değiştir | Kaybeden, müşteri ya da nesne anlatsa ne görürdü? |
 | Kazancı bedele çevir | Herkesin zafer dediği şey aslında neye mal oldu? |
 
-Seçilen açı kaynakla desteklenmiyorsa seçilmez: açı yorumdur, olgu değildir. Açı tek cümleyle `brief.md`'ye yazılır.
+Seçilen açı kaynakla desteklenmiyorsa seçilmez: açı yorumdur, olgu değildir. Açı tek cümleyle projenin brif dosyasına yazılır.
 
 ## 2. İlk ve son cümle önce, orta sonra
 - Önce taslak ilk cümleyi ve **son cümleyi** yaz; orta, o sonu hak edecek "ama / bu yüzden" halkalarıyla dolar.

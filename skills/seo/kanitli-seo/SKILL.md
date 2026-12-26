@@ -44,6 +44,8 @@ puan garantisi ve üçüncü parti script kurulumu yok.
 Ayrıntılı kontrol listeleri gerektiğinde: `references/denetim/` (başlık etiketleri, yerel SEO,
 uluslararası SEO…) ve `references/yapay-zeka-aramasi/` (AI arama platformları, alıntı desenleri).
 Bunlar upstream notlarıdır; içlerindeki oran ve sıralama iddiaları doğrulanmamış hipotez sayılır.
+Notlarda anılan `public-relations`, `video`, `competitors`, `link-building`, `analytics` skill'leri ve
+`marketing-loops` kitte yoktur; bu göndermeler yok sayılır.
 
 Kaynak: AgriciDaniel/claude-seo yaklaşımı, coreyhaines31/marketingskills `seo-audit` ve `ai-seo`
 notları; güncel resmi Google belgeleri. Commit ve lisans: `ajan-kiti/KAYNAKLAR.md`.

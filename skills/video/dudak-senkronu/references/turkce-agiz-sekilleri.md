@@ -89,7 +89,7 @@ edilebiliyorsa set tamamdır. `E`–`S` ve `O`–`U` çiftleri ayrılmıyorsa se
 | En kısa tutma | 24 fps'te 2 kare, 12 fps'te 1 kare (83 ms); MBP ve FV sıkışınca 1 kare | İkili çekim alışkanlığı; kaynak açılmadı — **doğrulanmadı** |
 | Kare ızgarası | `--fps` verilince her sınır tam karede; karesiz kalan dudak sesi ve ünlü 1 kare alır, sonraki sınır en çok 1 kare itilir | Olağan hızda (13 ses/sn) 12 ve 24 fps'te `denetle` 0 bulgu; sığmayan konuşmada `cevir` `UYARI HIZLI` yazar |
 | Öne alma | 40 ms (`--one-al`) | `cizgi-film-mekanigi.md` §3'teki 40–60 ms ile uyumlu; ölçüm yok — **doğrulanmadı** |
-| Kapanmayan boşluk | < 0,20 sn | Aynı belgedeki 220 ms eşiğine yakın seçildi |
+| Kapanmayan boşluk | < 0,20 sn | Sezgisel; ölçüm yok — **doğrulanmadı** |
 | Sessizlik eşiği | 95. yüzdelik RMS'in 28 dB altı, 10 ms pencere | Sentetik ve tek bir sentetik konuşma kaydında denendi; gürültülü kayıtta `--esik-db` ayarlanır |
 | Ses ağırlıkları | ünlü 1,0 · sürtünmeli 0,9 · patlamalı/genizsi 0,7 · l, y, h, ğ 0,6 · r 0,4 | Sezgisel; ölçülmüş Türkçe ses süresi değil — **doğrulanmadı** |
 

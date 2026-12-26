@@ -95,6 +95,20 @@ class Iz(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)
             self.assertIn('bb', r.stderr)
 
+    def test_komut_klasor_disina_cikan_adi_reddeder(self):
+        import subprocess, sys
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            Image.fromarray(sayfa().astype(np.uint8)).save(d / 's.png')
+            for ad in ('../kacak', 'alt/b', 'alt\\b', '..', ''):
+                r = subprocess.run([sys.executable, str(Path(iz.__file__)), str(d / 's.png'), str(d / 'h' / 'ic'), '--ad=a,' + ad],
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 2, (ad, r.stderr))
+                self.assertIn('--ad', r.stderr)
+                self.assertNotIn('Traceback', r.stderr)
+            self.assertEqual([y.name for y in d.rglob('*.json')], [])        # hiçbir hücre yazılmadı, klasörün dışına da
+
     def test_komut_bos_sayfada_durur(self):
         import subprocess, sys
         from PIL import Image
@@ -158,6 +172,23 @@ class Motor(unittest.TestCase):
         x, y = ev.nokta('agiz', **yer)
         self.assertEqual(tuple(t.rgb()[int(y), int(x)]), (0, 255, 0))
         self.assertEqual(tuple(t.rgb()[int(y) + 14, int(x)]), (255, 0, 0))
+
+    def test_eksik_capa_hucreyi_ve_capayi_soyler(self):
+        agiz = {'boy': [10, 10], 'ayak': [5, 9], 'murekkep': '#00FF00', 'siluet': [[0, 0], [10, 0], [10, 10], [0, 10]], 'parcalar': []}
+        t, yer = cf.Tuval(40, 40), dict(x=20, y=38, boy=30)
+        for ev, ek, hucre, capa in ((self.hucre(), cf.Hucre(agiz | {'capa': {'merkez': [5, 5]}}, 'agiz-A'), 'konus', 'agiz'),      # evde ağız çapası yok
+                                    (self.hucre(capa={'agiz': [50, 60]}), cf.Hucre(agiz, 'agiz-A'), 'agiz-A', 'merkez')):       # ağız hücresinde merkez yok
+            ev.ad = 'konus'
+            with self.assertRaises(KeyError) as h:
+                ek.uste(t, ev, 'agiz', yer)
+            for parca in (f"'{hucre}'", f"'{capa}'", 'ayak', '--capa', f'{{"{hucre}": {{"{capa}": [x, y]}}}}'):
+                self.assertIn(parca, str(h.exception))
+        with self.assertRaises(KeyError) as h:
+            self.hucre().nokta('el', **yer)
+        self.assertIn("'el' çapası yok", str(h.exception))
+        with self.assertRaises(KeyError) as h:
+            cf.Yuruyus([cf.Hucre(agiz | {'capa': {'giris': [1, 9]}}, 'y1')]).adim(100)
+        self.assertIn("'y1' hücresinde 'cikis' çapası yok", str(h.exception))
 
     def test_kamera_paralaks(self):
         k = cf.Kamera(1000, 500)

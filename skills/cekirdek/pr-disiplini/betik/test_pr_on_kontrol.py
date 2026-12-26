@@ -133,12 +133,13 @@ class Depo(unittest.TestCase):
 
     def test_bosluklu_tirnakli_ve_turkce_dosya_adinda_sir_gorulur(self):
         # git boşluklu adın sonuna sekme koyar (`+++ b/my config.py\t`), tırnak içeren adı C dizgisi gibi yazar
-        for ad in ("src/my config.py", 'src/tir"nak.py', "src/çığlık.py"):
+        # ve ikisi birden varsa tırnaklı adın sonuna da sekme koyar (`+++ "b/my \\"x\\".py"\t`)
+        for ad in ("src/my config.py", 'src/tir"nak.py', "src/çığlık.py", 'src/my "x".py'):
             self.yaz(ad, f"ANAHTAR = '{AWS}'\n")
         self.git("add", "-A")
         r = self.kos()
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        for ad in ("src/my config.py:1", 'src/tir"nak.py:1', "src/çığlık.py:1"):
+        for ad in ("src/my config.py:1", 'src/tir"nak.py:1', "src/çığlık.py:1", 'src/my "x".py:1'):
             self.assertIn(f"HATA [sir] {ad} ", r.stdout)
 
     def test_sk_on_eki_sozcuk_ortasinda_sir_degildir(self):

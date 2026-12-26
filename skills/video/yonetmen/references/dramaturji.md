@@ -1,7 +1,7 @@
 # Dramaturji: öykü, sahne, vuruş (Referans)
 
 > Yönetmen fikri, vuruş haritası ya da uyarlama yazarken oku. Sinema/TV bölümlerinde senaryo ve dramaturji
-> derslerinin çekirdeği (McKee, Aristoteles, Truby, Pixar öykü kuralları, Hitchcock–Truffaut söyleşisi gibi
+> derslerinin çekirdeği (McKee, Aristoteles, Truby, bir animasyon stüdyosunun öykü kuralları, bir gerilim yönetmeniyle yapılmış kitap boyu söyleşi gibi
 > yaygın ders kaynaklarından damıtıldı; sayfa düzeyinde doğrulanmadı).
 
 ## Bütün film

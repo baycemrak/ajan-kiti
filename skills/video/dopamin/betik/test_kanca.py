@@ -43,7 +43,9 @@ class Test(unittest.TestCase):
             with self.subTest(soz):
                 self.assertEqual(kodlar(f'GORUNTU: kapı\nSOZ: {soz}\n'), ['TARIH'])
         # yer adı kişi adından ayrılamaz ("Ahmet'te" de "Almanya'da" da büyük harf + ek): yerle açılışı betik denetlemez
+        # sıra sayısı tarih değildir: noktadan sonra küçük harfli sözcük gelir ("1500. müşteri")
         for soz in ('3 hata bu köprüyü yıktı.', "Subay kapıyı 1943'te çaldı.", '2000 lira bir gecede eridi.', 'Ali kapıyı çaldı.',
+                    '1500. müşteri kapıdan girdiğinde alarm çaldı.', '2024. denemede ışık yandı.',
                     "Ahmet'te beş lira bile yoktu.", "Almanya'da bir subay kapıyı çaldı."):
             with self.subTest(soz):
                 self.assertEqual(kodlar(f'GORUNTU: kapı\nSOZ: {soz}\n'), [])

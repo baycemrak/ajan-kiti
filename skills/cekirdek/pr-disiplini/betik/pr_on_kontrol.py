@@ -64,7 +64,7 @@ def eklenen_satirlar(secim):
             yol = s[6:].rstrip("\t")  # git boşluklu adın sonuna sekme koyar
         elif not govdede and s.startswith('+++ "b/'):  # tırnak, ters bölü, denetim karakteri içeren ad: C dizgisi
             yol = re.sub(r"\\([0-7]{3}|.)", lambda m: chr(int(m.group(1), 8)) if m.group(1).isdigit()
-                         else {"t": "\t", "n": "\n", "r": "\r"}.get(m.group(1), m.group(1)), s[7:-1])
+                         else {"t": "\t", "n": "\n", "r": "\r"}.get(m.group(1), m.group(1)), s.rstrip("\t")[7:-1])  # boşluk da varsa sonda sekme
         elif s.startswith("@@"):
             govdede = True
             no = int(re.match(r"@@ -\S+ \+(\d+)", s).group(1))

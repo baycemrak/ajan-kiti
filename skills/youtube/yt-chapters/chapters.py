@@ -32,13 +32,19 @@ STOP = set("the a an of for to in on and or is are was were be been with this th
            "şurada bugün aslında mesela tamam peki arkadaşlar şeyler ediyor etti yapıyor diyor dedi".split())
 TURKISH = re.compile("[ğışĞİŞ]")
 
+def is_turkish(text):
+    """Turkish when its own letters (ğ ı ş İ) are at least 4% of all letters - about 8% in Turkish prose.
+    One "Beşiktaş" in an English transcript stays under that; an English line under ~50 letters with such a name does not."""
+    n = sum(c.isalpha() for c in text)
+    return bool(n) and len(TURKISH.findall(text)) / n >= 0.04
+
 def lower(text, tr):
     # Turkish lowers I to ı and İ to i; plain .lower() would turn IŞIK into "işik". English keeps its I.
     return (text.replace("İ", "i").replace("I", "ı") if tr else text).lower()
 
 def keywords(text, tr=None):
     """Words of four letters and up that are not stop words, in order, repeats kept."""
-    if tr is None: tr = bool(TURKISH.search(text))
+    if tr is None: tr = is_turkish(text)
     return [w for w in re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)*", lower(text, tr)) if len(w) >= 4 and w not in STOP]
 
 def capital(w, tr):
@@ -57,7 +63,7 @@ def main():
         if len(cues) < 6: raise InputError(f"too few cues to chapter ({len(cues)}, need at least 6)")
     except (InputError, OSError) as e:
         print(f"HATA: {e}", file=sys.stderr); sys.exit(2)
-    tr = bool(TURKISH.search(" ".join(c[2] for c in cues)))
+    tr = is_turkish(" ".join(c[2] for c in cues))
     dur = cues[-1][1]
     cand = []
     for i in range(1, len(cues)):

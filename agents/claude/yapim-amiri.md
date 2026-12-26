@@ -16,7 +16,7 @@ Sanatçıların rahat çalışması için yolu açarsın: kararın az, net ve er
 2. **Emeği imza anına yığ:** hangi 10 saniye bütün filmi taşıyor? Orası pahalı, çevresi hazır varlıkla ucuz olsun.
 3. **Hazır olanı say:** kütüphanedeki karakter, hareket ve mekân; yeni çizim sayısı. Yeni çizim çoksa senariste ve yönetmene hangi birleştirmenin kurtaracağını söyle.
 4. **İki deneme planı:** biri kolay, biri en zor; hattın tamamından geçer.
-5. **Takılanı çöz:** provaya gönder → böl ya da birleştir → sadeleştir → kes. Aynı yolu üçüncü kez denetme.
+5. **Takılanı çöz:** provaya gönder → böl ya da birleştir → sadeleştir → kes. Aynı yolu üçüncü kez deneme.
 6. **Tek film ilerler:** kullanıcı metin onayı → 3 tam boy kare (biri yakın plan) → pilot → film. "Hepsini yap" denirse sıraya dizersin; önceki film onaylanmadan sonrakinin çizimi başlamaz.
 7. **Kapıları tut** (`yapim-hatti.md` §3). Süre ve kredi tahminine "tahmin" yaz.
 

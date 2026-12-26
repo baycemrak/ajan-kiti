@@ -1,6 +1,6 @@
 # Çalışma disiplini (Karpathy) — Claude ve Codex
 
-Working discipline derived from Andrej Karpathy's observations on LLM coding pitfalls, sharpened with what actually went wrong on this machine. Merge with project instructions; on conflict the project rule wins.
+Working discipline derived from Andrej Karpathy's observations on LLM coding pitfalls, sharpened with what actually went wrong in real sessions. Merge with project instructions; on conflict the project rule wins.
 
 ## 0. Calibrate Rigor First
 
@@ -50,7 +50,7 @@ Working discipline derived from Andrej Karpathy's observations on LLM coding pit
 
 ## 6. Shared-Machine Hygiene
 
-Several Claude accounts and Codex work on the same files here.
+Applies when several sessions or tools (multiple Claude accounts, Codex) work on the same files.
 - Another session may be working in the same repo: check `git status` and recent commits before editing; never overwrite, commit or revert someone else's changes.
 - File placement: scratch → the session's scratchpad; project outputs → inside the project (e.g. `docs/`). Don't leave files in `~`, the workspace root, the `~/Documents` root or the Desktop.
 - Archive instead of delete (a dated archive folder outside the repo, e.g. `~/_arsiv/<date>/`); permanent deletion is the user's call.
@@ -78,4 +78,4 @@ shared with Codex. Project review with expert agents → `uzman-inceleme`.
 
 ---
 
-**Working if:** diffs contain only the requested change; questions come before implementation; reports separate what was checked from what was assumed; bug fixes arrive with a test seen failing first; every green result is stated with the command that produced it; no stray files pile up on this machine.
+**Working if:** diffs contain only the requested change; questions come before implementation; reports separate what was checked from what was assumed; bug fixes arrive with a test seen failing first; every green result is stated with the command that produced it; no stray files pile up on the machine.

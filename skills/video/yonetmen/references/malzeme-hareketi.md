@@ -1,6 +1,6 @@
 # Malzemeye göre hareket + kesme kukla (Referans)
 
-> Stil kilidinde (adım 1) **hareket kartı** seçerken ve kesme kukla (cut-out) yöntemiyle sahne kurarken oku.
+> Stil kilidinde (aşama 2) **hareket kartı** seçerken ve kesme kukla (cut-out) yöntemiyle sahne kurarken oku.
 > Fikir kaynağı: bir AI animasyon gönderisi (Instagram, 13.11.2026; 8 stil, ücretli video modeli). Model alınmadı, yalnız ilke alındı.
 
 ## İlke: stil yalnız doku değil, hareket dilidir
@@ -51,4 +51,4 @@ yakın plan yüz ve el için poz çizimine geçilir; kesme kukla geniş planda k
 ## Kodla "elle çizim"
 Kod karakteri fırça/vektörle çizebilir (p5.brush → `el-cizimi-animasyon`; Path2D vektör). Şart: pozlar formülle değil,
 **anahtar poz tablosu** olarak verilir (eklem açıları + ifade, poz başına), aralar sınırlı; aynı tutuş/fırlama kartı uygulanır.
-Kodla çizilen stil karesi de adım 1'deki stil kilidinden geçer.
+Kodla çizilen stil karesi de aşama 2'deki stil kilidinden geçer.

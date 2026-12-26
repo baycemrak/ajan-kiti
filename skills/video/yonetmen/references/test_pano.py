@@ -64,8 +64,8 @@ class Pano(unittest.TestCase):
         self.assertIn('Hat planı', f.read_text(encoding='utf-8'))
 
     def test_fcntl_olmayan_sistemde_calisir(self):
-        # Windows'ta fcntl yoktur; burada msvcrt de olmadığından kilitsiz yol ve uyarısı sınanır
-        kod = 'import sys, runpy; sys.modules["fcntl"] = None; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name="__main__")'
+        # iki kilit modülü de gizlenir: kilitsiz yol ve uyarısı her sistemde (Windows'ta msvcrt varken de) sınanır
+        kod = 'import sys, runpy; sys.modules["fcntl"] = sys.modules["msvcrt"] = None; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name="__main__")'
         c = subprocess.run([sys.executable, '-c', kod, str(PANO), 'mesaj', str(self.k), 'kurgucu', 'yonetmen', 'P01', 'kilitsiz'], capture_output=True, text=True)
         self.assertEqual(c.returncode, 0, c.stderr); self.assertIn('kilidi yok', c.stderr)
         self.assertIn('kilitsiz', cal('oku', self.k).stdout)

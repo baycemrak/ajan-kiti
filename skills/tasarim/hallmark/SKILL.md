@@ -12,7 +12,7 @@ metadata:
 > - **Ne zaman / ne zaman değil:** kullanıcı Hallmark'ı adıyla istediğinde (`/hallmark …`, `redesign`, `audit`) ya da bitmiş bir sayfada slop testi için. Adı geçmeyen herkese açık sayfa işinde önce `design-taste-frontend`; iç uygulama ekranlarında projenin arayüz kuralları ve marka belgesi kazanır.
 > - **İlk adım:** ön inceleme (Flow 0): soru sormadan önce projeyi oku (`design.md` / `DESIGN.md`, `.hallmark/brand-spec.md`), sonra tek mesajla dört şeyi sor. Yalnız slop testi: `node <skill-dir>/scripts/sloplint.mjs <dosya>`.
 > - **Gerekenler:** Node. `--render` katmanı Node 18+, `puppeteer-core` ve Chrome ya da Chromium ister (`references/flow.md`); `npm i -g puppeteer-core` yalnız kullanıcı onayıyla.
-> - **Kit kuralı:** kaynak okundu (Nutlope/hallmark 04977e1): ağ yalnız `imagegen.mjs` (Together AI, ücretli, `TOGETHER_API_KEY` ister) ve `theme.mjs photos --save` (Wikimedia Commons); hook kendiliğinden kurulmaz. `TOGETHER_API_KEY` tanımlanmaz; `imagegen.mjs` ve `install-hook.mjs` (ayar dosyasına PostToolUse hook yazar) çalıştırılmaz. Projenin kendi kuralları her zaman önce gelir.
+> - **Kit kuralı:** kaynak okundu (Nutlope/hallmark 04977e1): ağ yalnız `imagegen.mjs` (Together AI, ücretli, `TOGETHER_API_KEY` ister) ve `theme.mjs photos --save` (Wikimedia Commons); hook kendiliğinden kurulmaz. `TOGETHER_API_KEY` tanımlanmaz; `imagegen.mjs`, `install-hook.mjs` (ayar dosyasına PostToolUse hook yazar) ve `install.mjs` (kitin kurduğu bağı gerçek kopyayla değiştirir, `--remove` siler) çalıştırılmaz. Projenin kendi kuralları her zaman önce gelir.
 > - **Köken:** Nutlope/hallmark `skills/hallmark` (04977e1), MIT; gövde aynen. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
 
 # Hallmark

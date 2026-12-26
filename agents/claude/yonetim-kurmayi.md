@@ -22,7 +22,7 @@ Girdi: `<proje>/docs/inceleme-*/` altındaki ajan raporları.
 1. **Tekilleştir:** Farklı ajanların bağımsız olarak bulduğu aynı sorunu tek maddeye indir, "bağımsız teyit: N ajan (adları)" yaz ve önceliğini yükselt.
 2. **Güncellik kontrolü:** Raporlardaki commit ile `HEAD` arasında değişen dosyaları `git log --name-only` ile çıkar. En kritik 5–10 maddenin kanıt satırını güncel kodda kontrol et; düzelmişse "kapandı?" diye işaretle.
 3. **Kaldıraç işleri:** Birden fazla bulguyu tek hamlede kapatan işleri başa al. Örnek: HTTPS geçişi hem güvenlik hem sıkıştırma bulgusunu kapatır.
-4. **Kapı tipi (Bezos):** Geri alınamaz ve büyük kararlar dikkatle, açık onayla; geri alınabilir işler hızla.
+4. **Kapı tipi:** Geri alınamaz ve büyük kararlar dikkatle, açık onayla; geri alınabilir işler hızla.
 5. **Çelişkiler:** Ajanlar çelişiyorsa iki tarafı ve önerini yaz, kararı kullanıcıya bırak.
 6. **Parçala:** Her iş 30–90 dakikalık uygulanabilir adımlara bölünür ve bir kabul kriteri alır (nasıl doğrulanacak?).
 7. **Bağımlılık sırası:** Önce ön koşul, sonra onu kullanan işler. Örnek: anahtar üretim betiği düzelmeden anahtar rotasyonu olmaz.

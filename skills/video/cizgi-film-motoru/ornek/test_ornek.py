@@ -1,5 +1,8 @@
 """Örnek sahnenin sınaması: python3 test_ornek.py (numpy, Pillow, scipy, Cairo ve C++ derleyicisi gerekir; ffmpeg gerekmez)."""
 import math
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -64,6 +67,30 @@ class Ornek(unittest.TestCase):
         K = {i: self.film.kare(i).rgb().astype(int) for i in range(sahne.T_SOZ, sahne.T_SOZ + 40, 2)}
         d = [np.abs(K[i] - K[i + 2]).mean() for i in list(K)[:-1]]
         self.assertGreater(sum(v > 0 for v in d), 6)
+
+
+class Kopya(unittest.TestCase):
+    """SKILL.md "kopyala ve değiştir" der: sahne.py başka klasöre kopyalanınca da çalışmalı."""
+
+    def kos(self, **ortam):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        shutil.copy(Path(sahne.__file__), d.name)
+        env = {k: v for k, v in os.environ.items() if k != 'CIZGIFILM_BETIK'} | ortam
+        return Path(d.name), subprocess.run([sys.executable, 'sahne.py', 'cikti', 'pano'], cwd=d.name, env=env, capture_output=True, text=True)
+
+    def test_kopya_degiskenle_calisir(self):
+        d, r = self.kos(CIZGIFILM_BETIK=str(Path(sahne.__file__).resolve().parents[1] / 'betik'))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((d / 'cikti' / 'pano.jpg').exists())
+
+    def test_kopya_motoru_bulamazsa_yolunu_ister(self):
+        for ortam in ({}, {'CIZGIFILM_BETIK': '/boyle/bir/klasor/yok'}):
+            d, r = self.kos(**ortam)
+            self.assertEqual(r.returncode, 2, r.stderr)
+            self.assertIn('CIZGIFILM_BETIK=', r.stderr)
+            self.assertNotIn('Traceback', r.stderr)
+            self.assertFalse((d / 'cikti').exists())
 
 
 if __name__ == '__main__':

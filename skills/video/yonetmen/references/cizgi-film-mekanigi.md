@@ -2,9 +2,13 @@
 
 Bu rehber Preston Blair (*Cartoon Animation*), *The Illusion of Life* (12 İlke), Spine 2D / Live2D katmanlı mesh deformasyonu ve Türkçe fonem–viseme kurallarını kodla çizgi film üretimi için tek sözleşmede birleştirir.
 
+> **Hangi kural önce gelir:** bu belgedeki mesh yolları (§1'de uzuvları ağla bükme, §3'te çeneyi ağla esnetme) yalnız proje bu yöntemi
+> açıkça seçtiyse geçerlidir. Seçmediyse [`denetim.md`](denetim.md) ("kod uzuv, boyun, çene çizmez ya da bükmez") ve
+> [`malzeme-hareketi.md`](malzeme-hareketi.md) (dokulu boya mesh ile bükülmez) önce gelir: hareket ayrı çizimle, ağız ayrı çizim setiyle yapılır.
+
 ## 1. Yürüyüş ve Koşu Mekaniği (Preston Blair 8 Fazlı Döngü)
 
-Durağan bir koşu ya da yürüyüş görselini (`poz_kosu.png`) ekranda yatay kaydırmak ("buz pateni") **kesinlikle yasaktır**. Ayak zemine bastığı anda dünya koordinatında sabit kalmalı (sıfır foot-sliding), gövde o ayağın üzerinden geçmelidir.
+Durağan bir koşu ya da yürüyüş görselini ekranda yatay kaydırmak ("buz pateni") **kesinlikle yasaktır**. Ayak zemine bastığı anda dünya koordinatında sabit kalmalı (sıfır foot-sliding), gövde o ayağın üzerinden geçmelidir.
 
 ### 8 Fazlı Yürüyüş (Walk Cycle)
 | Faz | Ad | Sol Bacak | Sağ Bacak | Kalça Yüksekliği (`dy`) | Kol Salınımı (Ters Faz!) |
@@ -21,7 +25,7 @@ Durağan bir koşu ya da yürüyüş görselini (`poz_kosu.png`) ekranda yatay k
 
 ### İki Geçerli Kod Üretim Yolu
 1. **Sanatçı Çizimi Çok-Kare Döngü (Frame-by-Frame Cycle Sheet):** Aynı karakter oranında en az **4 anahtar faz** (Contact-L, Passing-L, Contact-R, Passing-R; tercihen 6–8 faz) ayrı çizim olarak üretilir, 12–24 fps'de ayak temas noktası kilitlenerek oynatılır.
-2. **2D Üçgen Mesh / Kemik Deri Kaplama (Linear Blend Skinning / Spine 2D Usulü):** Sanatçı çizimi dokulu uyluk + baldır + ayak ve kol parçaları eklem merkezlerinden yumuşak ağırlıklı üçgen ağ (affine triangle mesh) ile bükülür. **Asla** boyalı gövdeye düz JS `quadraticCurveTo` boru/çöp kol-bacak takılmaz!
+2. **2D Üçgen Mesh / Kemik Deri Kaplama (Linear Blend Skinning / Spine 2D Usulü; yalnız proje seçtiyse, baştaki kayıt):** Sanatçı çizimi dokulu uyluk + baldır + ayak ve kol parçaları eklem merkezlerinden yumuşak ağırlıklı üçgen ağ (affine triangle mesh) ile bükülür. **Asla** boyalı gövdeye düz JS `quadraticCurveTo` boru/çöp kol-bacak takılmaz!
 
 ---
 
@@ -41,14 +45,14 @@ Cut-out (kesme kukla) sisteminde en sık yapılan amatör hata **çift boyun (do
 
 ### Katmanlı Canlı Yüz Mimarisi (Live2D / Toon Boom Standardı)
 1. **Ağızsız & Kaşsız Temiz Sanatçı Baz Kafası:** Karakterin ten dokusu, saçları, burnu ve kulakları korunur; sabit ağız ve kaş kendi ten/sakal dokusuyla pürüzsüz temizlenir.
-2. **2D Çene Mesh Esnemesi (Jaw Drop Warp):** Ağzın açıklık oranına (`jawOpen: 0..1`) göre yüzün alt yarısı (yanaklar + çene ucu / sakal) üçgen veya şerit mesh ile `0..14 px` aşağı esner, hafifçe daralır (`jawWidth: 1.0 -> 0.95`). Ağız kafatasından kopuk yapıştırma çıkartma gibi durmaz; çene gerçekten açılır!
+2. **2D Çene Mesh Esnemesi (Jaw Drop Warp; yalnız proje mesh yolunu seçtiyse, baştaki kayıt):** Ağzın açıklık oranına (`jawOpen: 0..1`) göre yüzün alt yarısı (yanaklar + çene ucu / sakal) üçgen veya şerit mesh ile `0..14 px` aşağı esner, hafifçe daralır (`jawWidth: 1.0 -> 0.95`). Ağız kafatasından kopuk yapıştırma çıkartma gibi durmaz; çene gerçekten açılır!
 3. **Canlı Göz Bebeği (Pupil/Iris) + Göz Kapağı + Kaş Çifti:**
    - Göz akı (`sclera`) maskesi içinde **göz bebeği (`iris/pupil`)** konuşulan kişiye odaklanır ve düşünürken/replik öncesi `2–3 kare` önce mikro bakış (`eye-dart`) atar.
    - **Üst ve alt göz kapakları** duyguya göre kısılır (babacan gülümseme, şüphe/inat, şaşkınlıkta tam açılma) ve periyodik olmayan doğal çift-kare göz kırpma yapar.
    - **Kaşlar** repliğin duygusuna göre bükülür ve ağızdan `2–3 kare` önce harekete girer (anticipation).
 
 ### 9 Türkçe Viseme Tablosu ve Yumuşak Geçiş
-Ses zamanlaması (`character_start_times_seconds`) okunurken ağız şekli sesten **~40–60 ms (1–2 kare)** önce hedefe yönelir ve `lerp/smooth` ile yumuşatılır (tek karelik sert pop yasak; kısa ünsüz aralarında ağız tam sıfırlanmaz).
+Ses zamanlaması (ses motorunun verdiği harf başlangıç zamanları; alan adı motora göre değişir, ör. `character_start_times_seconds`) okunurken ağız şekli sesten **~40–60 ms (1–2 kare)** önce hedefe yönelir ve `lerp/smooth` ile yumuşatılır (tek karelik sert pop yasak; kısa ünsüz aralarında ağız tam sıfırlanmaz).
 
 Hangi harfin hangi koda gittiği, sessizlik eşiği ve kare kare çizelge tek yerde durur: `dudak-senkronu`
 skill'i (`references/turkce-agiz-sekilleri.md`, `betik/dudak.py`). Bu tablo yalnız her kodun nasıl çizildiğini verir:
@@ -66,7 +70,7 @@ skill'i (`references/turkce-agiz-sekilleri.md`, `betik/dudak.py`). Bu tablo yaln
 | `U` | `0.36` | `0.52` | Küçük büzülmüş dar yuvarlak dudak |
 
 ### Duygu–Yüz Eşlemesi (Sabit Sırıtma Yasağı!)
-- **Heves / Coşku** (*"Bunu ben yapacağım!"*): Kaşlar yukarı kalkık ve açık, gözler parlak, dudak köşeleri hafif yukarı (`smile: +0.45`).
-- **Merak / Soru** (*"Niçin?"*, *"Ne vakit?"*): Baş hafif yana eğik (`+5°..+8°`), bir kaş kalkık öbürü hafif içeride, göz bebekleri yukarı, konuştuğu kişiye odaklı, dudak köşeleri **nötr/hafif aşağı** (`smile: -0.10`, sırıtma SIFIR!).
-- **İnat / Kararlılık** (*"Yapacağım!"*): Kaşlar burun köküne doğru V şeklinde çatık, alt göz kapağı hafif kısık, çene kararlı (`smile: -0.25`).
-- **Babacan Şefkat / Takılma** (yaşlı usta: *"Yapamazsın"*, *"Biraz daha büyü"*): Göz kenarları hafif kısık sıcak bakış, kaşlar yumuşak kavisli, konuşurken bıyık ve sakal çeneyle birlikte esner!
+- **Heves / Coşku** (*"Ben yaparım!"*): Kaşlar yukarı kalkık ve açık, gözler parlak, dudak köşeleri hafif yukarı (`smile: +0.45`).
+- **Merak / Soru** (*"Neden?"*, *"Ne zaman?"*): Baş hafif yana eğik (`+5°..+8°`), bir kaş kalkık öbürü hafif içeride, göz bebekleri yukarı, konuştuğu kişiye odaklı, dudak köşeleri **nötr/hafif aşağı** (`smile: -0.10`, sırıtma SIFIR!).
+- **İnat / Kararlılık** (*"Vazgeçmiyorum!"*): Kaşlar burun köküne doğru V şeklinde çatık, alt göz kapağı hafif kısık, çene kararlı (`smile: -0.25`).
+- **Babacan Şefkat / Takılma** (yaşlı karakter: *"Acele etme"*): Göz kenarları hafif kısık sıcak bakış, kaşlar yumuşak kavisli, konuşurken bıyık ve sakal varsa çeneyle birlikte oynar!

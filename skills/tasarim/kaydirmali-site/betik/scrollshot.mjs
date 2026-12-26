@@ -51,6 +51,13 @@ const VIEWS = [
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 ].filter((v) => !only || v.name === only);
 
+// ajan-kiti: an unknown --only, or a --stops list with no value in 0-100, used to photograph nothing and still exit 0.
+if (!VIEWS.length || !stops.length) {
+  console.error(!VIEWS.length ? `--only ${only}: no such viewport (desktop or mobile)` : `--stops ${flag('stops')}: no checkpoint between 0 and 100`);
+  console.log(readUsage());
+  process.exit(2);
+}
+
 function readUsage() {
   return 'usage: node scrollshot.mjs <url | page.html | folder> [out-dir] [--stops 0,25,50,75,100] [--wait 900] [--settle 1500] [--only desktop|mobile] [--reduced]';
 }

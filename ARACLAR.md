@@ -15,7 +15,7 @@ ve Windows'ta aynı betik). Sıra: plan, kur, kontrol.
 |---|---|
 | `python3 araclar/dis_araclar.py` | Plan: ne, nereye, yaklaşık boyut, lisans. Hiçbir şey yazmaz |
 | `python3 araclar/dis_araclar.py --kur earshot video-use` | Adı verilenleri klonlar (`--kur hepsi`: altısı da, toplam ~930 MB) |
-| `python3 araclar/dis_araclar.py --kontrol` | Klonlar yerinde ve doğru commit'te mi; git, node (22.19+, HyperFrames için; eskiyse `ESKİ` yazar), ffmpeg, whisper-cli, magick, blender var mı. Eksik için kurma komutunu yazar, kendisi kurmaz. Çıkış 0 tam, 1 eksik ya da eski |
+| `python3 araclar/dis_araclar.py --kontrol` | Klonlar yerinde ve doğru commit'te mi; git, node (22.19+, HyperFrames için; eskiyse `ESKİ` yazar), ffmpeg, whisper-cli, magick, blender, `cizgi-film-motoru` için c++, pkg-config ve Cairo (`pkg-config --exists cairo`) var mı. Python paketlerine (numpy, Pillow, scipy) bakmaz; onlar skill'in sanal ortamındadır. Eksik için kurma komutunu yazar, kendisi kurmaz. Çıkış 0 tam, 1 eksik ya da eski |
 
 Betik yalnız sığ klon alır (`git fetch --depth 1 <commit>`), tablodaki 40 haneli commit'e geçer ve `HEAD`'in onunla
 birebir tuttuğunu doğrular. Klonlanan deponun hiçbir betiğini, `npm install` ya da `pip install` adımını çalıştırmaz:

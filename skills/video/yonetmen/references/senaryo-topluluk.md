@@ -2,7 +2,7 @@
 
 > `senarist`, dizide, topluluk sahnesinde ve 3 dakikadan uzun komedide okur; sıra için önce [`senaryo-oda.md`](senaryo-oda.md).
 > [`senaryo-muhabbet.md`](senaryo-muhabbet.md) iki kişinin birbirine ne dediğini, bu dosya **kimlerin, neden yan yana olduğunu ve öykünün hangi düzenekle güldürdüğünü** anlatır.
-> Kaynak: kullanıcının sevdiği on beş dizinin yazar söyleşileri ve bölüm çözümlemeleri; bölümler izlenmedi. Adlar yalnız kaynak notlarındadır, metne girmez. Örnekler özgündür ve metne taşınmaz.
+> Kaynak: on beş komedi dizisinin yazar söyleşileri ve bölüm çözümlemeleri; bölümler izlenmedi. Adlar yalnız kaynak notlarındadır, metne girmez. Örnekler özgündür ve metne taşınmaz.
 
 ## 1. Kadro nasıl kurulur
 

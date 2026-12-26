@@ -77,6 +77,12 @@ class DeadAir(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("0 cuts", r.stdout)
 
+    def test_help_prints_the_doc_and_exits_0(self):
+        for a in ("-h", "--help"):
+            r = self.run_cli(a)
+            self.assertEqual((r.returncode, r.stderr), (0, ""), r.stdout + r.stderr)
+            self.assertIn("deadair.py", r.stdout); self.assertNotIn("file not found", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

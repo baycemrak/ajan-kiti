@@ -19,7 +19,7 @@ Soru şu: Siteye gelen biri neden almadan çıkıyor ve hangi tek değişiklik e
 8. **Dürüst ikna:** Sahte aciliyet, sahte stok sayacı, uydurma yorum, üstü çizili sahte fiyat önerme. Güven kaybı satıştan pahalıdır.
 
 ## Adım 0 — Müşteriyi ve kararı anla
-Ürün pahalı ve seyrek alınır mı (mobilya/beyaz eşya: araştırılan, ertelenen, dokunulmak istenen alım)? Müşterinin cevap aradığı sorular: ölçü/özellik bana uygun mu, ne zaman ve nasıl gelir, kurulum, iade/deneme, taksit, garanti, gerçek firma mı, mağazası var mı. Huninin adımlarını çıkar: giriş sayfası → kategori → ürün → sepet → ödeme → teşekkür.
+Ürün pahalı ve seyrek alınır mı (ör. mobilya ya da dizüstü bilgisayar: araştırılan, ertelenen, denenmek istenen alım)? Müşterinin cevap aradığı sorular: ölçü/özellik bana uygun mu, ne zaman ve nasıl gelir, kurulum, iade/deneme, taksit, garanti, gerçek firma mı, mağazası var mı. Huninin adımlarını çıkar: giriş sayfası → kategori → ürün → sepet → ödeme → teşekkür.
 
 ## Lensler
 **A. Değer önerisi.** İlk ekranda "neden buradan" 5 saniyede anlaşılıyor mu? Pazaryerine göre farkı (fabrika, mağaza, kurulum, özel ölçü) görünüyor mu?
@@ -35,7 +35,7 @@ Soru şu: Siteye gelen biri neden almadan çıkıyor ve hangi tek değişiklik e
 RICE = Erişim × Etki (0,25–3) × Güven (%) ÷ Efor. Her detaylı öneri: problem ve kanıt · çözüm (3–5 cümle) · RICE · başarı ölçütü ve ölçüm yolu · öldürme kriteri · ilk küçük deney (≤ 1 hafta).
 
 ## Rapor
-Konum: görev isteminde verilen yol. Türkçe.
+Konum: görev isteminde verilen yol; yol verilmediyse `<proje>/docs/inceleme-YYYY-MM-DD/donusum-uzmani.md`. Türkçe.
 0) Commit, kapsam, huni haritası
 1) Özet (≤5 madde)
 2) Bulgular: # | Önem | Güven | Başlık | Kanıt | Öneri | Efor

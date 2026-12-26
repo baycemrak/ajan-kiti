@@ -65,13 +65,22 @@ function Test-Kirik($yol) {
   return ($h -and -not (Test-Path -LiteralPath $h))
 }
 
-# Baglanti bizim mi: bu kitin icine gidiyor (onek ayracla biter: ajan-kiti-fork bizim degildir) ya da hedefi yok.
-# Kit tasindiysa eski baglantilar kirik kalir; baska bir kit kopyasina giden canli baglanti bizim degildir.
+# Baglanti bizim mi: bu kitin icine gidiyor (onek ayracla biter: ajan-kiti-fork bizim degildir), ya da kirik ve
+# hedef yolu kitin duzeninde (tam yol ...\skills\<kitteki paket>\<baglantinin adi>): kit tasindiysa eski
+# baglantilar boyle kalir. Baska bir kit kopyasina giden canli baglanti ve kullanicinin kendi kirik baglantisi
+# (takili olmayan disk, silinmis klasor) bizim degildir.
 function Test-Bizim($yol) {
   $h = Get-LinkHedefi $yol
   if (-not $h) { return $false }
   $onek = $Kit.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
-  return ($h.StartsWith($onek, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $h))
+  if ($h.StartsWith($onek, [StringComparison]::OrdinalIgnoreCase)) { return $true }
+  if (Test-Path -LiteralPath $h) { return $false }
+  if (-not [IO.Path]::IsPathRooted($h)) { return $false }
+  $parca = @($h -split '[\\/]' | Where-Object { $_ -ne '' })
+  if ($parca.Count -lt 3) { return $false }
+  if ($parca[-1] -ne (Split-Path -Leaf $yol) -or $parca[-3] -ne 'skills') { return $false }
+  $paketler = @(Get-ChildItem -Directory (Join-Path $Kit 'skills') | ForEach-Object { $_.Name })
+  return ($paketler -contains $parca[-2])
 }
 
 $script:Baglanan = 0
@@ -82,6 +91,7 @@ $script:Hata = $false
 function Set-Baglanti($kaynak, $hedef) {
   if (Get-Oge $hedef) {
     if (Test-Bizim $hedef) { [IO.Directory]::Delete($hedef) }
+    elseif (Test-Kirik $hedef) { Write-Host "  atlandi (kullaniciya ait kirik baglanti): $hedef"; $script:Atlanan++; return }
     else { Write-Host "  atlandi (kullaniciya ait): $hedef"; $script:Atlanan++; return }
   }
   $tur = if ($WindowsMu) { 'Junction' } else { 'SymbolicLink' }
@@ -89,16 +99,21 @@ function Set-Baglanti($kaynak, $hedef) {
   $script:Baglanan++
 }
 
-# Kirik baglantilari siler: kitten cikarilmis skill'lerin ve tasinmis kitin biraktiklari.
+# Bizim kirik baglantilarimizi siler: kitten cikarilmis skill'lerin ve tasinmis kitin biraktiklari.
 function Remove-KirikBaglantilar($dizin) {
   if (-not (Test-Path $dizin)) { return }
-  Get-ChildItem -Force $dizin | Where-Object { Test-Kirik $_.FullName } |
-    ForEach-Object { [IO.Directory]::Delete($_.FullName); Write-Host "  kirik baglanti silindi: $($_.FullName)" }
+  foreach ($o in @(Get-ChildItem -Force $dizin | Where-Object { Test-Kirik $_.FullName })) {
+    if (Test-Bizim $o.FullName) { [IO.Directory]::Delete($o.FullName); Write-Host "  kirik baglanti silindi: $($o.FullName)" }
+    else { Write-Host "  atlandi (kullaniciya ait kirik baglanti): $($o.FullName)" }
+  }
 }
 
 function Remove-Baglantilar($dizin) {
   if (-not (Test-Path $dizin)) { return }
-  Get-ChildItem -Force $dizin | Where-Object { Test-Bizim $_.FullName } | ForEach-Object { [IO.Directory]::Delete($_.FullName) }
+  foreach ($o in @(Get-ChildItem -Force $dizin)) {
+    if (Test-Bizim $o.FullName) { [IO.Directory]::Delete($o.FullName) }
+    elseif (Test-Kirik $o.FullName) { Write-Host "  atlandi (kullaniciya ait kirik baglanti): $($o.FullName)" }
+  }
 }
 
 # Alt ajan dosyalari kopyalanir; hangilerinin kite ait oldugu manifestte tutulur.
@@ -118,18 +133,27 @@ function Set-Ajanlar($dizin, [bool]$sil) {
 }
 
 # Dosyadaki eski blogu siler; icerik verilirse yeni blogu sona ekler. Blogun disina dokunmaz.
-# Dosyanin satir sonu (CRLF ya da LF) korunur. Baslangic isareti var, bitis yoksa dosyaya dokunmaz, $false doner.
+# Dosyanin satir sonu (CRLF ya da LF) korunur. Baslangic isareti var, bitis yoksa, blok kapanmadan ikinci
+# baslangic geliyorsa ya da dosya okunamiyorsa dosyaya dokunmaz, $false doner.
 function Set-Blok($dosya, $icerik) {
   $ayir = "`r`n|`n|`r"
   $satirlar = @(); $ss = "`n"
   if (Test-Path -LiteralPath $dosya) {
-    $metin = [IO.File]::ReadAllText($dosya)
+    try { $metin = [IO.File]::ReadAllText($dosya) }
+    catch { Write-Host "HATA: $dosya okunamadi (izinlerini denetle): $($_.Exception.Message) Dosyaya dokunulmadi."; return $false }
     if ($metin.Contains("`r`n")) { $ss = "`r`n" }
     $satirlar = $metin -split $ayir
   }
   $kalan = New-Object System.Collections.Generic.List[string]; $icinde = $false
   foreach ($s in $satirlar) {
-    if ($s -eq $Basla) { $icinde = $true; continue }
+    if ($s -eq $Basla) {
+      if ($icinde) {
+        Write-Host "HATA: $dosya icinde iki `"$Basla`" satiri ic ice: ilk blok kapanmadan ikincisi basliyor; aradaki satirlarin kime ait oldugu bilinmiyor."
+        Write-Host "  Dosyaya dokunulmadi. Kendi satirlarini blogun disina tasi, fazladan baslangic satirini sil, sonra yeniden calistir."
+        return $false
+      }
+      $icinde = $true; continue
+    }
     if ($s -eq $Bitir) { $icinde = $false; continue }
     if (-not $icinde) { $kalan.Add($s) }
   }

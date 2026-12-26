@@ -1,6 +1,6 @@
 ---
 name: cartoon-3d-short
-description: "55–70 saniyelik dikey çizgi öykü kurar: düz 2B karakterler renkli 3B dünyada, mürekkep çizgi, boyalı doku, alan derinliği, kayan kamera; three.js + Remotion, video modeli yok. Çalışan örnek filmin kaynağı, ses betikleri ve ölçülmüş görünüş değerleri içinde. \"2B karakter 3B dünyada\", \"3D çizgi Short\", \"köprü videosu gibi\", \"tarihten kısa çizgi öykü\" dendiğinde kullan. Film yönetimi yonetmen, gerçekçi 3B blender-3d. English: vertical cartoon story short, 2D characters in a 3D world, three.js in Remotion."
+description: "55–70 saniyelik dikey çizgi öykü kurar: düz 2B karakterler renkli 3B dünyada, mürekkep çizgi, boyalı doku, alan derinliği, kayan kamera; three.js + Remotion, video modeli yok. Bitmiş bir filmin kaynağı (uyarlamak gerekir), ses betikleri ve ölçülmüş görünüş değerleri içinde. \"2B karakter 3B dünyada\", \"3D çizgi Short\", \"köprü videosu gibi\", \"tarihten kısa çizgi öykü\" dendiğinde kullan. Film yönetimi yonetmen, gerçekçi 3B blender-3d. English: vertical cartoon story short, 2D characters in a 3D world, three.js in Remotion."
 ---
 
 > **Kit notu (ajan-kiti, 2026-12-26).** Aşağıdaki İngilizce gövde kaynağından aynen gelir; bu blok kitin Türkçe girişi ve yerel kurallarıdır.
@@ -11,7 +11,12 @@ description: "55–70 saniyelik dikey çizgi öykü kurar: düz 2B karakterler r
 > - **Kit kuralı:** gövdedeki "User rules" kaynağın kendi kullanıcısınındır (yalnız İngilizce, altyazısız, ses dB'leri, "Opus max"): projenin dili, altyazı ve ses kuralı geçerlidir. "Kanalın adını söyleme" satırının yerine kural şudur: örnek alınan işin adı kendi kaynak kaydına yazılır, karakteri ve planı kopyalanmaz.
 > - **Alınmayan:** `references/frames/` ve `sheets/`. Bunlar başka bir kanalın videolarından alınmış karelerdir; bu depo herkese açık. Gövde ve raporlar onlara atıf yaparsa sayılar yeter, kare arama.
 > - **Yol düzeltmesi:** gövdedeki `compare/CONTEXT.md` bu kitte `references/reports/CONTEXT.md` yolundadır.
-> - **Durum:** kaynak okundu (ağ çağrısı ve silme yok); bu kitte henüz film çizilmedi.
+> - **Betikler:** gövdedeki `scripts/…` bu kitte `templates/scripts/…` altındadır; Remotion projesinin `scripts/` klasörüne kopyalanır ve proje kökünden çalıştırılır. Kopyada şu üç satır değişmeden çalışmaz (kitteki şablona dokunma):
+>   - `scripts/bridge-stills.mjs:11` sabit Windows Chrome yolu. Kendi Chrome'unun yolunu yaz (macOS `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`, Linux `/usr/bin/google-chrome`) ya da `const browserExecutable = process.env.CHROME_PATH || undefined;` yap; yol verilmezse Remotion kendi tarayıcısını indirir (bu kitte denenmedi).
+>   - `scripts/bridge_merge.py:6` `ROOT = os.path.expanduser("your Remotion project")`: tırnak içine Remotion projesinin kök klasörünü yaz (ör. `"~/filmler/kopru"`). Betik `src/videos/bridge` ve `bridge_<kutu>` adlarını da sabit tutar; film klasörünün adı başkaysa 7. ve 20. satır da değişir.
+>   - `scripts/bridge_shots.py:18` çıktıyı hep `out/bridge/shots.json`'a yazar ve klasörü açmaz: yolu `out/<film>/shots.json` yap, önce `mkdir -p out/<film>`. `story.ts` yolu ilk argümandır (3. satır).
+> - **Şablonda olmayan proje dosyaları:** `templates/bridge/` yalnız film klasörüdür (`src/videos/<film>/`). `package.json`, `src/index.ts`, `src/Root.tsx`, `tsconfig.json` ve `public/` boş bir Remotion projesinden gelir (kurulumu `remotion-rehberi`; kullanıcı onayıyla). Üstüne gereken paketler: `three`, `@remotion/three`, `@react-three/fiber`, `@react-three/postprocessing`, `postprocessing`; kare betiği için `@remotion/bundler` ve `@remotion/renderer`. `Root.tsx`'e bileşen `templates/sandbox_index_example.tsx`'teki `<Composition id="BridgeShort" … />` satırıyla eklenir (içe aktarma yolu `./videos/<film>/Bridge`). Kenney modelleri `public/bridge/kenney/<ad>.glb` yolundan okunur (`world.ts:17-24`; eksik model atlanır, sahne o eşya olmadan çizilir).
+> - **Durum:** kaynak okundu (ağ çağrısı ve silme yok); bu kitte henüz film çizilmedi, şablon betikleri çalıştırılmadı.
 > - **Köken:** mromidev/claude-animated-shorts (e3b817b), MIT. Gövde, raporlar ve şablonlar aynen. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
 
 # Cartoon 3D story short (three.js + Remotion)

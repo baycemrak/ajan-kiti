@@ -55,11 +55,27 @@ python3 betik/iz.py sayfa/oyun.png hucre --ad anlat,sevinc,goster --izgara --bir
 - `--izgara` sayfanın üstüne 100 piksellik ızgara ve bulunan kutuları yazar; çapa koordinatını oradan oku.
 - Çapalar sayfa pikseliyle bir JSON'da durur, `--capa capalar.json` ile hücreye işlenir:
   `{"uzan": {"el": [912, 233]}, "y1": {"giris": [128, 814], "cikis": [350, 816]}}`
-- `ayak` çapası kendiliğinden tabanın ortasıdır; kayıyorsa elle ver.
+- `ayak` çapası kendiliğinden tabanın ortasıdır; kayıyorsa elle ver. Öbür çapaları iz sürme bulmaz, sen verirsin:
+
+| Hücre | Gereken çapa | Kim okur |
+| --- | --- | --- |
+| Her hücre | `ayak` (kendiliğinden) | `ciz`, `nokta` |
+| Yürüyüş çizimleri | `giris`, `cikis` | `Yuruyus` |
+| Ağız takılan her poz (konuşsun konuşmasın) | `agiz`: ağzın yüzde duracağı nokta | `uste(t, poz, 'agiz', …)` |
+| Ağız ve göz hücreleri | `merkez`: o çizimin, pozdaki çapaya gelecek noktası; setin bütün şekillerinde aynı yer (ör. dudakların ortası) | `uste` (`kendi='merkez'`) |
+| Eşyaya uzanan, eşya taşıyan poz | `el` | `nokta('el', …)` |
+| Eşya | tutulduğu nokta (örnekte `ust`) | `ciz(..., capa='ust')` |
+
+  Poz sayfası ve ağız sayfası ayrı çapa dosyası alır (her dosyadaki adlar o sayfanın `--ad` listesinde olmalı):
+  `{"konus": {"agiz": [455, 212]}, "uzan": {"agiz": [918, 240], "el": [1012, 233]}}` ve
+  `{"agiz-IDLE": {"merkez": [96, 88]}, "agiz-A": {"merkez": [310, 88]}}`.
+  Eksik çapada motor hücreyi ve çapayı adıyla söyleyip durur (`'agiz-A' hücresinde 'merkez' çapası yok …`).
 - `--birim`: ayakta duran karakterin sayfadaki boyu. Aynı karakterin bütün hücrelerinde aynı olmalı; sayfalar farklı
   ölçekte geldiyse baş yüksekliğini ölçüp oranla.
 - Çizgi ince kaldıysa `--kalin 1` ya da `2`. Benek çoksa `--en-kucuk` büyüt; renkler birbirine karışıyorsa `--renk` büyüt.
-- Küçük çizimler (ağız, göz) için `--en-kucuk-cizim 300 --en-kucuk 14`.
+- Küçük çizimler (ağız, göz) için `--en-kucuk-cizim 300 --en-kucuk 14`; ağız sayfası örneği:
+  `python3 betik/iz.py sayfa/agiz.png hucre --ad agiz-IDLE,agiz-MBP,agiz-FV,agiz-S,agiz-L,agiz-A,agiz-E,agiz-O,agiz-U --capa agiz-capa.json --en-kucuk-cizim 300 --en-kucuk 14`
+- Ad dosya adı olur (`hucre/<ad>.json`): yol ayracı ve `..` kabul edilmez (çıkış 2).
 
 Yürüyüş çapaları: `giris` = önceki çizimle ortak yer noktası, `cikis` = sonrakiyle ortak yer noktası. Temas pozunda giris
 arkadaki ayağın burnu, cikis öndeki ayağın topuğu; düz basışta ikisi de topuk; geçişte topuk → burun; itişte ikisi de burun.
@@ -67,7 +83,23 @@ arkadaki ayağın burnu, cikis öndeki ayağın topuğu; düz basışta ikisi de
 
 ## Sahneyi kur
 
-`ornek/sahne.py` iskelettir; kopyala ve şunları değiştir:
+`ornek/sahne.py` iskelettir; kendi film klasörüne kopyala. Kopya motoru yanında aramaz, yerini sen verirsin:
+
+```
+cp <skill>/ornek/sahne.py film/sahne.py
+CIZGIFILM_BETIK=<skill>/betik .venv/bin/python film/sahne.py film/cikti pano
+```
+
+`<skill>` bu skill'in klasörüdür. Değişken yoksa ya da yanlışsa betik `motor klasörü bulunamadı …` deyip 2 ile çıkar.
+Bu hâliyle kopya deneme kuklasını çizer (`kukla.py` skill'in `ornek/` klasöründen gelir). Kendi çizimlerini bağlamak için:
+
+1. Hücreleri çıktı klasörüne yaz: `iz.py sayfa/poz.png film/cikti/hucre --ad … --capa …` (yürüyüş, poz, ağız, eşya sayfaları).
+2. Ağız çizelgesini aynı klasöre koy: `python3 <dudak-senkronu>/betik/dudak.py cevir --metin "…" --sure 2.2 --fps 24 -o film/cikti/agiz.json`.
+   `film/cikti/agiz.json` varsa sahne kuklayı hiç çizmez, `hucre/*.json` dosyalarını okur.
+3. `sahne.py` içindeki hücre adlarını (`y1`…`y8`, `dur`, `konus`, `uzan`, `kova`, `agiz-…`) kendi adlarınla değiştir; kullanmayacaksan
+   `import kukla` satırını ve `hazirla`'yı sil.
+
+Sonra şunları değiştir:
 
 - **Çizelge:** `Cizelge([(kare, 'poz'), ...])`. Çizim ikişer kare tutulur (24 fps'te 12 çizim/sn). Büyük hareketten önce
   hazırlık pozu (ters yöne 4–8 kare), sonra hedef poz; poza girişte iki kare `ez` (ezme < 1, uzatma > 1), iki kare geri tepme.

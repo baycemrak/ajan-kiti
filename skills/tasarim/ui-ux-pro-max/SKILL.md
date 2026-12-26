@@ -8,6 +8,7 @@ description: "UI/UX tasarım veritabanı ve kontrol listesi (84 stil, 192 renk p
 > - **Ne zaman / ne zaman değil:** yalnız sıfırdan ekran, ürün arayüzü ya da marka için stil/palet/font seçiminde ve açık "design system kur", "UI denetimi yap" isteğinde. Var olan bileşende ufak düzeltmede kullanma. Herkese açık sayfa `design-taste-frontend`; yalnız estetik yön `frontend-design`; animasyon ve dış bileşen `web-ui-standard`.
 > - **İlk adım:** aşağıdaki "KAPI" bölümünden geç (Adım 0–0e); geçerse `python3 <bu klasör>/scripts/search.py "<ürün tipi, sektör, anahtar sözcük>" --design-system`. Gövdedeki komutlar `$HOME/.claude/skills/ui-ux-pro-max/` yolunu varsayar; skill başka yere kuruluysa bu klasörün yolunu kullan.
 > - **Gerekenler:** Python 3; dış bağımlılık yok.
+> - **Gövdeyi okurken:** gövdedeki README göndermesi (klasörde README yok) ve bazı sayılar kaynaktaki hâliyle durur; veri dosyaları (`data/`) esastır.
 > - **Köken:** nextlevelbuilder/ui-ux-pro-max-skill, MIT; gövde aynen, "KAPI" bölümü kitin yerel eki. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
 
 # UI/UX Pro Max - Design Intelligence

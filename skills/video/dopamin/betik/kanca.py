@@ -45,6 +45,8 @@ ACILIS = [r'^\W*selam(lar)?\b', r'merhaba(lar)?,? (arkadaşlar|sevgili|değerli|
           r'bugün\b[^.!?]*\b(konuşacağız|konuşacağım|anlatacağım|anlatacağız|bahsedeceğ\w+|inceleyeceğ\w+|göstereceğ\w+)', r'inanamayacaksınız']
 AYLAR = 'ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık'
 # "2000 lira" tarih değildir: dört haneli sayı ancak ekle ("1943'te"), "yılında" ile ya da noktalamadan önce ("1943, Stalingrad.") yıl sayılır
+# sıra sayısı tarih değildir ("1500. müşteri"): noktadan sonra küçük harfli sözcük. Ham metinde aranır (kucuk() harfi siler).
+SIRA = re.compile(r"^\W*\d{4}\.\s+[a-zçğıöşü]")
 TARIH = re.compile(rf"^\W*((1\d{{3}}|20\d{{2}})(['’]\w+|\s+(yıl|sene)\w*|\s*[,.:;–—])|\d{{1,2}}\s+({AYLAR})\b|(yıl|sene)\s+\d{{4}}\b)")
 
 Katman = namedtuple('Katman', 'satir metin')
@@ -104,7 +106,7 @@ def aday_bulgulari(aday, esik):
         n = len(kelimeler(soz.metin))
         if n > esik.soz_ust:
             yield soz.satir, 'SOZ-UZUN', f'söz {n} kelime (üst sınır {esik.soz_ust}): konudan önceki her şeyi sil'
-        if TARIH.search(kucuk(soz.metin)):
+        if TARIH.search(kucuk(soz.metin)) and not SIRA.search(soz.metin):
             yield soz.satir, 'TARIH', 'söz tarihle başlıyor: insanla ya da olayla aç, tarih ekranda dursun'
         soru, _, devam = soz.metin.partition('?')
         if len(kelimeler(devam)) >= 2:

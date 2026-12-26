@@ -12,7 +12,7 @@ Length: YouTube truncates around 60 characters on desktop search and around 40 o
 feed. Both limits are reported because they are different failures - a desktop truncation loses the
 tail, a mobile one can lose the subject.
 
-Exit: 0 report printed, 2 no title given or the file cannot be read.
+Exit: 0 report printed (or -h/--help), 2 no title given or the file cannot be read (it must be UTF-8).
 """
 import json, re, sys
 
@@ -20,6 +20,9 @@ DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
          "secret","revolutionary","mindblowing","epic","perfect","complete","everything",
          "inanilmaz","muhteşem","müthiş","efsane","çilgin","şok","mükemmel","sirri"}   # not "sir": Sir Isaac Newton
+# Turkish "sır" is looked for in the raw title, before words() folds ı into i: sır, Sır, and SIR unless a
+# Title-case name follows it (SIR Isaac). Known limit: an all-caps "SIR ISAAC NEWTON" title reads as sır.
+SIR = re.compile(r"(?<!\w)(?:[sS]ır|SIR(?!\s+[A-ZÇĞİÖŞÜ][a-zçğıöşü]))(?!\w)")
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
         "this","that","it","how","what","why",
         "bir","bu","şu","o","ve","ile","için","de","da","ki","mi","mu","mü","ne","nasil","neden","çok","en"}
@@ -41,7 +44,7 @@ def check(title, thumb=None):
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
     if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
     elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
-    v = [w for w in words(t) if w in VAGUE]
+    v = [w for w in words(t) if w in VAGUE] + (["sır"] if SIR.search(t) else [])
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
     nums = re.findall(r"\d[\d,.]*%?", t)
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
@@ -80,6 +83,7 @@ def fail(msg):
 
 def main():
     a = sys.argv[1:]
+    if "-h" in a or "--help" in a: print(__doc__); return
     as_json = "--json" in a; a = [x for x in a if x != "--json"]
     thumb, title = value(a, "--thumb"), value(a, "--title")
     if title is not None:
@@ -88,6 +92,7 @@ def main():
         try:
             with open(a[0], encoding="utf-8-sig") as fh: lines = fh.read().splitlines()
         except OSError as e: fail(e)
+        except UnicodeError as e: fail(f"{a[0]} is not UTF-8 text - save it as UTF-8 ({e})")
     else:
         print(__doc__, file=sys.stderr); sys.exit(2)
     rows = [check(l, thumb) for l in lines if l.strip()]
