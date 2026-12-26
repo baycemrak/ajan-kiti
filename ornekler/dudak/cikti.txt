@@ -1,0 +1,5 @@
+BULGU   KAPANIS        0.00 sn  metinde 5 dudak kapanışı (p/b/m) var, çizelgede 0 kapalı tutuş
+ATLANDI SESSIZ-ACIK wav verilmedi
+ATLANDI KAYMA       wav verilmedi
+1 bulgu, 2 sınama atlandı
+çıkış: 1

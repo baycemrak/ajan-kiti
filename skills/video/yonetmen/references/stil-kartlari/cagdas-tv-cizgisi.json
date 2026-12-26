@@ -1,0 +1,41 @@
+{
+ "ad": "cagdas-tv-cizgisi",
+ "baslik": "Çağdaş TV çizgisi",
+ "cizgi": {
+  "tip": "kalin",
+  "kalinlik": "dış kontur kare yüksekliğinin %0,6–0,9'u, iç çizgi bunun yarısı",
+  "incelme": "uçlarda sivrilir, kıvrımın dışında kalınlaşır; kesişimde küçük mürekkep dolgusu"
+ },
+ "bicim": "basit, okunur kütleler: gövde tek biçim (fasulye, armut, kutu); baş gövdenin 1/3–1/2'si; asimetri bilerek",
+ "palet": {
+  "ozne": "#E8A15A",
+  "golge": "#B8703A",
+  "fon": "#2F4A6B",
+  "vurgu": "#E0432F",
+  "cizgi": "#1B1620"
+ },
+ "en_cok_renk": 12,
+ "palet_notu": "karakter başına 5–6 düz renk",
+ "golgeleme": "tek-golge",
+ "golge_notu": "tek ton, sert kenarlı; ışık yönü sahne boyunca sabit; geçiş yok",
+ "doku": "yok; dolgu dümdüz, fon hafif fırça dokulu olabilir",
+ "fon_islemi": "boyalı ama sade: karakterden düşük doygunluk ve kontrast, kontur yok ya da ince renkli kontur",
+ "goz_yuz": "iri beyaz göz, nokta ya da küçük disk bebek; oyunu kaş ve göz kapağı taşır; ağız yüzün yanına kayabilir; burun tek çizgi",
+ "hareket": {
+  "kare": "ikiler",
+  "kare_notu": "hızlı aksiyonda birler",
+  "tutma": "kilit poz 6–16 kare; tutuşta yalnız göz kırpma ve ağız",
+  "smear": "hızlı geçişte 1–2 kare uzamış ara çizim",
+  "ikincil": "saç, kulak, giysi ucu 2–4 kare gecikir, bir kez aşar, oturur",
+  "malzeme": "mürekkep ve hücre boyası: gövde esner, hacim korunur"
+ },
+ "en_iyi": "diyaloglu komedi, karakter dizisi, hızlı üretim",
+ "en_kotu": "atmosfer ağırlıklı dram, gerçekçi ışık isteyen sahne",
+ "istem_eki": "thick black ink outline with tapered ends, heavier on the outer contour than on interior lines, flat color fills, one hard-edged shadow tone, no gradients, simple readable shapes, large white eyes with small dot pupils, muted painted background without outlines",
+ "bozulma": [
+  "Çizgi her yerde aynı kalınlıkta (vektör kontur görünümü)",
+  "Dolguda geçiş, parlama ya da yumuşak gölge var",
+  "Fon karakterle aynı kontur ve doygunlukta; özne kayboluyor",
+  "Gölge yönü plandan plana değişiyor"
+ ]
+}

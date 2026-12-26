@@ -1,0 +1,6 @@
+5 satır · 0 ayrıştırılamadı · 1 hata satırı
+düzey: info 4 · error 1
+      1×  odeme saglayicisi yanit vermedi
+bulgu yok
+Not: ileti özetleri kişisel veri içerebilir; çıktıyı rapora ya da başka modele taşımadan önce temizle.
+çıkış: 0

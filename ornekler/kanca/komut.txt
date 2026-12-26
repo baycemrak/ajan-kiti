@@ -1,0 +1,1 @@
+python3 skills/video/dopamin/betik/kanca.py ornekler/kanca/girdi.txt

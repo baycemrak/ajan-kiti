@@ -1,0 +1,41 @@
+{
+ "ad": "vektor-duz",
+ "baslik": "Vektör düz",
+ "cizgi": {
+  "tip": "yok",
+  "kalinlik": "kontur yok; gerekirse sabit kalınlıkta tek renk iç çizgi (kare yüksekliğinin %0,3'ü)",
+  "incelme": "yok"
+ },
+ "bicim": "daire, kapsül, yuvarlatılmış dikdörtgen; köşe yarıçapı tek değer; simetri ve ızgara",
+ "palet": {
+  "ozne": "#FF6B4A",
+  "golge": "#D94E33",
+  "fon": "#1F2A44",
+  "vurgu": "#FFD166",
+  "cizgi": "#0F1629"
+ },
+ "en_cok_renk": 6,
+ "palet_notu": "4–5 renk + zemin",
+ "golgeleme": "tek-golge",
+ "golge_notu": "en çok tek ton: biçimin yarısını kesen düz koyu alan ya da uzun düz gölge",
+ "doku": "yok; isteğe bağlı çok hafif gren (bantlanmaya karşı)",
+ "fon_islemi": "tek renk ya da iki renk blok; mekân 3–5 simgeyle",
+ "goz_yuz": "nokta göz ya da yüz yok; ifade beden duruşu ve simgeyle; ağız basit yay",
+ "hareket": {
+  "kare": "birler",
+  "kare_notu": "ara kareler eğriyle doldurulur",
+  "tutma": "kısa (4–10 kare); her şey eğriyle hızlanır ve yavaşlar",
+  "smear": "yok; yerine biçim hareket yönünde %10–20 uzar",
+  "ikincil": "bir kez aşma ve geri oturma; parçalar 2–4 kare arayla gelir",
+  "malzeme": "ağırlıksız grafik: yumuşak hızlanma, zıplayan yerleşme; sayılar `tek-plan-hareket` düz vektör kartında"
+ },
+ "en_iyi": "açıklayıcı, ürün ve veri anlatımı, simge karakter",
+ "en_kotu": "kişilikli karakter oyunculuğu, sıcak el işi hissi isteyen öykü",
+ "istem_eki": "flat vector illustration, geometric shapes with one consistent corner radius, no outlines, solid color fills, at most one flat shadow tone, limited palette of five colors, simple dot eyes, plain single-color background",
+ "bozulma": [
+  "Biçimlerde el titremesi ya da değişken kontur var",
+  "Geçiş, parlama ya da cam efekti eklenmiş",
+  "Köşe yarıçapları ve çizgi kalınlıkları birbirini tutmuyor",
+  "Renk sayısı paleti aşmış; her nesne ayrı renk"
+ ]
+}

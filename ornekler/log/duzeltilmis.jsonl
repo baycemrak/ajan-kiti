@@ -1,0 +1,5 @@
+{"ts":"2030-03-04T09:00:01Z","level":"info","msg":"siparis alindi","siparis_no":"S-1001","istek_id":"r-7f3a"}
+{"ts":"2030-03-04T09:00:02Z","level":"error","msg":"odeme saglayicisi yanit vermedi","istek_id":"r-7f3b","deneme":1}
+{"ts":"2030-03-04T09:00:03Z","level":"info","msg":"siparis kaydedildi","siparis_no":"S-1002","istek_id":"r-7f3c"}
+{"ts":"2030-03-04T09:00:04Z","level":"info","msg":"kargo etiketi basildi","siparis_no":"S-1001","istek_id":"r-7f3d"}
+{"ts":"2030-03-04T09:00:07Z","level":"info","msg":"giris","kullanici_no":4127,"istek_id":"r-7f3e"}

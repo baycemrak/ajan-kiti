@@ -1,0 +1,41 @@
+{
+ "ad": "piksel",
+ "baslik": "Piksel",
+ "cizgi": {
+  "tip": "ince",
+  "kalinlik": "karakter ölçeğinde 1 piksel; çoğu zaman dolgunun koyu tonu, saf siyah değil",
+  "incelme": "yok; basamak düzeni temiz (1-1-2 gibi düzenli merdiven)"
+ },
+ "bicim": "ızgaraya oturan küçük figür (16–64 piksel yüksek); siluet 3–4 piksellik ayrıntıyla okunur",
+ "palet": {
+  "ozne": "#F2C14E",
+  "golge": "#B5732A",
+  "fon": "#26233A",
+  "vurgu": "#5FD0C5",
+  "cizgi": "#17141F"
+ },
+ "en_cok_renk": 16,
+ "palet_notu": "sabit 8–16 renk; her rengin bir koyu tonu",
+ "golgeleme": "tek-golge",
+ "golge_notu": "her renge bir koyu ton (isteğe bağlı bir açık ton); ara ton seyrek dama deseniyle, bulanıklıkla değil",
+ "doku": "yok; piksel ızgarası dokunun kendisi; kenar yumuşatma yok",
+ "fon_islemi": "karo tabanlı, katman kaydırmalı; karakterden düşük kontrast",
+ "goz_yuz": "göz 1–2 piksel; ifade bütün bedenin pozuyla; ağız çoğu zaman yok",
+ "hareket": {
+  "kare": "ucler",
+  "kare_notu": "saniyede 8–12 çizim",
+  "tutma": "2–4 karelik bekleme döngüsü (nefes: 1 piksel in-çık)",
+  "smear": "1 karelik birkaç piksellik iz ya da tekrar eden siluet",
+  "ikincil": "saç ve pelerin 1–2 piksel, 1 kare gecikmeli",
+  "malzeme": "ızgara: konum tam piksel atlar, ara değer yok; büyütme en yakın komşuyla"
+ },
+ "en_iyi": "oyun konusu, nostalji, simgesel kısa şaka",
+ "en_kotu": "ince yüz oyunculuğu, akıcı kamera (dönme ve ölçekleme ızgarayı bozar)",
+ "istem_eki": "pixel art character on a low-resolution grid, crisp square pixels, no anti-aliasing, no blur, limited 16-color palette, one darker shade per color, one-pixel dark outline, tile-based background with lower contrast",
+ "bozulma": [
+  "Kenarlarda yumuşatma ya da bulanıklık var (pikseller kare değil)",
+  "Aynı karede farklı boyda pikseller (karışık çözünürlük)",
+  "Hareket yarım piksel kayıyor ya da figür döndürülmüş",
+  "Renk sayısı paleti aşmış; geçişli dolgu var"
+ ]
+}

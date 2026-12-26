@@ -1,0 +1,2 @@
+Dockerfile 1 · iş akışı 0 · compose 1 · .env izleme denetimi yapıldı · 0 bulgu · 0 gerekçeyle kabul edildi
+çıkış: 0

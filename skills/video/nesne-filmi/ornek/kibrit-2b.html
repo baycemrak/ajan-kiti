@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Kibrit</title>
+<style>body{margin:0;background:#0b0a10}canvas{display:block}</style><canvas id="c" style="width:1080px;height:1920px"></canvas>
+<script type="module">
+// Fikir: karanlıkta tek kibrit yanar; ışık, ikinci bir kibritin baştan beri orada olduğunu gösterir. O da tutuşur.
+import {anahtar, oran, egri, yay, el, zar, oda} from '/kit/kit.js';
+const P = devicePixelRatio; c.width = 1080 * P; c.height = 1920 * P;
+const x = c.getContext('2d'), CAKIS = 1.1, IKINCI = 5.0;
+window.FILM = {en: 1080, boy: 1920, fps: 30, sure: 8};
+const toz = (r => Array.from({length: 60}, () => [r() * 1080, r() * 1920, r() * 6.28, .5 + r()]))(zar(4));
+const guc = (t, b) => t < b ? 0 : egri.carp(oran(t, b, b + .5)) * (1 + .5 * Math.exp(-(t - b) * 5)) * (1 + .06 * el(t * 6, b));
+function kibrit(X, Y, egim, g, t, faz) {
+  x.save(); x.translate(X, Y); x.rotate(egim);
+  const s = x.createLinearGradient(-12, 0, 12, 0); s.addColorStop(0, '#6b4a2c'); s.addColorStop(.5, '#d9a869'); s.addColorStop(1, '#5a3c22');
+  x.fillStyle = s; x.fillRect(-11, 0, 22, 560); x.fillStyle = g > 0 ? '#1b1110' : '#8e2320'; x.beginPath(); x.ellipse(0, 0, 20, 30, 0, 0, 7); x.fill();
+  if (g > 0) { x.rotate(-egim); for (const [k, r] of [[1, '#ff7a1a'], [.66, '#ffc247'], [.34, '#fff6d8']]) {
+    const h = 190 * g * k, w = 46 * g * k, s = 16 * el(t * 4, faz) * k; x.fillStyle = r; x.beginPath(); x.moveTo(0, 26);
+    x.bezierCurveTo(-w * 1.5, 0, -w + s, -h * .5, s * 1.6, -h); x.bezierCurveTo(w + s, -h * .5, w * 1.5, 0, 0, 26); x.fill(); } }
+  x.restore();
+}
+window.ciz = t => {
+  const a = guc(t, CAKIS), b = guc(t, IKINCI), k = anahtar(t, [[0, 1.55], [CAKIS, 1.5], [3.2, 1.12], [8, 1]]);
+  x.setTransform(P, 0, 0, P, 0, 0); x.fillStyle = '#0b0a10'; x.fillRect(0, 0, 1080, 1920);
+  x.translate(540, 960); x.scale(k, k); x.translate(-540 - anahtar(t, [[2, -130], [4.2, 0]]) + 5 * el(t), -960 + 5 * el(t, 3));
+  const sol = 400, sag = 680 - 60 * yay(t - 4.2, .8, 3), y = 900;
+  x.globalCompositeOperation = 'lighter';
+  for (const [X, g] of [[sol, a], [sag, b]]) if (g) { const r = x.createRadialGradient(X, y - 60, 0, X, y - 60, 820 * g); r.addColorStop(0, 'rgba(255,150,60,.55)'); r.addColorStop(.35, 'rgba(190,70,40,.2)'); r.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = r; x.fillRect(-540, -960, 2160, 3840); }
+  for (const [X, Y, f, h] of toz) { x.fillStyle = `rgba(255,200,140,${.35 * Math.min(1, a) * h})`; x.beginPath(); x.arc(X + 30 * el(t * .5, f), Y - t * 14 * h, 2.4 * h, 0, 7); x.fill(); }
+  x.globalCompositeOperation = 'source-over';
+  x.globalAlpha = .1 + .9 * Math.min(1, a); kibrit(sol, y, .06, a, t, 0);
+  x.globalAlpha = .9 * oran(t, 2, 3.6) + .1 * Math.min(1, b); kibrit(sag, y, -.06 - .1 * yay(t - 4.2, .8, 3), b, t, 5);
+  x.globalAlpha = 1;
+};
+window.ses = ctx => { const o = oda(ctx);
+  for (const [z, d] of [[CAKIS, 1], [IKINCI, .8]]) { o.nefes(z - .32, {hz: 2600, son: 5200, sure: .36, duzey: .5 * d}); o.nefes(z, {hz: 500, son: 160, sure: .8, duzey: .9 * d, atak: .02}); }
+  o.nefes(CAKIS + .3, {hz: 420, son: 300, sure: 6.4, duzey: .1, atak: .5}); o.ton(IKINCI, {hz: 196, sure: 2.8, duzey: .16, atak: .3}); o.ton(IKINCI + .1, {hz: 294, sure: 2.7, duzey: .12, atak: .4});
+};
+</script>

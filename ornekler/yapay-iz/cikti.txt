@@ -1,0 +1,8 @@
+satır 1: [boş giriş] günümüzde
+satır 1: [süs mecazı] yolculuğa
+satır 3: [karşıtlık kalıbı] sadece bir malzeme değil, aynı zamanda
+satır 3: [rapor dili] çıkmaktadır
+satır 5: [boş kapanış] sonuç olarak
+satır 5: [rapor dili] taşımaktadır
+6 iz, 68 kelime, 100 kelimede 8.8
+çıkış: 1

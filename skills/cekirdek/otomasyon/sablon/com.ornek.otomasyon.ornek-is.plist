@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd kullanıcı ajanı örneği. Kurulmaz; yer tutucuları (KULLANICI, ornek) değiştirip
+  ~/Library/LaunchAgents/ altına kopyalanır. Komutlar: references/zamanlayicilar.md.
+  Dosya adı = Label + ".plist". Sır buraya yazılmaz: bu dosya düz metindir.
+  "- -gercek" bilerek yok: iş önce kuru çalışır; calisma.log okunduktan sonra
+  ProgramArguments'a calistir.sh'tan hemen sonra eklenir.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.ornek.otomasyon.ornek-is</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/KULLANICI/otomasyon/calistir.sh</string>
+    <string>--</string>
+    <string>/Users/KULLANICI/otomasyon/is.sh</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OTOMASYON_AD</key>
+    <string>ornek-is</string>
+    <key>OTOMASYON_ZAMAN_ASIMI</key>
+    <string>900</string>
+    <key>OTOMASYON_BILDIR</key>
+    <string>/Users/KULLANICI/otomasyon/bildir.sh</string>
+  </dict>
+
+  <!-- Her gün 07:05, makinenin yerel saatiyle. Uykudayken kaçan çalışmalar uyanınca tek çalışmada birleşir. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>5</integer>
+  </dict>
+
+  <!-- Sarmalayıcının kendi hataları (kullanım, kilit) buraya düşer; işin logu durum klasöründeki calisma.log'dadır. -->
+  <key>StandardOutPath</key>
+  <string>/Users/KULLANICI/Library/Logs/otomasyon/ornek-is.launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/KULLANICI/Library/Logs/otomasyon/ornek-is.launchd.log</string>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

@@ -1,0 +1,47 @@
+{
+ "ad": "murekkep-firca",
+ "baslik": "Mürekkep fırça",
+ "cizgi": {
+  "tip": "kalin",
+  "kalinlik": "fırça vuruşu: kıl ucunda kare yüksekliğinin %0,2'si, gövdede %2'ye kadar; tek vuruşta biter",
+  "incelme": "çok güçlü: giriş ince, gövde dolgun, çıkışta kuru fırça saçağı"
+ },
+ "bicim": "birkaç vuruşla ima; boşluk biçimin parçası; ayrıntı yerine jest",
+ "palet": {
+  "ozne": "#1B1B1F",
+  "golge": "#8B8780",
+  "fon": "#EFE8D8",
+  "vurgu": "#B5382A",
+  "cizgi": "#1B1B1F"
+ },
+ "en_cok_renk": 4,
+ "palet_notu": "siyah, 2 gri yıkama, tek kırmızı vurgu",
+ "golgeleme": "kademeli",
+ "golge_notu": "sulandırılmış mürekkep yıkaması, 2–3 gri kat; kenarı kâğıtta yayılır",
+ "doku": "emici kâğıt, kuru fırça çizikleri, mürekkep yayılması",
+ "fon_islemi": "boş kâğıt; uzak dağ ve sis tek soluk yıkama",
+ "goz_yuz": "göz tek nokta ya da kısa vuruş; yüz 3–4 vuruş; ifade duruştan",
+ "hareket": {
+  "kare": "karisik",
+  "kare_notu": "tutuş uzun, hamle birlerde",
+  "tutma": "uzun sessiz tutuş (12–36 kare), sonra tek hamle",
+  "smear": "vuruşun kendisi: hareket yönünde 1–2 kare kuru fırça izi",
+  "ikincil": "mürekkep damlası ve sıçrama; yıkama kenarı yavaşça yayılır",
+  "malzeme": "mürekkep: hızlı, kararlı, geri alınmaz; titrek düzeltme yok"
+ },
+ "en_iyi": "dövüş, doğa, şiir, tek figürlü dramatik an",
+ "en_kotu": "kalabalık diyalog, ayrıntılı mekân, sevimli komedi",
+ "istem_eki": "black ink brush painting on absorbent paper, calligraphic strokes that start thin, swell and end in dry-brush streaks, diluted grey ink washes, large empty paper areas, one small red accent, no color fills, no outlines around washes",
+ "bozulma": [
+  "Çizgi kalınlığı eşit (keçeli kalem görünümü)",
+  "Boşluk doldurulmuş, kâğıt görünmüyor",
+  "Birden çok renk ya da doygun dolgu var",
+  "Vuruşlar üst üste düzeltilmiş, tüylü kontur"
+ ],
+ "olcu": {
+  "cizgi_orani": [
+   0.01,
+   0.3
+  ]
+ }
+}

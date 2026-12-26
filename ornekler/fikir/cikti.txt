@@ -1,0 +1,7 @@
+satır 2: [ESKI] 176 gündür dokunulmamış (sınır 90): bu hafta yaz ya da tek cümle nedenle arşive al
+satır 3: [BICIM] biçim boş: sütun × biçim matrisinden bir biçim seç
+satır 3: [KANCA] kanca boş: 60 saniyede üç kanca yazılamıyorsa fikir hazır değil, tablodan çıkar
+satır 4: [TARIH] son dokunma "06.2030": YYYY-AA-GG olmalı
+satır 4: [YINELEME] aynı kanca satır 2'de de var: birini sil ya da açısını değiştir
+3 fikir, 5 bulgu
+çıkış: 1

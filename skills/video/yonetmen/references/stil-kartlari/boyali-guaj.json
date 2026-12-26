@@ -1,0 +1,41 @@
+{
+ "ad": "boyali-guaj",
+ "baslik": "Boyalı film (guaj)",
+ "cizgi": {
+  "tip": "yok",
+  "kalinlik": "kontur yok; kenar, iki boya kütlesinin buluştuğu yer",
+  "incelme": "yalnız göz kapağı, ağız gibi küçük yerde koyu fırça vuruşu"
+ },
+ "bicim": "kütle ve ışıkla kurulan yumuşak hacim; önce siluet, sonra ayrıntı; fırça darbesi biçimin yönünü izler",
+ "palet": {
+  "ozne": "#D9A066",
+  "golge": "#6B4A3A",
+  "fon": "#2F4A52",
+  "vurgu": "#F2D27A",
+  "cizgi": "#2A1E1C"
+ },
+ "en_cok_renk": 24,
+ "palet_notu": "sahne başına 3 ana renk + 1 vurgu, tonlarıyla",
+ "golgeleme": "boyali",
+ "golge_notu": "ton geçişi fırçayla; gölge renkli (ışığın karşıt sıcaklığında), kenarı yer yer yumuşak yer yer sert",
+ "doku": "görünür fırça izi ve kâğıt dişi; opak boya, üst üste katman",
+ "fon_islemi": "karakterle aynı boya; derinlik hava perspektifiyle (uzak olan soluk ve soğuk); ışık kaynağı sahnede görünür",
+ "goz_yuz": "göz birkaç fırça darbesi: koyu kütle + tek ışık noktası; ifade kaş ve göz kapağı kütlesinden; ağız çizgisi yumuşak",
+ "hareket": {
+  "kare": "ikiler",
+  "kare_notu": "ağır, yavaş sahnede üçler",
+  "tutma": "biçim sabit; doku her 2–3 karede hafifçe yeniden örneklenir (boya kaynaması)",
+  "smear": "yok; hız için 1–2 kare kuru fırça izi",
+  "ikincil": "saç ve kumaş 3–6 kare gecikir, ağır ve yumuşak",
+  "malzeme": "opak boya: yavaş hızlanır, yavaş durur; sert sıçrama bu dokuda sırıtır"
+ },
+ "en_iyi": "atmosferik öykü, masal, müzik klibi, duygusal sahne",
+ "en_kotu": "hızlı şakalı komedi, çok pozlu diyalog (her poz yeni tablo ister)",
+ "istem_eki": "gouache painted animation still, no outlines, forms built from opaque brush strokes, visible bristle texture and paper tooth, warm key light with cool colored shadows, soft atmospheric depth, painterly edges that vary between soft and hard",
+ "bozulma": [
+  "Karakterin çevresinde siyah kontur belirmiş",
+  "Yüzey pürüzsüz; plastik ya da 3B render gibi, fırça izi yok",
+  "Gölge gri ya da siyah, renkli değil",
+  "Karakter fondan başka dille boyanmış, yapıştırma gibi duruyor"
+ ]
+}

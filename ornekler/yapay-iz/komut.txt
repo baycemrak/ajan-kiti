@@ -1,0 +1,1 @@
+python3 skills/video/anlatim-atolyesi/betik/yapay_iz.py ornekler/yapay-iz/girdi.md --esik 3

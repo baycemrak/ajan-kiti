@@ -1,0 +1,16 @@
+ornekler/dagitim/girdi/Dockerfile:1: IGNORE .dockerignore yok: .git, .env ve yerel yapı çıktıları yapı bağlamına, `COPY . .` ile de imaja girer
+ornekler/dagitim/girdi/Dockerfile:1: KOK son aşamada USER yok: taban imaj kullanıcı tanımlamıyorsa süreç kök olarak çalışır; sabit UID'li kullanıcı oluştur ve USER ile geç
+ornekler/dagitim/girdi/Dockerfile:1: TABAN taban imaj etiketsiz ya da :latest (python): yapı günden güne değişir; sürüm etiketi ya da @sha256 özeti yaz
+ornekler/dagitim/girdi/Dockerfile:2: SIR ARG API_TOKEN: sır imajın katmanlarında ve geçmişinde kalır; yapıda `RUN --mount=type=secret`, çalışırken ortamdan ver
+ornekler/dagitim/girdi/Dockerfile:4: ONBELLEK `apt-get update` tek başına bir RUN'da: önbellekten eski paket listesi gelir; aynı RUN'da `&& apt-get install` ile birleştir
+ornekler/dagitim/girdi/Dockerfile:5: ONBELLEK bağımlılık kurulumu, bütün kaynağı kopyalayan satır 3'den sonra: her kod değişikliğinde yeniden kurulur; önce yalnız bildirim dosyasını kopyala
+ornekler/dagitim/girdi/Dockerfile:6: ADD ADD uzak URL'den sağlamasız indiriyor: içerik değişirse fark edilmez; --checksum=sha256:… ekle ya da dosyayı depoya/yapı bağlamına al
+ornekler/dagitim/girdi/compose.yml:2: SAGLIK servis web: port açıyor ama healthcheck yok — süreç ayakta, istek yanıtlamıyor olabilir; healthcheck ekle (imajda HEALTHCHECK varsa gerekçeyi yaz)
+ornekler/dagitim/girdi/compose.yml:2: YENIDEN servis web: restart yok (varsayılan `no`) — çöken ya da yeniden başlayan makinede servis kapalı kalır; `restart: unless-stopped` ya da gerekçe
+ornekler/dagitim/girdi/compose.yml:7: SIR servis web: ODEME_ANAHTARI düz yazı — depoda ve `docker inspect` çıktısında görünür; `${AD}` ile ortamdan ya da `secrets:` ile dosyadan ver
+ornekler/dagitim/girdi/compose.yml:8: SAGLIK servis web: depends_on koşulsuz — Compose bağımlılığın hazır olmasını değil yalnız başlamasını bekler; `condition: service_healthy` kullan
+ornekler/dagitim/girdi/compose.yml:10: SAGLIK servis db: port açıyor ama healthcheck yok — süreç ayakta, istek yanıtlamıyor olabilir; healthcheck ekle (imajda HEALTHCHECK varsa gerekçeyi yaz)
+ornekler/dagitim/girdi/compose.yml:10: YENIDEN servis db: restart yok (varsayılan `no`) — çöken ya da yeniden başlayan makinede servis kapalı kalır; `restart: unless-stopped` ya da gerekçe
+ornekler/dagitim/girdi/compose.yml:11: TABAN servis db: imaj etiketsiz ya da :latest (postgres:latest): her çekişte başka imaj gelebilir, geri alınacak sürüm belirsizleşir; sürüm etiketi ya da @sha256 özeti yaz
+Dockerfile 1 · iş akışı 0 · compose 1 · .env izleme denetimi yapıldı · 14 bulgu · 0 gerekçeyle kabul edildi
+çıkış: 1

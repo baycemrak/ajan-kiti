@@ -1,0 +1,12 @@
+7 satır · 1 ayrıştırılamadı · 3 hata satırı
+düzey: info 3 · error 3
+      3×  odeme saglayicisi yanit vermedi
+ornekler/log/girdi.jsonl:3  BICIM     1/7 satır (%14.3) JSON nesnesi değil: çok satırlı iz ya da düz metin ayrı satırlara bölünmüş; sorgulanamaz (satır 3)
+ornekler/log/girdi.jsonl:4  EKSIK     zaman alanı 1 satırda yok (satır 4)
+ornekler/log/girdi.jsonl:2  IZSIZ     3/3 hata satırında iz/istek kimliği yok: hatayı isteğe bağlayamazsın (satır 2, 5, 6)
+ornekler/log/girdi.jsonl:2  TEKRAR    aynı hata 3 kez, ilki bu satırda: odeme saglayicisi yanit vermedi (alarm var mı, yeniden deneme fırtınası mı?)
+ornekler/log/girdi.jsonl:1  SIR       hassas adlı alan dolu: eposta, 1 satır (satır 1)
+ornekler/log/girdi.jsonl:7  SIR       hassas adlı alan dolu: token, 1 satır (satır 7)
+6 bulgu
+Not: ileti özetleri kişisel veri içerebilir; çıktıyı rapora ya da başka modele taşımadan önce temizle.
+çıkış: 1

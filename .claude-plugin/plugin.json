@@ -1,0 +1,55 @@
+{
+  "name": "ajan-kiti",
+  "version": "1.0.0",
+  "displayName": "ajan-kiti",
+  "description": "Claude Code, Codex ve Antigravity için ortak skill kiti: kod disiplini (inceleme, denetim, hata ayıklama, plan, kanıt), SEO, web tasarımı, kodla video ve ses, YouTube/Instagram; uzman alt ajanlar.",
+  "author": {
+    "name": "baycemrak",
+    "url": "https://github.com/baycemrak"
+  },
+  "homepage": "https://github.com/baycemrak/ajan-kiti",
+  "repository": "https://github.com/baycemrak/ajan-kiti",
+  "keywords": [
+    "skills",
+    "agents",
+    "turkce",
+    "code-review",
+    "seo",
+    "video",
+    "youtube"
+  ],
+  "skills": [
+    "./skills/cekirdek/",
+    "./skills/seo/",
+    "./skills/tasarim/",
+    "./skills/video/",
+    "./skills/youtube/"
+  ],
+  "agents": [
+    "./agents/claude/canlandirici.md",
+    "./agents/claude/donusum-uzmani.md",
+    "./agents/claude/gelistirici.md",
+    "./agents/claude/goruntu-yonetmeni.md",
+    "./agents/claude/guvenlik-denetcisi.md",
+    "./agents/claude/hiz-muhendisi.md",
+    "./agents/claude/inceleyici.md",
+    "./agents/claude/istem-yazari.md",
+    "./agents/claude/izleyici.md",
+    "./agents/claude/kor-nokta-avcisi.md",
+    "./agents/claude/kurgucu.md",
+    "./agents/claude/kuskucu.md",
+    "./agents/claude/olgu-denetcisi.md",
+    "./agents/claude/oyunculuk-yonetmeni.md",
+    "./agents/claude/sanat-yonetmeni.md",
+    "./agents/claude/senarist.md",
+    "./agents/claude/ses-yonetmeni.md",
+    "./agents/claude/tasarim-direktoru.md",
+    "./agents/claude/trafik-uzmani.md",
+    "./agents/claude/urun-stratejisti.md",
+    "./agents/claude/yapim-amiri.md",
+    "./agents/claude/yapimci.md",
+    "./agents/claude/yaratici-stratejist.md",
+    "./agents/claude/yonetim-kurmayi.md",
+    "./agents/claude/yonetmen.md"
+  ]
+}

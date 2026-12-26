@@ -1,0 +1,16 @@
+YEM           ornekler/aciklama-cagri/girdi.txt:1  Beğenmeyi ve takip etmeyi unutmayın! Kaydet, sonra lazım olur.
+              beğeni isteği: karşılığı içerik olan tek istekle değiştir ya da sil
+YORUM_KAPISI  ornekler/aciklama-cagri/girdi.txt:3  Yoruma MAYA yaz, tarifi göndereyim.
+              içerik yorum yazmadan da açıkta mı (profil bağlantısı, sabit yorum)? Tek yol yorumsa Meta'nın kapı kuralına girer; mesaj yalnız resmî özel yanıtla, yorumu yazana tek mesaj
+KAPANIS       ornekler/aciklama-cagri/girdi.txt:4  İzlediğiniz için teşekkürler.
+              son saniye/satır isteğe ya da başa dönen cümleye ayrılır
+COK_ISTEK     ornekler/aciklama-cagri/girdi.txt:1  kaydet, takip, beğen, yorum
+              4 istek türü; içerik türüne uyan biri kalır
+ILK_SATIR     ornekler/aciklama-cagri/girdi.txt:1  Beğenmeyi ve takip etmeyi unutmayın! Kaydet, sonra lazım olur.
+              ilk satır isteğe değil kancaya ve aranan söze ayrılır; istek sona
+GENEL_ETIKET  ornekler/aciklama-cagri/girdi.txt:5  #fyp #keşfet #viral
+              konuyu söylemiyor; yerine konu etiketi ya da hiç
+SINIR         ornekler/aciklama-cagri/girdi.txt:5  6 etiket
+              Instagram gönderi başına en çok 5 etiket alıyor
+platform reels · istek: kaydet, takip, beğen, yorum · 7 bulgu · 0 gerekçeyle kabul edildi
+çıkış: 1

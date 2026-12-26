@@ -1,0 +1,8 @@
+aday 1 satır 2: [ACILIS] boş giriş: "merhaba arkadaşlar", "bugün sizlere evde ekşi maya nasıl yapılır onu adım adım anlatacağım"
+aday 1 satır 2: [GORUNTU] ilk karede ne görünüyor? Sesi kapalı izleyen yalnız bunu ve yazıyı alır
+aday 1 satır 2: [SOZ-UZUN] söz 13 kelime (üst sınır 12): konudan önceki her şeyi sil
+aday 1 satır 3: [YINELEME] ekran yazısının %100'i sözde var: yazı sözü yinelemesin, tamamlasın (sayı, sonuç, bedel)
+aday 2 satır 6: [CEVAP] sorudan sonra devam ediyor ("Çünkü mutfağınız soğuk."): cevabı veriyorsa sil, merak kanca bitince kalsın
+aday 2 satır 7: [YINELEME] ekran yazısının %100'i sözde var: yazı sözü yinelemesin, tamamlasın (sayı, sonuç, bedel)
+2 aday, 6 bulgu, 0 gerekçeli kabul
+çıkış: 1

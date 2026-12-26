@@ -1,0 +1,1 @@
+python3 skills/video/dudak-senkronu/betik/dudak.py cevir --metin "Bu kavanozun kapağını sabah yerde buldum." --sure 2.6 --fps 24 -o ornekler/dudak/duzeltilmis.json

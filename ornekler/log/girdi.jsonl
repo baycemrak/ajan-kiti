@@ -1,0 +1,7 @@
+{"ts":"2030-03-04T09:00:01Z","level":"info","msg":"siparis alindi","siparis_no":"S-1001","eposta":"ornek.kisi@example.com"}
+{"ts":"2030-03-04T09:00:02Z","level":"error","msg":"odeme saglayicisi yanit vermedi"}
+siparis S-1002 kaydedildi
+{"level":"info","msg":"kargo etiketi basildi","siparis_no":"S-1001"}
+{"ts":"2030-03-04T09:00:05Z","level":"error","msg":"odeme saglayicisi yanit vermedi"}
+{"ts":"2030-03-04T09:00:06Z","level":"error","msg":"odeme saglayicisi yanit vermedi"}
+{"ts":"2030-03-04T09:00:07Z","level":"info","msg":"giris","token":"abc123abc123abc123abc123"}

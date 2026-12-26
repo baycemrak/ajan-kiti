@@ -1,0 +1,76 @@
+# Her push ve PR'da, üç işletim sisteminin temiz makinesinde gerçek kurulum: kur.sh (Linux, macOS) ve kur.ps1
+# (Windows; PowerShell 7 ve Windows PowerShell 5.1) geçici bir dizine kurar, ikinci kez kurar, kaldırır; sonuç her
+# adımda dosyadan okunur (testler/test_kurulum.py). Dış araç kurucusunun plan ve kontrol kipleri de üç sistemde çalışır; gerçek klon
+# yalnız Linux'ta, en küçük araçla. Sır kullanmaz; klonlanan deponun hiçbir betiği çalıştırılmaz.
+name: kurulum
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kurulum-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  kurulum:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      # Windows konsolu Türkçe harfte çökmesin.
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python yorumlayıcısını bul
+        run: |
+          if python3 -c "" 2>/dev/null; then echo "PY=python3" >> "$GITHUB_ENV"; else echo "PY=python" >> "$GITHUB_ENV"; fi
+
+      - name: Kur, yeniden kur, kaldır (geçici dizine; kur.sh ya da kur.ps1, Windows'ta PowerShell 7)
+        run: $PY -m unittest -v testler.test_kurulum
+
+      - name: Aynı sınama Windows PowerShell 5.1 ile (README'deki powershell komutu)
+        if: runner.os == 'Windows'
+        env:
+          AJAN_KITI_PS: powershell
+        run: $PY -m unittest -v testler.test_kurulum
+
+      - name: Dış araç kurucusu testleri (ağsız)
+        run: $PY -m unittest -v testler.test_dis_araclar
+
+      - name: Dış araçlar, plan (hiçbir şey yazmaz)
+        env:
+          AJAN_KITI_DIS_DEPOLAR: ${{ runner.temp }}/dis-depolar
+        run: |
+          $PY araclar/dis_araclar.py
+          if [ -e "$AJAN_KITI_DIS_DEPOLAR" ]; then echo "plan kipi klasör açtı"; exit 1; fi
+
+      - name: Dış araçlar, gerçek klon (yalnız Linux, en küçük araç)
+        if: runner.os == 'Linux'
+        env:
+          AJAN_KITI_DIS_DEPOLAR: ${{ runner.temp }}/dis-depolar
+        run: |
+          $PY araclar/dis_araclar.py --kur video-use
+          test "$(git -C "$AJAN_KITI_DIS_DEPOLAR/video-use" rev-parse HEAD)" = 43cfc566833548093455c9d4a46bd69913b7e552
+          test ! -e "$AJAN_KITI_DIS_DEPOLAR/video-use/.venv"
+
+      - name: Dış araçlar, kontrol (temiz makinede eksik bekleniyor, çıkış 1)
+        env:
+          AJAN_KITI_DIS_DEPOLAR: ${{ runner.temp }}/dis-depolar
+        run: |
+          kod=0
+          $PY araclar/dis_araclar.py --kontrol || kod=$?
+          if [ "$kod" -ne 1 ]; then echo "beklenen çıkış 1, gelen $kod"; exit 1; fi

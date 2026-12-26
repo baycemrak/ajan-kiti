@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Kahve yolu</title><link rel="stylesheet" href="/kit/film.css"><style>#k { position: absolute; inset: 0; width: 100%; height: 100% }</style>
+<div id="film"><div id="sahne"><canvas id="k"></canvas></div></div>
+<script type="module">
+import {film} from '/kit/hareket.js'; import {duzHarita} from '/kit/harita.js';
+const f = film({sure: 6, gorunum: 'matbaa'});
+const h = duzHarita(document.getElementById('k'), {kamera: [[0, 15, 45, 16], [1.2, 15, 45, 16], [3.6, 28, 37, 36], [6, 30, 36, 38]], renk: {Yemen: [[.4, '--vurgu']], Turkey: [[3.4, '--ana']]},
+  yollar: [{rota: [[13.32, 43.25], [30.04, 31.24], [41.01, 28.98]], bas: 1.2, sure: 2.4}], yerler: [[13.32, 43.25, 'Moha', .3], [30.04, 31.24, 'Kahire', 2.2], [41.01, 28.98, 'İstanbul', 3.5]]});
+f.bekle(h.hazir).ciz(h.ciz);
+</script>

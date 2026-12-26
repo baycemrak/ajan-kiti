@@ -1,0 +1,41 @@
+{
+ "ad": "kil-stop-motion",
+ "baslik": "Kil / stop-motion görünümü",
+ "cizgi": {
+  "tip": "yok",
+  "kalinlik": "kontur yok; kenarı ışık ve gölge çizer",
+  "incelme": "yok"
+ },
+ "bicim": "elle yoğrulmuş tombul hacim; yüzeyde parmak izi; uzuvlar kalın, eklemler yumuşak",
+ "palet": {
+  "ozne": "#D9773D",
+  "golge": "#7A3F22",
+  "fon": "#2E3B4A",
+  "vurgu": "#E9D8A6",
+  "cizgi": "#2B1D16"
+ },
+ "en_cok_renk": 20,
+ "palet_notu": "karakter başına 3–4 kil rengi; set ayrı",
+ "golgeleme": "kademeli",
+ "golge_notu": "gerçek ışık: yumuşak hacim gölgesi + yere düşen gölge; parlama mat ve küçük",
+ "doku": "parmak izi, alet izi, hafif toz; malzeme mat",
+ "fon_islemi": "minyatür set: karton, kumaş, ahşap; sığ alan derinliği, tek ana ışık",
+ "goz_yuz": "göz boncuk ya da değişen kil disk; ağız değiştirilen parça seti (6–8 biçim); kaş ayrı kil şerit",
+ "hareket": {
+  "kare": "ikiler",
+  "kare_notu": "saniyede 12 poz",
+  "tutma": "hiç tam durmaz: yüzey her 2 karede hafifçe kaynar",
+  "smear": "yok; hız için biçim gerçekten uzatılır ya da çoğaltılır (1 kare)",
+  "ikincil": "az; kil ağırdır, salınım kısa sürer",
+  "malzeme": "kil: hacim korunur, ezilir ve geri toplanır; zamanlama `malzeme-hareketi.md` kil kartında"
+ },
+ "en_iyi": "sıcak çocuk içeriği, dokunsal komedi, nesne dönüşümü",
+ "en_kotu": "hızlı kesmeli aksiyon, ince çizgi isteyen mizah",
+ "istem_eki": "clay stop-motion look, hand-sculpted plasticine characters with visible fingerprints and tool marks, matte surface, real miniature set, single soft key light with cast shadows, shallow depth of field, no outlines",
+ "bozulma": [
+  "Yüzey pürüzsüz ve parlak (plastik 3B render)",
+  "Hareket birlerde, ipek gibi akıcı",
+  "Parmak izi dokusu karakterle birlikte kaymıyor, ekrana yapışık",
+  "Kontur çizgisi ya da düz boya alanı var"
+ ]
+}

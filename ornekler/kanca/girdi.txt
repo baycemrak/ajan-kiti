@@ -1,0 +1,7 @@
+# Konu: evde ekşi maya. İlk taslak.
+SOZ: Merhaba arkadaşlar, bugün sizlere evde ekşi maya nasıl yapılır onu adım adım anlatacağım.
+YAZI: Evde ekşi maya nasıl yapılır
+
+GORUNTU: Tezgâhta kavanoz, kapağı kapalı
+SOZ: Maya neden kabarmıyor? Çünkü mutfağınız soğuk.
+YAZI: Maya neden kabarmıyor çünkü soğuk

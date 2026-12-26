@@ -1,0 +1,47 @@
+{
+ "ad": "retro-duz",
+ "baslik": "Retro düz (sınırlı animasyon)",
+ "cizgi": {
+  "tip": "ince",
+  "kalinlik": "kısmi ve ince: yalnız gereken yerde, kare yüksekliğinin %0,2–0,4'ü; kontur dolgudan bilerek kayık",
+  "incelme": "az; kuru kalem ucu gibi kesik"
+ },
+ "bicim": "geometrik ve köşeli: üçgen gövde, dikdörtgen baş, çubuk bacak; perspektif düzleştirilmiş; oran abartılı",
+ "palet": {
+  "ozne": "#C4472D",
+  "golge": "#94321F",
+  "fon": "#E9D9A6",
+  "vurgu": "#2F7F86",
+  "cizgi": "#2B2622"
+ },
+ "en_cok_renk": 6,
+ "palet_notu": "sahne başına 4–5 renk; ten rengi de paletten",
+ "golgeleme": "duz",
+ "golge_notu": "gölge yok; derinlik renk bloklarının üst üste binmesiyle",
+ "doku": "kuru fırça ve sünger baskısı; dolgu kenarları tam kapanmaz",
+ "fon_islemi": "tek renk zemin üstünde birkaç eşya işareti; oda çizilmez, ima edilir (bir pencere, bir lamba)",
+ "goz_yuz": "nokta ya da kısa çizgi göz; ifade kaş açısı ve baş eğimiyle; ağız tek çizgi",
+ "hareket": {
+  "kare": "ikiler",
+  "kare_notu": "çoğu poz üçlerde",
+  "tutma": "uzun: 12–30 kare, yalnız konuşan parça oynar",
+  "smear": "1 kare, biçimi geometrik (uzamış üçgen)",
+  "ikincil": "neredeyse yok; yerine poz değişiminde 2 karelik yerleşme",
+  "malzeme": "kesilmiş karton gibi düz; esneme az, poz değişimi sert"
+ },
+ "en_iyi": "anlatıcılı açıklayıcı, hiciv, düşük bütçeli dizi",
+ "en_kotu": "ağırlık ve hacim isteyen aksiyon, duygusal yakın plan",
+ "istem_eki": "mid-century limited animation look, flat geometric shapes, angular stylized figures, thin partial outline deliberately offset from the color fill, dry brush and sponge texture, limited palette of five colors, minimal suggested background on a single color field, no shading",
+ "bozulma": [
+  "Kontur dolguyla kusursuz çakışıyor ve her yeri kapatıyor",
+  "Fon ayrıntılı, perspektifli oda olmuş",
+  "Geçişli gölge ya da hacim veren ışık eklenmiş",
+  "Karakter tutuşta sürekli kıpırdıyor"
+ ],
+ "olcu": {
+  "ayrik_renk": [
+   2,
+   40
+  ]
+ }
+}

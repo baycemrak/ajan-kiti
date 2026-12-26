@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Harita stilleri</title><link rel="stylesheet" href="/kit/film.css">
+<style>canvas { position: absolute; inset: 0; width: 100%; height: 100% } #ad { position: absolute; left: calc(var(--b) * 6); top: calc(var(--b) * 14); padding: .2em .6em; background: #111; color: #fff; font: 700 calc(var(--b) * 4.6)/1.2 var(--govde-yazi) }</style>
+<div id="film"><div id="sahne"></div><div id="ad"></div></div>
+<script type="module">
+// Aynı kahve yolu, her stilde 2 sn. Hepsini tek panoda görmek için: render.mjs pano ornek/harita-stiller.html --an 1.9,3.9,5.9,7.9,9.9,11.9,13.9,15.9,17.9
+import {film} from '/kit/hareket.js'; import {duzHarita} from '/kit/harita.js'; import {STILLER} from '/kit/harita-stil.js';
+const adlar = Object.keys(STILLER), D = 2, f = film({sure: adlar.length * D, gorunum: 'matbaa'}), sahne = document.getElementById('sahne'), ad = document.getElementById('ad');
+const H = adlar.map(stil => { const tuval = sahne.appendChild(document.createElement('canvas')); return {tuval, ...duzHarita(tuval, {stil, kamera: [[0, 15, 45, 16], [.3, 15, 45, 16], [1.3, 28, 37, 36], [2, 30, 36, 38]], renk: {Yemen: [[.1, 'vurgu']], Turkey: [[1.1, 'vurgu2']]},
+  yollar: [{rota: [[13.32, 43.25], [30.04, 31.24], [41.01, 28.98]], bas: .3, sure: 1}], yerler: [[13.32, 43.25, 'Moha', .1], [30.04, 31.24, 'Kahire', .7], [41.01, 28.98, 'İstanbul', 1.2]]})}; });
+window.FILM.kesmeler = adlar.slice(1).map((_, i) => (i + 1) * D);
+f.bekle(Promise.all(H.map(h => h.hazir))).ciz(t => { const n = Math.min(adlar.length - 1, Math.floor(t / D)); H.forEach((h, i) => { h.tuval.style.display = i === n ? '' : 'none'; }); H[n].ciz(t - n * D); ad.textContent = adlar[n]; });
+</script>

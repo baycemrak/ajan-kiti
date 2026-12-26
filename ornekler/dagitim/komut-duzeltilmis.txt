@@ -1,0 +1,1 @@
+python3 skills/cekirdek/dagitim/betik/dagitim_denetle.py ornekler/dagitim/duzeltilmis

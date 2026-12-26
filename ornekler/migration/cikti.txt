@@ -1,0 +1,7 @@
+ornekler/migration/girdi.sql:2: [lock-timeout-yok] ALTER TABLE kilidi beklerken arkasındaki bütün sorguları bekletir; önce SET lock_timeout
+ornekler/migration/girdi.sql:3: [index-kilit] CREATE INDEX yazmayı index bitene kadar kilitler; CONCURRENTLY kullan (işlem bloğu dışında)
+ornekler/migration/girdi.sql:4: [drop] geri alınamaz veri kaybı; önce kodun okumadığını kanıtla, yedeği geri okuyarak doğrula, ayrı dağıtımda çalıştır
+ornekler/migration/girdi.sql:5: [where-yok] WHERE yok, tablonun tamamı etkilenir; anahtar aralığıyla parçala
+ornekler/migration/girdi.sql:6: [tip-degisimi] tip değişimi tabloyu ve indexleri ACCESS EXCLUSIVE altında yeniden yazabilir; yeni kolon + doldurma + geçiş
+1 dosya, 5 bulgu
+çıkış: 1

@@ -1,0 +1,47 @@
+{
+ "ad": "tebesir-karatahta",
+ "baslik": "Tebeşir / kara tahta",
+ "cizgi": {
+  "tip": "kalin",
+  "kalinlik": "tebeşir çizgisi, kare yüksekliğinin %0,5–0,9'u; kenarı kırıklı",
+  "incelme": "basınçla: başta dolgun, sonda soluk; yer yer kopar"
+ },
+ "bicim": "çubuk ve kontur figür; dolgu yok ya da tarama; şema, ok ve yazıyla yan yana",
+ "palet": {
+  "ozne": "#F1EEE4",
+  "golge": "#9FB0A8",
+  "fon": "#24332E",
+  "vurgu": "#F2C14E",
+  "cizgi": "#F1EEE4"
+ },
+ "en_cok_renk": 5,
+ "palet_notu": "beyaz + en çok 3 renkli tebeşir",
+ "golgeleme": "duz",
+ "golge_notu": "gölge yok; hacim gerekirse seyrek tebeşir taraması",
+ "doku": "tebeşir tozu, silinmiş izin hayaleti, tahta greni",
+ "fon_islemi": "koyu yeşil ya da kara tahta, silgi izleri; mekân çizilmez",
+ "goz_yuz": "iki nokta göz, tek yay ağız; ifade kaş çizgisiyle; yüz ayrıntısı en az",
+ "hareket": {
+  "kare": "ucler",
+  "kare_notu": "saniyede 8 çizim",
+  "tutma": "çizgi her 3 karede yeniden çizilmiş gibi titrer (kontur kaynaması)",
+  "smear": "yok; silinip yeniden çizilir, arkada soluk iz kalır",
+  "ikincil": "tebeşir tozu düşer; silinen çizginin hayaleti 6–12 kare kalır",
+  "malzeme": "tebeşir: çizilir ve silinir; nesne kaymaz, yeniden çizilir"
+ },
+ "en_iyi": "açıklayıcı, okul ve bilim konusu, sayı ve şema",
+ "en_kotu": "duygu ağırlıklı öykü, renkli dünya, uzun süre (göz yorar)",
+ "istem_eki": "white chalk drawing on a dark green chalkboard, rough broken chalk line with dusty edges, outline figures without fill, sparse chalk hatching, faint erased smudges, at most three colored chalks, no lighting effects",
+ "bozulma": [
+  "Çizgi pürüzsüz ve tam opak (neon ya da vektör çizgi)",
+  "Dolgu düz renkle kapatılmış",
+  "Tahtada silgi izi ve toz yok; zemin temiz düz renk",
+  "Çizgi kareler arasında hiç titremiyor"
+ ],
+ "olcu": {
+  "ayrik_renk": [
+   2,
+   60
+  ]
+ }
+}

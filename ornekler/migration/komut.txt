@@ -1,0 +1,1 @@
+python3 skills/cekirdek/migration-guvenligi/betik/riskli_sql.py ornekler/migration/girdi.sql

@@ -1,0 +1,24 @@
+// Hareketli ışık zeminleri ve ısı yazısı (WebGL). Hepsi t'nin saf işlevidir.
+const GLSL = {
+  ipek: 'float v=0.;vec2 q=p*1.6;for(int i=0;i<5;i++){float f=float(i);q+=vec2(sin(q.y*1.7+t*.35+f*1.3),cos(q.x*1.3-t*.28+f))*.45;v+=abs(.09/(sin(q.x+q.y*.6+f*.9)+1.15));}v=clamp(v*.42,0.,1.);k=mix(mix(A,B,smoothstep(.12,.55,v)),C,smoothstep(.6,1.,v));',
+  sivi: 'vec2 q=p;for(int i=0;i<4;i++)q+=.55*vec2(g(q*1.2+t*.12),g(q*1.2+9.-t*.1))-.27;float v=g(q*1.5),w=g(q*2.4+4.);k=mix(mix(A,B,smoothstep(.3,.72,v)),C,smoothstep(.62,.9,w)*.8);',
+  huzme: 'vec2 q=p-vec2(-.7,1.15);float a=atan(q.x,-q.y),d=length(q);float v=g(vec2(a*7.+t*.12,t*.05))*g(vec2(a*17.-t*.09,3.));v=smoothstep(.1,.6,v)*exp(-d*.55)*smoothstep(1.5,.2,abs(a-.45));k=mix(A,B,clamp(v*1.3,0.,1.))+C*v*v*.5;',
+  dalga: 'float v=0.;for(int i=0;i<9;i++){float f=float(i);float y=p.y+.9-f*.22+sin(p.x*(1.6+f*.22)+t*(.5+f*.07)+f*2.)*.13;v+=smoothstep(.012,.0,abs(y))*.8+smoothstep(.25,0.,abs(y))*.07;}k=mix(A,mix(B,C,clamp(p.y*.5+.5,0.,1.)),clamp(v,0.,1.));',
+  isi: 'float y=texture2D(m,vec2(u.x,u.y)).r,e=texture2D(m,u+vec2((g(u*vec2(9.,5.)-vec2(0.,t*1.4))-.5)*.02,-.022*g(u*6.+vec2(0.,-t)))).r;float v=clamp(max(y*.92,e*.8)+(g(u*vec2(14.,9.)-vec2(0.,t*1.1))-.5)*.35*e,0.,1.);k=v<.34?mix(A,B,v/.34):v<.72?mix(B,C,(v-.34)/.38):mix(C,vec3(1.,.97,.88),(v-.72)/.28);',
+};
+const renk = h => { const c = document.createElement('canvas').getContext('2d', {willReadFrequently: true}); c.fillStyle = h; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255); };
+/** isik(tuval, 'ipek' | 'sivi' | 'huzme' | 'dalga' | 'isi', {renkler: [zemin, orta, parlak], metin, yazi}) → ciz(t). 'isi' metin ister. */
+export function isik(tuval, tur, {renkler, metin, yazi = '900 200px Archivo'} = {}) {
+  if (!GLSL[tur]) throw new Error('ışık türü yok: ' + tur + '. Olanlar: ' + Object.keys(GLSL).join(', ')); if (tur === 'isi' && !metin) throw new Error("'isi' metin ister");
+  const s = getComputedStyle(tuval), R = (renkler ?? ['--zemin', '--ana', '--vurgu'].map(k => s.getPropertyValue(k).trim())).map(renk), en = tuval.width = tuval.clientWidth * devicePixelRatio, boy = tuval.height = tuval.clientHeight * devicePixelRatio;
+  const w = tuval.getContext('webgl', {preserveDrawingBuffer: true, antialias: false}); if (!w) throw new Error('WebGL açılmadı'); const p = w.createProgram();
+  const ek = (y, k) => { const h = w.createShader(y); w.shaderSource(h, k); w.compileShader(h); if (!w.getShaderParameter(h, w.COMPILE_STATUS)) throw new Error(w.getShaderInfoLog(h)); w.attachShader(p, h); };
+  ek(w.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+  ek(w.FRAGMENT_SHADER, `precision highp float;uniform vec2 r;uniform float t;uniform vec3 A,B,C;uniform sampler2D m;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float g(vec2 p){return n(p)*.55+n(p*2.1+3.)*.3+n(p*4.3+7.)*.15;}
+void main(){vec2 u=gl_FragCoord.xy/r,p=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);vec3 k;${GLSL[tur]}k+=(h(gl_FragCoord.xy)-.5)/90.;gl_FragColor=vec4(k,1.);}`);
+  w.linkProgram(p); w.useProgram(p); w.viewport(0, 0, en, boy); w.bindBuffer(w.ARRAY_BUFFER, w.createBuffer()); w.bufferData(w.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), w.STATIC_DRAW); w.enableVertexAttribArray(0); w.bindAttribLocation(p, 0, 'a'); w.vertexAttribPointer(w.getAttribLocation(p, 'a'), 2, w.FLOAT, false, 0, 0);
+  const U = a => w.getUniformLocation(p, a); w.uniform2f(U('r'), en, boy); 'ABC'.split('').forEach((a, i) => w.uniform3fv(U(a), R[i])); const zaman = U('t'); let dolu = tur !== 'isi';
+  const doku = () => { const c = document.createElement('canvas'), x = c.getContext('2d'), sat = metin.split('\n'); c.width = en; c.height = boy; x.fillRect(0, 0, en, boy); x.font = yazi; const o = Math.min(boy * .8 / sat.length, ...sat.map(l => en * .86 / x.measureText(l).width)) * parseFloat(yazi.match(/([\d.]+)px/)[1]); x.font = yazi.replace(/[\d.]+px/, o + 'px'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
+    for (const b of [o * .16, o * .05, o * .012]) { x.filter = `blur(${b}px)`; x.globalAlpha = b > o * .1 ? .5 : .75; sat.forEach((l, i) => x.fillText(l, en / 2, boy / 2 + (i - (sat.length - 1) / 2) * o)); } w.bindTexture(w.TEXTURE_2D, w.createTexture()); w.pixelStorei(w.UNPACK_FLIP_Y_WEBGL, true); w.texImage2D(w.TEXTURE_2D, 0, w.RGBA, w.RGBA, w.UNSIGNED_BYTE, c); for (const [a, b] of [[w.TEXTURE_WRAP_S, w.CLAMP_TO_EDGE], [w.TEXTURE_WRAP_T, w.CLAMP_TO_EDGE], [w.TEXTURE_MIN_FILTER, w.LINEAR]]) w.texParameteri(w.TEXTURE_2D, a, b); dolu = true; };
+  return t => { if (!dolu) doku(); w.uniform1f(zaman, t); w.drawArrays(w.TRIANGLES, 0, 3); };
+}

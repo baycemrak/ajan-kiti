@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Uçuş</title><link rel="stylesheet" href="/kit/film.css"><style>#k { position: absolute; inset: 0; width: 100%; height: 100% } #u { position: absolute; left: 8%; top: 9%; font-size: calc(var(--b)*9) } #sahne { font-size: calc(var(--b)*4) }</style>
+<div id="film"><div id="sahne"><canvas id="k"></canvas><div class="baslik" id="u">0 km</div></div></div>
+<script type="module">
+import {film} from '/kit/hareket.js'; import {ucus} from '/kit/harita.js';
+const f = film({sure: 9, gorunum: 'gece-vapuru'});
+const h = ucus(document.getElementById('k'), {rota: [[41.01, 28.98, 'İstanbul'], [35.69, 51.39, 'Tahran'], [28.61, 77.21, 'Delhi']], bas: .8, sure: 7, kamera: [[0, 'uzay'], [1.6, 'takip'], [4.6, 'yan'], [6.6, 'uzay']], vurgu: {Turkey: '--ana'}});
+f.bekle(h.hazir).ciz(h.ciz).sayac('#u', .8, {son: Math.round(h.km), sure: 7, ek: ' km', e: k => k * k * (3 - 2 * k)});
+</script>

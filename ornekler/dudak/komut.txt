@@ -1,0 +1,1 @@
+python3 skills/video/dudak-senkronu/betik/dudak.py denetle ornekler/dudak/girdi.json --metin "Bu kavanozun kapağını sabah yerde buldum." --fps 24

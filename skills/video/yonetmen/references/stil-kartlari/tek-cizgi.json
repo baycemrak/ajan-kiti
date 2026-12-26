@@ -1,0 +1,41 @@
+{
+ "ad": "tek-cizgi",
+ "baslik": "Tek çizgi / minimal",
+ "cizgi": {
+  "tip": "ince",
+  "kalinlik": "tek, sabit kalınlıkta çizgi, kare yüksekliğinin %0,25–0,45'i; mümkünse kalem kalkmadan",
+  "incelme": "yok"
+ },
+ "bicim": "sürekli kontur; iç ayrıntı en az; biçim boşlukla tamamlanır",
+ "palet": {
+  "ozne": "#F5F1E8",
+  "golge": "#F5F1E8",
+  "fon": "#F5F1E8",
+  "vurgu": "#D9482B",
+  "cizgi": "#141414"
+ },
+ "en_cok_renk": 3,
+ "palet_notu": "zemin, çizgi, tek vurgu",
+ "golgeleme": "duz",
+ "golge_notu": "gölge ve dolgu yok; en çok tek vurgu lekesi",
+ "doku": "yok ya da çok hafif kâğıt greni",
+ "fon_islemi": "boş; mekân aynı çizginin devamı (ufuk, masa kenarı)",
+ "goz_yuz": "göz nokta ya da çizginin küçük ilmeği; yüz 3–5 işaret; çoğu zaman profil",
+ "hareket": {
+  "kare": "birler",
+  "kare_notu": "çizgi birlerde kendini çizer; figürün pozu ikilerde",
+  "tutma": "çizim bitince 8–16 kare durur",
+  "smear": "yok; hareketi çizginin ucu taşır",
+  "ikincil": "çizgi ucunda hafif gecikme, köşede yavaşlama",
+  "malzeme": "tel ya da ip: kopmaz; bir biçimin sonu ötekinin başı olur"
+ },
+ "en_iyi": "müzik klibi, zarif açıklayıcı, geçiş ve açılış",
+ "en_kotu": "kalabalık sahne, hızlı kesme, küçük ekranda ince ayrıntı",
+ "istem_eki": "minimal continuous single-line drawing, one unbroken line of uniform weight, no fill, no shading, large empty background, a single small accent color spot",
+ "bozulma": [
+  "Çizgi kalınlığı değişiyor ya da çizgi kopuk kopuk",
+  "Dolgu ya da gölge eklenmiş",
+  "Birden çok çizgi rengi var",
+  "Kadraj dolu, boşluk kalmamış"
+ ]
+}

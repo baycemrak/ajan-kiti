@@ -1,0 +1,17 @@
+@font-face { font-family: Archivo; src: url(yazi/Archivo.woff2); font-weight: 100 900; font-stretch: 62% 125% }
+@font-face { font-family: Fraunces; src: url(yazi/Fraunces.woff2); font-weight: 100 900 }
+@font-face { font-family: Inter; src: url(yazi/Inter.woff2); font-weight: 100 900 }
+/* --b: kısa kenarın yüzde biri. Bütün ölçüler bununla yazılır, film üç biçimde de aynı okunur. */
+* { box-sizing: border-box } body { margin: 0; overflow: hidden; text-rendering: geometricPrecision }
+#film, [data-gorunum] { background: var(--doku), var(--zemin); color: var(--yazi); font: 400 calc(var(--b) * 5)/1.35 var(--govde-yazi) }
+#film { position: relative; width: var(--en); height: var(--boy); overflow: hidden }
+#sahne { position: absolute; inset: 0; transform-origin: 0 0 }
+.sahne { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--b) * 8); gap: calc(var(--b) * 4) }
+.dikey .sahne { padding-block: calc(var(--b) * 14) calc(var(--b) * 34) }
+.baslik { font: var(--agirlik) calc(var(--b) * 14.5)/1 var(--baslik-yazi); letter-spacing: -.02em; margin: 0; text-wrap: balance; text-shadow: var(--isilti) }
+.kart { background: var(--kart); border-radius: var(--kose); padding: calc(var(--b) * 5) }
+.ana { color: var(--ana) } .vurgu { color: var(--vurgu) } .kucuk { font-size: calc(var(--b) * 3.8) }
+.dugme { display: inline-block; align-self: start; background: var(--ana); color: var(--zemin); border-radius: var(--kose); padding: .6em 1.2em; font-weight: 700 }
+[data-parca] { display: inline-block; white-space: pre } [data-imlec] { position: absolute; left: 0; top: 0; z-index: 50; width: calc(var(--b) * 7); overflow: visible }
+.altyazi { position: absolute; z-index: 60; left: 50%; bottom: calc(var(--b) * 6); translate: -50% 0; width: max-content; max-width: 84%; padding: .25em .6em; border-radius: calc(var(--b) * 1.2); background: var(--kart); color: var(--yazi); font: 700 calc(var(--b) * 5.4)/1.25 var(--govde-yazi); text-align: center; text-wrap: balance }
+.dikey .altyazi { bottom: calc(var(--b) * 36) } .altyazi .simdi { color: var(--ana) }

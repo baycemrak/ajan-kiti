@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Açılış cümlesi denetimi</title><link rel="stylesheet" href="/kit/film.css">
+<style>
+/* Gövde yazısı kitin kendi yazı tipi: her makinede aynı kare çıksın diye sistemin eş aralıklı yazısı kullanılmaz. */
+#sahne { font-family: 'Inter' }
+.etiket { font-size: calc(var(--b)*4.4); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ana) }
+.soz { font-size: calc(var(--b)*6.2); line-height: 1.3 }
+#kart2 { display: flex; align-items: center; gap: calc(var(--b)*6) }
+.sayi { font: 800 calc(var(--b)*30)/1 'Inter'; color: var(--vurgu) }
+.cipler { display: flex; flex-wrap: wrap; gap: calc(var(--b)*2.2) }
+.cip { border: calc(var(--b)*.5) solid var(--vurgu); color: var(--yazi); border-radius: var(--kose); padding: .3em .7em; font-size: calc(var(--b)*4.6); font-weight: 700 }
+#dug { font-size: calc(var(--b)*6.2) }
+</style>
+<div id="film"><div id="sahne">
+  <section class="sahne" id="s1">
+    <h1 class="baslik" id="b1" data-m="b1"></h1>
+    <div class="kart" id="kart1"><div class="etiket" data-m="e1"></div><div class="soz"><span id="v1" data-m="k1a"></span><span data-m="k1b"></span></div></div>
+  </section>
+  <section class="sahne" id="s2">
+    <div class="kart" id="kart2"><div class="sayi" id="say">0</div><div><div class="soz" data-m="k2"></div><div class="etiket" data-m="e2"></div></div></div>
+    <div class="cipler"><span class="cip">ACILIS</span><span class="cip">GORUNTU</span><span class="cip">SOZ-UZUN</span><span class="cip">YINELEME ×2</span><span class="cip">CEVAP</span></div>
+  </section>
+  <section class="sahne" id="s3">
+    <h2 class="baslik" id="b3" data-m="b3"></h2>
+    <div class="kart" id="kart3"><div class="etiket" data-m="e3"></div><div class="soz" data-m="k3"></div></div>
+    <div class="dugme" id="dug" data-m="d3"></div>
+  </section>
+</div></div>
+<script type="module">
+import {film} from '/kit/hareket.js';
+// Metinler ornekler/kanca/ altındaki girdi ve kayıtlı çıktıdan alınmıştır: "2 aday, 6 bulgu" ve "1 aday, 0 bulgu".
+const f = film({sure: 10, bicim: 'yatay', gorunum: 'laboratuvar', metin: {tr: {
+  b1: 'Bu açılış kaç bulgu verir?', e1: 'ilk taslak · söz',
+  k1a: '“Merhaba arkadaşlar,', k1b: ' bugün sizlere evde ekşi maya nasıl yapılır onu adım adım anlatacağım.”',
+  k2: 'bulgu, iki adayda', e2: 'kanca.py · çıkış 1',
+  b3: 'İkinci taslak', e3: 'söz',
+  k3: '“Bu kavanozu dolaba koymadım, sabah kapağını yerde buldum.”', d3: '0 bulgu · çıkış 0'}}});
+f.giris('#b1', .1, {tur: 'carp', parca: 'kelime'}).giris('#kart1', .5, {tur: 'yuksel'}).vurgula('#v1', 2.4).cikis('#b1', 4.3, {tur: 'yuksel', sure: .4})
+ .tasi('#kart1', '#kart2', 4.5).sayac('#say', 5.1, {son: 6, sure: 1, e: k => k}).giris('.cip', 5.1, {tur: 'yuksel', gecikme: .2}).sarsinti(6.1, .6)
+ .cikis('#s2', 6.6, {tur: 'buyu', sure: .35}).giris('#b3', 7, {tur: 'maske'}).giris('#kart3', 7.3, {tur: 'yuksel'}).giris('#dug', 8.2, {tur: 'buyu'})
+ .kamera([[0, [.5, .5], 1], [5.1, [.5, .5], 1], [6.1, [.5, .5], 1.05], [6.6, [.5, .5], 1.05], [7.1, [.5, .5], 1]], {el: 0});   // el titremesi kapalı: GIF'te her kareyi değiştirip dosyayı iki katına çıkarıyor (1,16 MB → 0,55 MB)
+window.izle = ['#kart1', '#kart3', '#dug'];
+window.kadrajda = [{sec: '#kart1', bas: 1.2, son: 4.4, tam: true}, {sec: '#kart3', bas: 8.1, son: 10, tam: true}, {sec: '#dug', bas: 9, son: 10, tam: true}];
+</script>

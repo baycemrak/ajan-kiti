@@ -1,0 +1,1 @@
+python3 skills/cekirdek/gozlemlenebilirlik/betik/log_denetle.py log ornekler/log/duzeltilmis.jsonl --tekrar 3
