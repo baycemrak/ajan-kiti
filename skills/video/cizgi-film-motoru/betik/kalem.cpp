@@ -82,7 +82,7 @@ int cizgi(unsigned char *px, int w, int h, const double *pts, const double *r, i
     for (int j = 0; j < n; j++) {
         if (r[j] <= 0) continue;
         cairo_new_sub_path(c);
-        cairo_arc(c, pts[2 * j], pts[2 * j + 1], r[j], 0, 6.283185307179586);
+        cairo_arc_negative(c, pts[2 * j], pts[2 * j + 1], r[j], 6.283185307179586, 0);  // dörtgenlerle aynı yön: ters sarım örtüşmeyi boşaltır
         cairo_close_path(c);
     }
     renk(c, rgba);

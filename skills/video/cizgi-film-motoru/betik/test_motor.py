@@ -136,6 +136,14 @@ class Motor(unittest.TestCase):
         self.assertEqual(tuple(t.rgb()[150, 320]), (255, 255, 255))
         np.testing.assert_allclose(h.nokta('ayak', x=200, y=280, boy=200), (200, 280))
 
+    def test_cizgi_delik_birakmaz(self):
+        for uclar in ([(20, 30), (80, 30)], [(80, 30), (20, 30)], [(20, 10), (50, 50), (80, 10)]):   # iki yön ve dönüş
+            t = cf.Tuval(100, 60)
+            t.temizle('#ffffff')
+            t.cizgi(np.array(uclar, float), np.full(len(uclar), 8.), '#000000')
+            for x, y in uclar:                               # uç dairesi ile gövdenin örtüştüğü yer dolu olmalı
+                self.assertLess(t.px[y - 3:y + 4, x - 3:x + 4, :3].max(), 10, (uclar, x, y))
+
     def test_ezme_hacmi_korur_ve_ayak_yerinde_kalir(self):
         h = self.hucre()
         for ez in (.8, 1., 1.25):
