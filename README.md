@@ -147,7 +147,7 @@ her oturumda yüklenir. Gerisi yalnız iş ona uyduğunda açılır.
 | --- | --- |
 | Yönetim (giriş noktası) | `yonetmen`: defter, plan listesi, 14 çizim stil kartı, aday turnuvası, denetim |
 | Anlatım ve metin | `dopamin` (tutma, ritim) · `anlatim-atolyesi` (33 rehber, yapay iz sayacı) |
-| Kodla film | `film-atolyesi` · `nesne-filmi` · `tek-plan-hareket` · `vox-explainer` · `el-cizimi-animasyon` · `gbro-collage-broll` · `lemo-opuscar` |
+| Kodla film | `film-atolyesi` · `nesne-filmi` · `tek-plan-hareket` · `vox-explainer` · `el-cizimi-animasyon` · `gbro-collage-broll` · `lemo-opuscar` · `huashu-motion` (ürün ve kampanya filmi) |
 | HyperFrames ve Remotion | `hyperframes` (+ `-cli` · `-registry` · `media-use` · `reverse-any-video` · `style-sampling` · `slideshow` · `remotion-to-hyperframes` · `figma`) · `remotion-rehberi` · `video-shotcraft` |
 | 3B | `blender-3d` (96 rehber) · `visualize` (kesiti açılan etkileşimli mekanizma) · `cartoon-3d-short` (2B karakter, 3B dünya) · `sprite-in-the-round` (pikselden dönen model) |
 | Görsel/video modeli istemi | `boyali-kisa-film` |

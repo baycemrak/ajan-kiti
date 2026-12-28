@@ -26,6 +26,7 @@ adresi `https://` ile başlamayan satır reddedilir.
 | Depo | İsteyen skill | Klondan sonra elle atılacak adım | Dikkat |
 |---|---|---|---|
 | earshot | `earshot`, `real-sound` | Klonda `python3.12 -m venv .venv && .venv/bin/pip install -e .` (skill'ler `.venv/bin/earshot` bekler). Dinleme komutları `[listen]` ekini ister: ~2,2 GB model, ayrı karar | — |
+| huashu-motion | `huashu-motion` | Yok (Node 22+, ffmpeg, Chrome) | Müzik ve çalgı paketleri isteğe bağlı iner |
 | lemo-opuscar | `lemo-opuscar` | Kabuk profiline `export LEMO_OPUSCAR_HOME=<klon>`; paketler için skill'in `scripts/setup.sh deps` betiği (npm, pip, Playwright indirir) | Stil belgeleri CC BY-NC 4.0: ticari olmayan |
 | OpenMontage | `openmontage` | O klasörde ayrı oturum; `pip install -r requirements.txt` ve `remotion-composer` içinde `npm install`. Bu kitte kurulup çalıştırılmadı | AGPL-3.0 |
 | video-shotcraft | `video-shotcraft` | İlk gerçek işte klonda `npm install` | Remotion 3 kişiden büyük ekipte ücretli; depodaki Mixkit müzikleri ayrı lisanslı |
@@ -45,6 +46,7 @@ Windows'ta sanal ortam yolu `.venv\Scripts\` olur; skill notlarındaki `.venv/bi
 | OmniVoice | VoiceStudio'nun ses modeli | `voicestudio` | [k2-fsa/OmniVoice](https://github.com/k2-fsa/OmniVoice) | Ağırlıklar CC-BY-NC (ticari olmayan) |
 | Motion | Web arayüzü animasyonu | `web-ui-standard` | [motion.dev](https://motion.dev) | Kaynağına bak |
 | ElevenLabs MCP | Onaylı metnin son sesi | — | [elevenlabs/elevenlabs-mcp](https://github.com/elevenlabs/elevenlabs-mcp) (c6dc168) | MIT; hizmet ücretli, anahtar kite yazılmaz |
+| Huashu Motion | Ürün ve kampanya tanıtım filmi | `huashu-motion` | [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) (eae3d7f) | MIT; GSAP kendi lisansında |
 | Lemo-Opuscar | Hazır film stilleri | `lemo-opuscar` | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (439b98a) | Kendi lisansı |
 | OpenMontage | Arşiv görüntüsünden montaj | `openmontage` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (ba0f204) | AGPL-3.0 |
 | earshot | Kodla ses efekti | `earshot` | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (7a7f7c5) | MIT |
