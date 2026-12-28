@@ -21,9 +21,25 @@ Laf yetiştirme gülümsetir, durum güldürür (bir denemede 24 kısa sözlü e
 
 Sınama: kuralı bir cümlede yazabiliyor musun? · Sahnede biri "nasıl yani, saçmalama" diyorsa sil, yerine kuralın içinden cevap koy. · Âdeti Türkiye'de yaşayan herkes tanıyor mu? · Son vuruş kuralın en pahalı sonucu mu, yoksa ilk şakanın tekrarı mı?
 
+## 1c. Alt hikâye: görünen işin altındaki gizli dert
+
+Laf düellosu tek katlıdır: yüzsüz cevap verir, seyirci bir kez güler, altı boştur. Katmanlı komedide yüzsüzlüğün **bir sebebi** vardır; seyirci onu sonda kendisi bulur ve baştaki her satır ikinci kez güldürür. Kullanıcı bunu istemeden sen çıkarırsın:
+
+1. **Arşivi tara.** Bu karakterin geçtiği eski metinler, reddedilen sürümler, mezarlık, karakter ve mekân dosyaları. Her olgu bir satır: kim, neyi, kimden aldı; kimin nesi eksik kaldı; yarım bırakılan hangi söz var? Reddedilen metnin olgusu ölmez, yalnız o metnin esprisi ölür.
+2. **Her olguya "neden?" sor.** Neden iki yıldır vermiyor? Neden parayla yapıyor? Neden hep evde? İlk cevabı (tembel, açgözlü, unutkan) harca.
+3. **Hepsini açıklayan tek dert bul.** Küçük, insani, herkesin yaşadığı bir ihtiyaç (uyku, sessizlik, yalnızlık, rezil olmama). Üç ayrı tuhaflığı birden açıklamıyorsa dert o değildir.
+4. **Derdi sisteme çevir.** Zeki karakter bahane bulmaz, düzen kurar: kim ne kazanıyor, kim ne ödüyor, sistem kendini nasıl besliyor? Kurduğu düzen gerçek hayatta işlemeli; en kurnaz adım en makul görünendir.
+5. **Yan kişilerin bedeli.** Düzen yüzünden hayatı değişen en az bir kişi olsun (işi, evi, evliliği). O bedel başta önemsiz bir şikâyet gibi geçer, sonda sebebi anlaşılır.
+6. **İki kişiyi bir nesne bağlasın.** Nesne elden ele geçtiyse zincirin her halkası bir öncekine borçludur: isteyen de aslında geri vermemiştir. Haklı görünen, aynı suçun sahibidir.
+7. **Üç iz, tek açılış.** Gizli derdin izi önce üç ayrı yerde, başka bir iş yaparken geçer (§ikinci sır, `senaryo-kitaplik.md` §2). Açılış **görüntüyle ya da küçük bir lafla** olur, açıklama cümlesiyle değil.
+
+Teslimden önce iki okuma: **bilmeyen** ilk izleyişte her satırı o anda anlıyor ve gülebiliyor mu? **Bilen** ikinci izleyişte en az üç satırı başka türlü duyuyor mu? İlki kalırsa metin bulmacadır, ikincisi kalırsa alt hikâye süstür.
+Seyirci duruma **ilk iki satırda** girer: kim, neyi, kimden, ne zaman aldı, ne dedi. Katman sonradan gelir, giriş eksik bırakılmaz.
+Kısa filmde de geçerlidir: tek mekân ve tek kural durur, gizli dert o kuralın sebebidir; ikinci bir kural eklenmez.
+
 ## 2. Sıra
 
-1. **Tanı.** Görevi, projenin sınırlarını (kimle dalga geçilmez, süre, karakter kilidi) ve varsa kullanıcının **gülme defterinden yalnız tepki tablolarını** oku; defterdeki desen özeti elemeye kalır, yoksa bütün taslaklar aynı kalıba kayar. Başka hiçbir şey okuma.
+1. **Tanı.** Görevi, projenin sınırlarını (kimle dalga geçilmez, süre, karakter kilidi) ve varsa kullanıcının **gülme defterinden yalnız tepki tablolarını** oku; defterdeki desen özeti elemeye kalır, yoksa bütün taslaklar aynı kalıba kayar. Yanına yalnız karakterin eski metinlerini aç ve §1c-1 olgu listesini çıkar. Başka hiçbir şey okuma.
 2. **Malzeme.** Yazmadan önce 15 satır gözlem çıkar: bu durumu yaşamış biri ne yapar, ne der, neyi saklar, evde hangi eşya ortadadır? Genel olanı sil; yalnız yaşayanın bileceği beşi kalsın. Kullanıcıdan gerçek bir anı istenebiliyorsa tek soruyla iste: en iyi öyküler yaşanandan çıkar.
 3. **Temiz akıl.** Alet, test ve kalıp düşünmeden (kısa komedide yalnız §1b'nin âdeti ve kaydırması elinde) sahneyi üç kez, üç ayrı fikirle, kaba yaz. Her birinde konuşan iki kişinin ne istediği belli olsun, gerisi serbest.
 4. **İlk akla geleni harca.** Seyircinin tahmin edeceği cevabı yaz. O cevap sona konmaz: ya baştan söylenip çürütülür ya da hiç geçmez.

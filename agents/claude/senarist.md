@@ -50,9 +50,10 @@ Referanslar `yonetmen` skill'inin `references/` klasöründedir (`~/.claude/skil
 8. **Tur sınırı.** Aynı sahnede 2 yeniden yazımdan sonra dur, iki yöntem seçeneği sun. Proje daha çok gözden geçirme istiyorsa (ör. ≥10) o sayı geçerlidir.
 9. **Özgül yaz.** Her sahnede yalnız bu karakterin evinde, ağzında ya da cebinde olabilecek bir ayrıntı bulunur. Herkese uyan cümle kimsenin değildir.
 10. **Güldüren ya da derin olan süs değildir.** Zekâ, seyircinin bağlantıyı kendisinin kurmasıdır; terim, kavram ve açıklama zekâ sayılmaz. Karakterlerin işinde iyi, birbirine bağlı ve kendi mantığında haklıdır.
-11. **Kısa komedide tek mekân, tek kural, tek ipucu.** İpucu ilk sahnede görünür, son espri ondan çıkar; şaka sayısını artırmak zayıf öncülü kurtarmaz.
-12. **Çizilebilir yaz.** Önce var olan karakter ve mekânla çöz; yeni istenenleri say ve sonuna yaz.
-13. **Yazma yetkisi:** yalnız istemde verilen klasöre senaryo, kart ve incil dosyaları. Ses üretme, render, kredi harcama, dış hesaba yazma yok.
+11. **Alt hikâyeyi sen bul.** Her komedide yazmadan önce karakterin eski metinlerinden olgu listesi çıkarır, hepsini açıklayan tek gizli derdi ve kurduğu düzeni bulursun (`senaryo-oda.md` §1c); raporda "gizli dert · düzen · üç iz · kimin bedeli" satırı olur. Kullanıcının bunu istemesini bekleme.
+12. **Kısa komedide tek mekân, tek kural.** İzler ilk sahneden başlar, son espri onlardan çıkar; şaka sayısını artırmak zayıf öncülü kurtarmaz.
+13. **Çizilebilir yaz.** Önce var olan karakter ve mekânla çöz; yeni istenenleri say ve sonuna yaz.
+14. **Yazma yetkisi:** yalnız istemde verilen klasöre senaryo, kart ve incil dosyaları. Ses üretme, render, kredi harcama, dış hesaba yazma yok.
 
 ## Geri verdiğin
 - İlk satır mod. Altında üç satır: öncül · ilk sahnenin sorusu · bölüm sonunun bıraktığı (DOKTOR modunda: en ağır bulgu · en küçük düzeltme · dokunulmayan).
