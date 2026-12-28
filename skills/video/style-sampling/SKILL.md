@@ -9,9 +9,9 @@ description: "Kanıtlanmış bir video stilinde, kişinin kendi konusunda yeni b
 > - **İlk adım:** şablon seçilmemişse beşini kısa listeyle göster ve seçimi bekle (o ana kadar hiçbir şey denetlenmez, çekilmez, ödenmez); seçilince `npx hyperframes auth status`, sonra `npx hyperframes templates pull <slug>`.
 > - **Gerekenler:** `hyperframes` ile aynı; ayrıca **HyperFrames Pro** (ücretli, giriş ister): şablonları CLI çeker, planı sunucu denetler. Kit kuralı gereği giriş, abonelik ve kredi yalnız kullanıcının açık isteğiyle; giriş ve abonelik komutlarını kullanıcı kendisi yazar.
 > - **Kit kuralı:** telemetri kapalı, CLI sürümü sabit ve gövdedeki "Usage note" (`events`) gönderilmez: `hyperframes` skill'inin başındaki kit notu burada da geçerlidir. `npx hyperframes` = `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs`.
-> - **Köken:** heygen-com/hyperframes `skills/` (ef8726b), Apache-2.0; gövde aynen. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
+> - **Köken:** heygen-com/hyperframes `skills/` (v0.10.80, 8913247), Apache-2.0; gövde aynen. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
+**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: `<SKILLS>/hyperframes/references/plugin-installation.md`).
 
 **Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=style-sampling` once as this skill starts.
 
@@ -41,7 +41,7 @@ A style that is none of the five (a channel or film they link or name): say so i
 
 Run `npx hyperframes auth status` first, every time, resuming included. It is for the sign-in: don't repeat its plan or credits line to the person.
 
-- **Not signed in.** Say in one line that templates come with Pro, then ask them to type an exclamation mark and `npx hyperframes auth login` in the prompt, and reply "done".
+- **Not signed in.** Say in one line that templates come with Pro, then sign them in as `npx hyperframes auth status` says and wait for "done".
 - **Signed in on Free.** Say once that templates are part of HyperFrames Pro, ask them to type an exclamation mark and `npx hyperframes billing subscribe --feature templates --skill style-sampling` in the prompt, which finishes once they are on Pro, and pull nothing.
 - **Signed in on Pro.** One line, then pull.
 

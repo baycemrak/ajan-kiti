@@ -41,7 +41,7 @@ Windows'ta sanal ortam yolu `.venv\Scripts\` olur; skill notlarındaki `.venv/bi
 
 | Araç | Ne için | Kitteki skill | Kaynak (commit) | Lisans |
 |---|---|---|---|---|
-| HyperFrames | HTML'den video | `hyperframes` ve ailesi | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (ef8726b) | Apache-2.0 |
+| HyperFrames | HTML'den video | `hyperframes` ve ailesi | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (v0.10.80, 8913247) | Apache-2.0 |
 | VoiceStudio | Yerel seslendirme, transkript | `voicestudio` | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) (v0.5.8) | AGPL-3.0; modeller ayrı |
 | OmniVoice | VoiceStudio'nun ses modeli | `voicestudio` | [k2-fsa/OmniVoice](https://github.com/k2-fsa/OmniVoice) | Ağırlıklar CC-BY-NC (ticari olmayan) |
 | Motion | Web arayüzü animasyonu | `web-ui-standard` | [motion.dev](https://motion.dev) | Kaynağına bak |

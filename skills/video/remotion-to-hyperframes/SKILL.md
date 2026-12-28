@@ -9,9 +9,9 @@ description: "Başka araçla yapılmış video kodunu ya da görüntüyü HyperF
 > - **İlk adım:** Remotion için `python3 <SKILL_DIR>/scripts/lint_source.py <kaynak klasör>`; engel çıkmazsa çevir, sonra `npx hyperframes diff <asıl.mp4> . --at <t,…>` ile karşılaştır.
 > - **Gerekenler:** `hyperframes` ile aynı (Node.js 22.19+, FFmpeg) ve Python 3 (lint betiği); karşılaştırma için aslın render edilmiş videosu.
 > - **Kit kuralı:** telemetri kapalı, CLI sürümü sabit ve gövdedeki "Usage note" (`events`) gönderilmez: `hyperframes` skill'inin başındaki kit notu burada da geçerlidir. `npx hyperframes` = `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs`.
-> - **Köken:** heygen-com/hyperframes `skills/` (ef8726b), Apache-2.0; gövde aynen. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
+> - **Köken:** heygen-com/hyperframes `skills/` (v0.10.80, 8913247), Apache-2.0; gövde aynen. Ayrıntı kitin `KAYNAKLAR.md` dosyasında.
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
+**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: `<SKILLS>/hyperframes/references/plugin-installation.md`).
 
 **Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=remotion-to-hyperframes` once as this skill starts.
 
