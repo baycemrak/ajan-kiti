@@ -111,6 +111,7 @@ Projenin kendi motoru varsa önce o; yoksa:
 | Boyalı film stilleri, kodla kısa film | `lemo-opuscar` · tek cümleden boyalı film istemleri `boyali-kisa-film` |
 | Görsel modele karakter/poz/mekân çizdirmek, video modeline plan yazmak, bozuk çekimi teşhis etmek | [`references/uretken-cizim-video.md`](references/uretken-cizim-video.md) |
 | Gerçek 3B sahne, hareket provası | `blender-3d` (→ `rehberler/hareket-provasi`) |
+| Kodla 3B sahnede "gerçekçi yap", "çok basit duruyor" | `blender-3d` → `references/gercekci-sahne.md` (12 basamak) |
 | Kodla çizilen karakterin kemikli kuklası (Blender GP cut-out rig), çizim kalitesi listesi | [`references/blender-cutout-rig.md`](references/blender-cutout-rig.md) |
 | Projenin kendi çizim motoruyla yapılan maskot filmi | projenin motor kılavuzu (varsa), yoksa kitteki `cizgi-film-motoru`; yöntem: önce görsel model çizer, sonra üstünden iz sürülüp motorla çizilir ([`references/kodla-maskot-dizisi.md`](references/kodla-maskot-dizisi.md)) |
 | Belgesel metni ve ritmi, "anlatım sıkıcı" | `dopamin` + projenin kural defteri |

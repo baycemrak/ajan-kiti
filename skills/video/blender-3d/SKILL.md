@@ -1,6 +1,6 @@
 ---
 name: blender-3d
-description: Blender ile 3B sahne, model, malzeme, ışık, kamera, animasyon ve render işleri için yönlendirici — 96 uzman rehberden (modelleme, rigging, geometry nodes, simülasyon, stil: low-poly, stop-motion, el boyaması, noir, izometrik…) işe uyanı seçtirir ve Blender'ı komut satırından, arka planda betikle çalıştırır. "Blender", "3B sahne", "3D model", "3D animasyon", "render et", "maket", "geometry nodes", "rig" dendiğinde ya da bir videoya gerçek 3B sahne gerektiğinde kullan.
+description: Blender ile 3B sahne, model, malzeme, ışık, kamera, animasyon ve render işleri için yönlendirici — 96 uzman rehberden (modelleme, rigging, geometry nodes, simülasyon, stil: low-poly, stop-motion, el boyaması, noir, izometrik…) işe uyanı seçtirir ve Blender'ı komut satırından, arka planda betikle çalıştırır. "Blender", "3B sahne", "3D model", "3D animasyon", "render et", "maket", "geometry nodes", "rig" dendiğinde; Blender ya da three.js sahnesi için "gerçekçi yap", "çok basit duruyor", "oyuncak gibi" dendiğinde ya da bir videoya gerçek 3B sahne gerektiğinde kullan.
 ---
 
 # Blender 3B (96 rehberin yönlendiricisi)
@@ -8,6 +8,8 @@ description: Blender ile 3B sahne, model, malzeme, ışık, kamera, animasyon ve
 Kaynak: arjun988/blender-skills (commit 904f095, MIT — `ajan-kiti/lisanslar/blender-skills.LICENSE`). Her rehber tek başına bir skill olarak
 kurulmadı: hepsi her oturumda yüklenip bağlamı şişirirdi. Aşağıdaki tablodan işe uyan 1–3 rehberi seç, yalnız onları oku:
 `rehberler/<ad>/REHBER.md` (+ varsa `references/`). Ortak notlar: `rehberler/references/`.
+
+**"Gerçekçi yap" isteği** (Blender ya da three.js): önce [`references/gercekci-sahne.md`](references/gercekci-sahne.md), 12 basamak; eksik olan basamak bulunur, sırayla yapılır.
 
 ## Blender'ı çalıştırma
 - **Gereken:** Blender (kit 5.2 LTS ile denendi; `ARACLAR.md`). macOS'ta `/Applications/Blender.app/Contents/MacOS/Blender`, öbür sistemlerde PATH'teki

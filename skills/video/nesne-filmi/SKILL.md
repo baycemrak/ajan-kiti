@@ -43,6 +43,7 @@ Hareketin ağırlığı üç yerden gelir: hazırlık, varış biçimi, artçı.
 - `sahne3b.js` işlevleri THREE'yi ilk parametre alır: `yuvarlakKutu`, `torna`, `boru`, `levha` geometri; `zemin` ve `temasGolgesi` mesh döndürür.
   Işık tek çağrıdır: `const isik = isikKur(T, sahne, 'uclu', odak)`; nesne yer değiştirirse `isik.odakla(yeniOdak)`. Kurulumlar: `uclu` (anahtar + dolgu + kenar), `tepe`, `yan` (sert), `siluet`, `studyo` (yumuşak).
   Yönetmen kâğıdındaki ışık satırına göre birini seç; parlama ve bulanıklık bindirme, ışık anlatmıyorsa kurulumu ya da kamerayı değiştir.
+  "Gerçekçi yap" denirse [`gercekci-sahne.md`](../blender-3d/references/gercekci-sahne.md): 12 basamak, parlama ancak sondan bir önce.
 
 ## 3. Denetle, sonra bak
 
